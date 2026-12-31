@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "nftr-pro",
-  "homepage": "https://nftr.ui/pricing",
+  "homepage": "https://nftr-ui.emwaiem18.workers.dev/pricing",
   "count": 10,
   "items": [
     {

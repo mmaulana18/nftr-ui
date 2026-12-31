@@ -5,8 +5,8 @@ import { CopyButton } from '@/components/copy-button';
 
 const COMPONENTS_JSON = `{
   "registries": {
-    "@nftr": "https://nftr.ui/r/{name}.json",
-    "@nftr-pro": "https://nftr.ui/r/pro/{name}.json"
+    "@nftr": "https://nftr-ui.emwaiem18.workers.dev/r/{name}.json",
+    "@nftr-pro": "https://nftr-ui.emwaiem18.workers.dev/r/pro/{name}.json"
   }
 }`;
 

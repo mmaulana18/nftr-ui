@@ -14,12 +14,12 @@ const MCP_JSON = `{
 
 const REGISTRY_JSON = `{
   "registries": {
-    "@nftr": "https://nftr.ui/r/{name}.json",
-    "@nftr-pro": "https://nftr.ui/r/pro/{name}.json"
+    "@nftr": "https://nftr-ui.emwaiem18.workers.dev/r/{name}.json",
+    "@nftr-pro": "https://nftr-ui.emwaiem18.workers.dev/r/pro/{name}.json"
   }
 }`;
 
-const SKILL_INSTALL = `npx skills add https://github.com/<your-org>/nftr-ui`;
+const SKILL_INSTALL = `npx skills add https://github.com/mmaulana18/nftr-ui`;
 
 const SAMPLE_PROMPT = `Build an AI observability dashboard screen using NFTR UI (@nftr and @nftr-pro):
 - Use data-density="relaxed" with 1.25px stroke icons from @nftr/icons (1px for <=14px)

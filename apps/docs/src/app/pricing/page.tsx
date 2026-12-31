@@ -10,9 +10,9 @@ import { cn } from '@/lib/utils';
 
 const PRO_CONFIG_SNIPPET = `{
   "registries": {
-    "@nftr": "https://nftr.ui/r/{name}.json",
+    "@nftr": "https://nftr-ui.emwaiem18.workers.dev/r/{name}.json",
     "@nftr-pro": {
-      "url": "https://nftr.ui/r/pro/{name}.json",
+      "url": "https://nftr-ui.emwaiem18.workers.dev/r/pro/{name}.json",
       "headers": {
         "Authorization": "Bearer \${NFTR_PRO_LICENSE_KEY}"
       }

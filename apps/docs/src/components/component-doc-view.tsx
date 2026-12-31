@@ -158,15 +158,17 @@ export function ComponentDocView({ slug }: { slug: string }) {
           <div className="flex items-center justify-between rounded-[10px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-flat)] px-4 py-3">
             <code className="font-mono text-[13px] font-medium text-[var(--nftr-text-strong)]">
               {installTab === 'cli' && doc.installCmd}
-              {installTab === 'manual' && `GET /r/${doc.slug}.json -> src/components/nftr/${doc.slug}.tsx`}
-              {installTab === 'mcp' && `Add @nftr/${doc.slug} to my current screen`}
+              {installTab === 'manual' &&
+                `GET /r/${doc.tier === 'pro' ? 'pro/' : ''}${doc.slug}.json -> src/components/nftr/${doc.slug}.tsx`}
+              {installTab === 'mcp' &&
+                `Add @nftr${doc.tier === 'pro' ? '-pro' : ''}/${doc.slug} to my current screen`}
             </code>
             <CopyButton
               value={
                 installTab === 'cli'
                   ? doc.installCmd
                   : installTab === 'manual'
-                    ? `https://nftr.ui/r/${doc.slug}.json`
+                    ? `https://nftr-ui.emwaiem18.workers.dev/r/${doc.tier === 'pro' ? 'pro/' : ''}${doc.slug}.json`
                     : doc.aiPrompt
               }
             />

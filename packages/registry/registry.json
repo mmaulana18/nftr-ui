@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "nftr",
-  "homepage": "https://nftr.ui",
+  "homepage": "https://nftr-ui.emwaiem18.workers.dev",
   "items": [
     {
       "name": "theme",
