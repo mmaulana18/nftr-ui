@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast",
+  "type": "registry:ui",
+  "title": "Toast",
+  "description": "Non-intrusive notification banner in neutral, positive, warning, critical, and glass tones.",
+  "registryDependencies": [
+    "@nftr/utils",
+    "@nftr/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/nftr/toast.tsx",
+      "type": "registry:ui",
+      "target": "src/components/nftr/toast.tsx",
+      "content": "import * as React from 'react';\nimport { cn } from '@/lib/utils';\n\nexport interface ToastProps extends React.HTMLAttributes<HTMLDivElement> {\n  title: string;\n  message?: string;\n  tone?: 'neutral' | 'positive' | 'warning' | 'critical' | 'glass';\n  actionLabel?: string;\n  onAction?: () => void;\n  onDismiss?: () => void;\n  density?: 'tight' | 'normal' | 'relaxed';\n}\n\nconst DOT_TONES: Record<NonNullable<ToastProps['tone']>, string> = {\n  neutral: 'bg-[var(--nftr-text-muted)]',\n  positive: 'bg-[var(--nftr-status-positive)]',\n  warning: 'bg-[var(--nftr-status-warning)]',\n  critical: 'bg-[var(--nftr-status-critical)]',\n  glass: 'bg-[var(--nftr-brand-primary)]'\n};\n\nexport function Toast({\n  title,\n  message,\n  tone = 'neutral',\n  actionLabel,\n  onAction,\n  onDismiss,\n  density = 'relaxed',\n  className,\n  ...props\n}: ToastProps) {\n  const pad = density === 'tight' ? 'px-3.5 py-2.5' : density === 'normal' ? 'px-4 py-3' : 'px-4 py-3.5';\n\n  return (\n    <div\n      role=\"status\"\n      data-nftr-component=\"toast\"\n      data-tone={tone}\n      data-density={density}\n      className={cn(\n        'flex w-full max-w-[380px] items-start justify-between gap-3 rounded-[12px]',\n        tone === 'glass' ? 'nftr-surface-glass' : 'nftr-surface-elevated',\n        pad,\n        className\n      )}\n      {...props}\n    >\n      <div className=\"flex min-w-0 items-start gap-2.5\">\n        <span className={cn('mt-1.5 h-2 w-2 shrink-0 rounded-full', DOT_TONES[tone])} />\n        <div className=\"min-w-0\">\n          <div className=\"text-[13px] font-semibold text-[var(--nftr-text-strong)]\">{title}</div>\n          {message && (\n            <div className=\"mt-0.5 text-[12px] leading-[18px] text-[var(--nftr-text-secondary)]\">\n              {message}\n            </div>\n          )}\n        </div>\n      </div>\n\n      <div className=\"flex shrink-0 items-center gap-1.5\">\n        {actionLabel && (\n          <button\n            type=\"button\"\n            onClick={onAction}\n            className=\"h-7 cursor-pointer rounded-[6px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-subtle)] px-2.5 text-[12px] font-medium text-[var(--nftr-text-strong)] hover:bg-[var(--nftr-surface-control)]\"\n          >\n            {actionLabel}\n          </button>\n        )}\n        {onDismiss && (\n          <button\n            type=\"button\"\n            aria-label=\"Dismiss toast\"\n            onClick={onDismiss}\n            className=\"flex h-6 w-6 cursor-pointer items-center justify-center rounded-[6px] text-[var(--nftr-text-muted)] hover:bg-[var(--nftr-surface-control)] hover:text-[var(--nftr-text-strong)]\"\n          >\n            <svg width=\"13\" height=\"13\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"var(--nftr-icon-stroke, 1.5)\" strokeLinecap=\"round\">\n              <path d=\"M5 5 L15 15 M15 5 L5 15\" />\n            </svg>\n          </button>\n        )}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

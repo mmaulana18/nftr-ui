@@ -27,6 +27,13 @@ export { Accordion, AccordionItem, type AccordionProps, type AccordionItemProps,
 export { Collapsible, type CollapsibleProps } from '../../../../../packages/registry/free/ui/collapsible';
 export { EmptyState, type EmptyStateProps } from '../../../../../packages/registry/free/ui/empty';
 export { OnboardingAuthCard, type OnboardingAuthCardProps, type OnboardingStep } from '../../../../../packages/registry/free/ui/onboarding-auth-card';
+export { Dialog, type DialogProps } from '../../../../../packages/registry/free/ui/dialog';
+export { Drawer, type DrawerProps } from '../../../../../packages/registry/free/ui/drawer';
+export { Sheet, type SheetProps } from '../../../../../packages/registry/free/ui/sheet';
+export { Toast, type ToastProps } from '../../../../../packages/registry/free/ui/toast';
+export { Popover, type PopoverProps } from '../../../../../packages/registry/free/ui/popover';
+export { HoverCard, type HoverCardProps } from '../../../../../packages/registry/free/ui/hover-card';
+export { Tooltip, type TooltipProps } from '../../../../../packages/registry/free/ui/tooltip';
 export { Avatar, type AvatarProps } from '../../../../../packages/registry/free/ui/avatar';
 export { Kbd, type KbdProps } from '../../../../../packages/registry/free/ui/kbd';
 export { Label, type LabelProps } from '../../../../../packages/registry/free/ui/label';

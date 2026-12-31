@@ -104,6 +104,18 @@ const SIDEBAR_GROUPS: { title: string; items: SidebarItem[] }[] = [
     ]
   },
   {
+    title: 'OVERLAYS & FEEDBACK (7)',
+    items: [
+      { label: 'Modal & Dialog', href: '/docs/components/dialog', icon: LayoutGridIcon, badge: '10' },
+      { label: 'Drawer', href: '/docs/components/drawer', icon: MinusIcon, badge: '4' },
+      { label: 'Sheet', href: '/docs/components/sheet', icon: CommandIcon, badge: '4' },
+      { label: 'Toast', href: '/docs/components/toast', icon: ActivityIcon, badge: '10' },
+      { label: 'Popover', href: '/docs/components/popover', icon: SparklesIcon, badge: '6' },
+      { label: 'Hover Card', href: '/docs/components/hover-card', icon: UserIcon, badge: '4' },
+      { label: 'Tooltip', href: '/docs/components/tooltip', icon: CheckIcon, badge: '8' }
+    ]
+  },
+  {
     title: 'PRO BLOCKS (@nftr-pro)',
     items: [
       { label: 'Step-Line Chart', href: '/#showcase', icon: BarChart2Icon, badge: 'Pro' },

@@ -35,8 +35,11 @@ import {
   Card,
   Checkbox,
   Collapsible,
+  Dialog,
+  Drawer,
   EmptyState,
   Field,
+  HoverCard,
   IconButton,
   InfoMemberTile,
   InputField,
@@ -48,9 +51,11 @@ import {
   OnboardingAuthCard,
   Pagination,
   PillBadge,
+  Popover,
   RadioGroup,
   Select,
   Separator,
+  Sheet,
   SidebarNavItem,
   Skeleton,
   Slider,
@@ -58,8 +63,10 @@ import {
   Switch,
   Tabs,
   Textarea,
+  Toast,
   Toggle,
   ToggleGroup,
+  Tooltip,
   TopRailSwitcher
 } from '@/components/nftr';
 import type { NftrDensity } from '@/components/nftr-provider';
@@ -67,7 +74,7 @@ import type { NftrDensity } from '@/components/nftr-provider';
 export interface ComponentDocSpec {
   slug: string;
   title: string;
-  category: 'Pure Atoms' | 'Core Controls' | 'Forms' | 'Navigation' | 'Cards & Content';
+  category: 'Pure Atoms' | 'Core Controls' | 'Forms' | 'Navigation' | 'Cards & Content' | 'Overlays & Feedback';
   variantsLabel: string;
   description: string;
   tier: 'free' | 'pro';
@@ -1722,6 +1729,327 @@ export function Example() {
       ['showOAuth / showStepProgress / showSecurityBadges', 'boolean', 'true', 'Toggle OAuth buttons, step pills, and compliance footer']
     ],
     renderPreview: density => <OnboardingAuthCard density={density} brandName="PulseGrid" defaultStep="login" />
+  },
+  {
+    slug: 'dialog',
+    title: 'Modal & Dialog',
+    category: 'Overlays & Feedback',
+    variantsLabel: '10 variants · Default, Destructive, Form & Glass',
+    description:
+      'Accessible modal dialog with backdrop scrim, Escape dismissal, and optional translucent glass surface look.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/dialog',
+    codeSnippet: `import { Dialog } from '@/components/nftr/dialog';
+import { Button } from '@/components/nftr/button';
+
+export function Example({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => void }) {
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={setOpen}
+      title="Rotate API Key"
+      subtitle="Active workers will continue using the previous key for 15 minutes."
+      footer={<Button variant="primary" onClick={() => setOpen(false)}>Rotate Key</Button>}
+    />
+  );
+}`,
+    tokensSummary: `--nftr-surface-scrim: rgba(15,23,42,0.4)
+--nftr-effect-shadow-xl
+--nftr-effect-glass-surface`,
+    aiPrompt: 'Use @nftr/dialog for confirmations and focused modal forms with Escape close support.',
+    props: [
+      ['open / onOpenChange', 'boolean / fn', 'false', 'Controlled visibility state'],
+      ['type', '"default" | "destructive" | "with-form" | "loading" | "glass"', '"default"', 'Surface look and heading tone'],
+      ['title / subtitle / footer', 'string / ReactNode', '—', 'Modal header and bottom action bar']
+    ],
+    renderPreview: density => {
+      function DialogDemo() {
+        const [open, setOpen] = React.useState(false);
+        return (
+          <>
+            <Button variant="primary" density={density} onClick={() => setOpen(true)}>
+              Open Modal Dialog
+            </Button>
+            <Dialog
+              open={open}
+              onOpenChange={setOpen}
+              density={density}
+              title="Rotate Inference API Key"
+              subtitle="Existing clusters retain a 15-minute grace window before the previous key expires."
+              footer={
+                <>
+                  <Button variant="secondary" size="sm" density={density} onClick={() => setOpen(false)}>Cancel</Button>
+                  <Button variant="primary" size="sm" density={density} onClick={() => setOpen(false)}>Confirm Rotation</Button>
+                </>
+              }
+            >
+              <InputField density={density} defaultValue="pg_live_84c2...99a1" readOnly />
+            </Dialog>
+          </>
+        );
+      }
+      return <DialogDemo />;
+    }
+  },
+  {
+    slug: 'drawer',
+    title: 'Drawer',
+    category: 'Overlays & Feedback',
+    variantsLabel: '4 variants · Medium & Large Detents',
+    description:
+      'Bottom-anchored sheet drawer with Apple-style grabber pill for mobile and compact task flows.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/drawer',
+    codeSnippet: `import { Drawer } from '@/components/nftr/drawer';
+
+export function Example({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => void }) {
+  return <Drawer open={open} onOpenChange={setOpen} title="Filter Clusters" detent="medium">Content</Drawer>;
+}`,
+    tokensSummary: `--nftr-surface-scrim
+--nftr-effect-shadow-xl`,
+    aiPrompt: 'Use @nftr/drawer for bottom sheet filters and mobile-first secondary flows.',
+    props: [
+      ['open / onOpenChange', 'boolean / fn', 'false', 'Controlled open state'],
+      ['detent', '"medium" | "large"', '"medium"', 'Minimum sheet height preset'],
+      ['title / subtitle', 'string', '—', 'Drawer header content']
+    ],
+    renderPreview: density => {
+      function DrawerDemo() {
+        const [open, setOpen] = React.useState(false);
+        return (
+          <>
+            <Button variant="secondary" density={density} onClick={() => setOpen(true)}>
+              Open Bottom Drawer
+            </Button>
+            <Drawer
+              open={open}
+              onOpenChange={setOpen}
+              density={density}
+              title="Cluster Filter Drawer"
+              subtitle="Toggle active GPU tiers shown in PulseGrid Overview."
+              footer={<Button variant="primary" size="sm" onClick={() => setOpen(false)}>Apply Filters</Button>}
+            >
+              <div className="flex flex-col gap-3">
+                <Checkbox defaultChecked label="H100 Inference Pool" />
+                <Checkbox defaultChecked label="L40S Batch Workers" />
+                <Checkbox label="Edge Rerankers" />
+              </div>
+            </Drawer>
+          </>
+        );
+      }
+      return <DrawerDemo />;
+    }
+  },
+  {
+    slug: 'sheet',
+    title: 'Sheet',
+    category: 'Overlays & Feedback',
+    variantsLabel: '4 variants · Left & Right Slide-Over Panels',
+    description:
+      'Full-height left or right slide-over inspector panel for endpoint details, logs, and settings.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/sheet',
+    codeSnippet: `import { Sheet } from '@/components/nftr/sheet';
+
+export function Example({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => void }) {
+  return <Sheet open={open} onOpenChange={setOpen} side="right" title="Endpoint Inspector">Details</Sheet>;
+}`,
+    tokensSummary: `--nftr-surface-elevated
+--nftr-effect-shadow-xl`,
+    aiPrompt: 'Use @nftr/sheet with side="right" for detail inspectors and side="left" for mobile drawers.',
+    props: [
+      ['side', '"right" | "left"', '"right"', 'Edge from which the sheet enters'],
+      ['open / onOpenChange', 'boolean / fn', 'false', 'Controlled visibility'],
+      ['title / subtitle / footer', 'string / ReactNode', '—', 'Sticky header and bottom actions']
+    ],
+    renderPreview: density => {
+      function SheetDemo() {
+        const [open, setOpen] = React.useState(false);
+        return (
+          <>
+            <Button variant="secondary" density={density} onClick={() => setOpen(true)}>
+              Open Side Sheet
+            </Button>
+            <Sheet
+              open={open}
+              onOpenChange={setOpen}
+              density={density}
+              side="right"
+              title="Endpoint Inspector"
+              subtitle="us-west-2 · H100 cluster telemetry"
+              footer={<Button variant="primary" size="sm" onClick={() => setOpen(false)}>Save Changes</Button>}
+            >
+              <div className="flex flex-col gap-3">
+                <InfoMemberTile type="key-value-row" title="Status" value="Healthy" />
+                <InfoMemberTile type="key-value-row" title="P95 Latency" value="38 ms" />
+                <InfoMemberTile type="key-value-row" title="Throughput" value="14.2k req/s" />
+              </div>
+            </Sheet>
+          </>
+        );
+      }
+      return <SheetDemo />;
+    }
+  },
+  {
+    slug: 'toast',
+    title: 'Toast',
+    category: 'Overlays & Feedback',
+    variantsLabel: '10 variants · Neutral, Positive, Warning, Critical & Glass',
+    description:
+      'Calm feedback toast notifications with semantic status dot, optional inline action, and glass surface option.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/toast',
+    codeSnippet: `import { Toast } from '@/components/nftr/toast';
+
+export function Example() {
+  return <Toast tone="positive" title="Tokens synced" message="541 variables exported to nftr-tokens.css." actionLabel="Undo" />;
+}`,
+    tokensSummary: `--nftr-status-positive: #20C933
+--nftr-effect-card-elevated-soft
+--nftr-effect-glass-surface`,
+    aiPrompt: 'Use @nftr/toast for ephemeral confirmation and error feedback.',
+    props: [
+      ['tone', '"neutral" | "positive" | "warning" | "critical" | "glass"', '"neutral"', 'Status dot and surface style'],
+      ['title / message', 'string', '—', 'Toast heading and brief detail'],
+      ['actionLabel / onDismiss', 'string / fn', '—', 'Optional action button and close trigger']
+    ],
+    renderPreview: density => (
+      <div className="flex w-full max-w-[400px] flex-col gap-3">
+        <Toast density={density} tone="positive" title="Cluster deployed" message="us-west-2 burst pool is now accepting traffic." actionLabel="View" />
+        <Toast density={density} tone="warning" title="Quota approaching limit" message="84% of monthly H100 allowance consumed." />
+        <Toast density={density} tone="glass" title="Glass surface toast" message="Translucent backdrop blur with crisp edge highlight." />
+      </div>
+    )
+  },
+  {
+    slug: 'popover',
+    title: 'Popover',
+    category: 'Overlays & Feedback',
+    variantsLabel: '6 variants · Content, Filter Form & Glass',
+    description:
+      'Click-triggered floating surface anchored to any trigger with click-outside and Escape dismissal.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/popover',
+    codeSnippet: `import { Popover } from '@/components/nftr/popover';
+import { Button } from '@/components/nftr/button';
+
+export function Example() {
+  return (
+    <Popover trigger={<Button variant="secondary">Quick Filter</Button>} title="Filter Regions">
+      <p className="text-sm">Select active regions.</p>
+    </Popover>
+  );
+}`,
+    tokensSummary: `--nftr-effect-shadow-lg
+--nftr-border-default: #E5E5E5`,
+    aiPrompt: 'Use @nftr/popover for inline filters, date selectors, and quick settings.',
+    props: [
+      ['trigger', 'ReactNode', '—', 'Element that toggles the floating panel'],
+      ['type', '"content" | "filter-form" | "glass"', '"content"', 'Surface style'],
+      ['align', '"start" | "center" | "end"', '"center"', 'Horizontal alignment relative to trigger']
+    ],
+    renderPreview: density => (
+      <Popover
+        density={density}
+        title="Density & Region Filter"
+        description="Refine live telemetry streams."
+        trigger={<Button variant="secondary" density={density}>Open Filter Popover</Button>}
+      >
+        <div className="flex flex-col gap-2.5">
+          <Checkbox defaultChecked label="US-West (Oregon)" />
+          <Checkbox defaultChecked label="EU-Central (Frankfurt)" />
+          <Checkbox label="AP-East (Singapore)" />
+        </div>
+      </Popover>
+    )
+  },
+  {
+    slug: 'hover-card',
+    title: 'Hover Card',
+    category: 'Overlays & Feedback',
+    variantsLabel: '4 variants · User Profile & Workspace Entity',
+    description:
+      'Hover-triggered preview card displaying contextual profile or workspace metadata without leaving the page.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/hover-card',
+    codeSnippet: `import { HoverCard } from '@/components/nftr/hover-card';
+
+export function Example() {
+  return (
+    <HoverCard
+      trigger={<span className="underline">@pulsegrid</span>}
+      title="PulseGrid Telemetry"
+      subtitle="14 Regions · Active"
+      description="Real-time AI compute observability platform built on NFTR UI."
+    />
+  );
+}`,
+    tokensSummary: `--nftr-effect-shadow-lg
+--nftr-border-avatar: #EEEEEE`,
+    aiPrompt: 'Use @nftr/hover-card for @mentions, cluster names, and entity previews.',
+    props: [
+      ['trigger', 'ReactNode', '—', 'Hoverable inline link or badge'],
+      ['type', '"user-profile" | "workspace-entity"', '"user-profile"', 'Circular avatar vs rounded workspace badge'],
+      ['title / subtitle / description', 'string', '—', 'Entity metadata displayed inside the floating card']
+    ],
+    renderPreview: density => (
+      <HoverCard
+        density={density}
+        type="workspace-entity"
+        initials="PG"
+        badge="v3.3"
+        title="PulseGrid Telemetry"
+        subtitle="14 Global Regions · Active"
+        description="Live inference spend, throughput, and P95 latency powered 100% by NFTR Relaxed Mode."
+        trigger={
+          <span className="cursor-pointer font-medium text-[var(--nftr-brand-primary)] underline underline-offset-4">
+            Hover @pulsegrid-cluster
+          </span>
+        }
+      />
+    )
+  },
+  {
+    slug: 'tooltip',
+    title: 'Tooltip',
+    category: 'Overlays & Feedback',
+    variantsLabel: '8 variants · Dark & Light · Top & Bottom + Shortcut',
+    description:
+      'Compact hover tooltip in dark or light tone with optional monospace keyboard shortcut cap.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/tooltip',
+    codeSnippet: `import { Tooltip } from '@/components/nftr/tooltip';
+import { IconButton } from '@/components/nftr/icon-button';
+import { CopyIcon } from '@nftr/icons';
+
+export function Example() {
+  return (
+    <Tooltip label="Copy CLI command" shortcut="⌘C" tone="dark">
+      <IconButton variant="outline" aria-label="Copy"><CopyIcon size={16} /></IconButton>
+    </Tooltip>
+  );
+}`,
+    tokensSummary: `--nftr-text-strong: #0F0F0F
+--nftr-effect-shadow-md`,
+    aiPrompt: 'Wrap IconButton triggers with @nftr/tooltip to clarify icon-only actions and shortcuts.',
+    props: [
+      ['label', 'string', '—', 'Short tooltip text'],
+      ['shortcut', 'string', '—', 'Optional keyboard shortcut cap'],
+      ['tone', '"dark" | "light"', '"dark"', 'Inverted dark pill or elevated light surface'],
+      ['side', '"top" | "bottom"', '"top"', 'Placement relative to trigger']
+    ],
+    renderPreview: density => (
+      <div className="flex items-center gap-4">
+        <Tooltip density={density} label="Copy command" shortcut="⌘C" tone="dark" side="top">
+          <Button variant="secondary" density={density}>Hover Dark Tooltip</Button>
+        </Tooltip>
+        <Tooltip density={density} label="Toggle density" shortcut="⇧D" tone="light" side="bottom">
+          <Button variant="subtle" density={density}>Hover Light Tooltip</Button>
+        </Tooltip>
+      </div>
+    )
   }
 ];
 

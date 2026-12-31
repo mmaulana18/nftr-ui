@@ -544,6 +544,104 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Modal & Dialog",
+      "description": "Accessible modal dialog supporting default, destructive, form, and glass looks with backdrop scrim and Escape close.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/dialog.tsx",
+          "target": "src/components/nftr/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Bottom sheet drawer with grabber pill in medium and large detents.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/drawer.tsx",
+          "target": "src/components/nftr/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Left or right slide-over inspector panel with sticky header and action footer.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/sheet.tsx",
+          "target": "src/components/nftr/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Non-intrusive notification banner in neutral, positive, warning, critical, and glass tones.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/toast.tsx",
+          "target": "src/components/nftr/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Click-triggered floating surface in content, filter-form, and glass variants.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/popover.tsx",
+          "target": "src/components/nftr/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "Hover-triggered entity and user profile preview card with avatar or workspace badge.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/hover-card.tsx",
+          "target": "src/components/nftr/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Compact dark or light tooltip with optional keyboard shortcut cap.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/tooltip.tsx",
+          "target": "src/components/nftr/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

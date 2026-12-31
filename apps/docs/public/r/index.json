@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "nftr",
   "homepage": "https://nftr.ui",
-  "count": 38,
+  "count": 45,
   "items": [
     {
       "name": "theme",
@@ -425,6 +425,83 @@
       "type": "registry:ui",
       "title": "Onboarding Auth Card",
       "description": "Interactive 4-step authentication & workspace setup card (login, register, verify-otp, workspace-setup).",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Modal & Dialog",
+      "description": "Accessible modal dialog supporting default, destructive, form, and glass looks with backdrop scrim and Escape close.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Bottom sheet drawer with grabber pill in medium and large detents.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Left or right slide-over inspector panel with sticky header and action footer.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Non-intrusive notification banner in neutral, positive, warning, critical, and glass tones.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Click-triggered floating surface in content, filter-form, and glass variants.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "Hover-triggered entity and user profile preview card with avatar or workspace badge.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Compact dark or light tooltip with optional keyboard shortcut cap.",
       "dependencies": [],
       "registryDependencies": [
         "@nftr/utils",

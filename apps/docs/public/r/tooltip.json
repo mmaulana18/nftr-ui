@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip",
+  "type": "registry:ui",
+  "title": "Tooltip",
+  "description": "Compact dark or light tooltip with optional keyboard shortcut cap.",
+  "registryDependencies": [
+    "@nftr/utils",
+    "@nftr/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/nftr/tooltip.tsx",
+      "type": "registry:ui",
+      "target": "src/components/nftr/tooltip.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { cn } from '@/lib/utils';\n\nexport interface TooltipProps {\n  label: string;\n  shortcut?: string;\n  tone?: 'dark' | 'light';\n  side?: 'top' | 'bottom';\n  density?: 'tight' | 'normal' | 'relaxed';\n  children: React.ReactNode;\n  className?: string;\n}\n\nexport function Tooltip({\n  label,\n  shortcut,\n  tone = 'dark',\n  side = 'top',\n  density = 'relaxed',\n  children,\n  className\n}: TooltipProps) {\n  const [open, setOpen] = React.useState(false);\n\n  return (\n    <span\n      data-nftr-component=\"tooltip\"\n      onMouseEnter={() => setOpen(true)}\n      onMouseLeave={() => setOpen(false)}\n      onFocus={() => setOpen(true)}\n      onBlur={() => setOpen(false)}\n      className={cn('relative inline-flex', className)}\n    >\n      {children}\n      {open && (\n        <span\n          role=\"tooltip\"\n          className={cn(\n            'pointer-events-none absolute left-1/2 z-50 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-[7px] text-[12px] font-medium shadow-[var(--nftr-effect-shadow-md)]',\n            density === 'tight' ? 'px-2 py-1' : 'px-2.5 py-1.5',\n            side === 'top' ? 'bottom-full mb-2' : 'top-full mt-2',\n            tone === 'dark'\n              ? 'bg-[var(--nftr-text-strong)] text-[var(--nftr-surface-canvas)]'\n              : 'border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] text-[var(--nftr-text-strong)]'\n          )}\n        >\n          <span>{label}</span>\n          {shortcut && (\n            <kbd\n              className={cn(\n                'rounded-[4px] px-1 py-0.5 font-mono text-[10px] leading-none',\n                tone === 'dark'\n                  ? 'bg-[var(--nftr-primitives-color-alpha-white-22)] text-[var(--nftr-surface-canvas)]'\n                  : 'border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-subtle)] text-[var(--nftr-text-secondary)]'\n              )}\n            >\n              {shortcut}\n            </kbd>\n          )}\n        </span>\n      )}\n    </span>\n  );\n}\n"
+    }
+  ]
+}

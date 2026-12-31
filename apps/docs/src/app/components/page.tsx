@@ -53,8 +53,10 @@ import {
   Switch,
   Tabs,
   Textarea,
+  Toast,
   Toggle,
   ToggleGroup,
+  Tooltip,
   TopRailSwitcher
 } from '@/components/nftr';
 import { useNftr } from '@/components/nftr-provider';
@@ -92,6 +94,13 @@ const CATALOG_ITEMS = [
   { slug: 'collapsible', title: 'Collapsible', meta: '4 variants · Disclosure Tray', tier: 'free' as const, href: '/docs/components/collapsible' },
   { slug: 'empty', title: 'Empty State', meta: '4 variants · Onboarding Zero State', tier: 'free' as const, href: '/docs/components/empty' },
   { slug: 'onboarding-auth-card', title: 'Onboarding Auth Card', meta: '8 variants · 4-Step Auth Flow', tier: 'free' as const, href: '/docs/components/onboarding-auth-card' },
+  { slug: 'dialog', title: 'Modal & Dialog', meta: '10 variants · Scrim & Glass', tier: 'free' as const, href: '/docs/components/dialog' },
+  { slug: 'drawer', title: 'Drawer', meta: '4 variants · Medium & Large Detent', tier: 'free' as const, href: '/docs/components/drawer' },
+  { slug: 'sheet', title: 'Sheet', meta: '4 variants · Left & Right Panel', tier: 'free' as const, href: '/docs/components/sheet' },
+  { slug: 'toast', title: 'Toast', meta: '10 variants · 5 Tones incl. Glass', tier: 'free' as const, href: '/docs/components/toast' },
+  { slug: 'popover', title: 'Popover', meta: '6 variants · Filter & Glass', tier: 'free' as const, href: '/docs/components/popover' },
+  { slug: 'hover-card', title: 'Hover Card', meta: '4 variants · Profile & Entity', tier: 'free' as const, href: '/docs/components/hover-card' },
+  { slug: 'tooltip', title: 'Tooltip', meta: '8 variants · Dark/Light + Kbd', tier: 'free' as const, href: '/docs/components/tooltip' },
   { slug: 'avatar', title: 'Avatar', meta: '13 variants · 5 Sizes · 4 Tones', tier: 'free' as const, href: '/docs/components/avatar' },
   { slug: 'kbd', title: 'Kbd', meta: '3 variants · Subtle, Outline, Dark', tier: 'free' as const, href: '/docs/components/kbd' },
   { slug: 'label', title: 'Label', meta: '4 variants · Required & Optional', tier: 'free' as const, href: '/docs/components/label' },
@@ -141,8 +150,8 @@ export default function ComponentsCatalogPage() {
             Components &amp; Core Icons
           </h1>
           <p className="mt-2 text-[14px] leading-[var(--nftr-leading-14)] text-[var(--nftr-text-secondary)]">
-            37 live Public Beta components (Waves 1 & 2 complete) and 57 stroke-only icons—click any
-            card to open its interactive docs.
+            44 live NFTR components (43 registry packages + AccordionItem) and 57 stroke-only
+            icons—click any card to open its interactive docs.
           </p>
         </div>
 
@@ -163,7 +172,7 @@ export default function ComponentsCatalogPage() {
               {(
                 [
                   ['all', `All (${CATALOG_ITEMS.length})`],
-                  ['free', 'Free @nftr (36)'],
+                  ['free', 'Free @nftr (43)'],
                   ['pro', 'Pro Preview (1)']
                 ] as const
               ).map(([k, lbl]) => (
@@ -411,6 +420,47 @@ export default function ComponentsCatalogPage() {
                   <PillBadge tone="purple">4 Interactive Steps</PillBadge>
                   <span className="text-[12px] text-[var(--nftr-text-secondary)]">Login · Register · OTP · Setup</span>
                 </div>
+              )}
+              {item.slug === 'dialog' && (
+                <div className="w-[230px] rounded-[10px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] p-3.5 shadow-[var(--nftr-effect-shadow-md)]">
+                  <div className="text-[13px] font-semibold text-[var(--nftr-text-strong)]">Rotate API Key</div>
+                  <div className="mt-1 text-[11px] text-[var(--nftr-text-muted)]">15m grace window active</div>
+                </div>
+              )}
+              {item.slug === 'drawer' && (
+                <div className="flex w-[220px] flex-col items-center rounded-t-[12px] border border-b-0 border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] p-3">
+                  <span className="mb-2 h-1 w-8 rounded-full bg-[var(--nftr-border-default)]" />
+                  <span className="text-[12px] font-medium text-[var(--nftr-text-strong)]">Bottom Drawer</span>
+                </div>
+              )}
+              {item.slug === 'sheet' && (
+                <div className="flex h-[100px] w-[220px] overflow-hidden rounded-[8px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-flat)]">
+                  <div className="flex-1" />
+                  <div className="w-[105px] border-l border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] p-2.5 text-[11px] font-medium text-[var(--nftr-text-strong)]">
+                    Inspector
+                  </div>
+                </div>
+              )}
+              {item.slug === 'toast' && (
+                <Toast density="tight" tone="positive" title="Tokens synced" message="541 vars exported" className="w-[245px]" />
+              )}
+              {item.slug === 'popover' && (
+                <div className="rounded-[10px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] px-4 py-2.5 text-[12px] font-medium text-[var(--nftr-text-strong)] shadow-[var(--nftr-effect-shadow-md)]">
+                  Floating Filter Panel
+                </div>
+              )}
+              {item.slug === 'hover-card' && (
+                <div className="flex items-center gap-2.5 rounded-[10px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] p-3 shadow-[var(--nftr-effect-shadow-md)]">
+                  <Avatar size="sm" tone="purple" initials="PG" />
+                  <div className="text-[12px] font-medium text-[var(--nftr-text-strong)]">PulseGrid</div>
+                </div>
+              )}
+              {item.slug === 'tooltip' && (
+                <Tooltip label="Copy CLI" shortcut="⌘C" tone="dark">
+                  <span className="rounded-[7px] bg-[var(--nftr-text-strong)] px-2.5 py-1 text-[12px] font-medium text-[var(--nftr-surface-canvas)]">
+                    Copy CLI ⌘C
+                  </span>
+                </Tooltip>
               )}
               {item.slug === 'avatar' && (
                 <div className="flex items-center gap-3">
