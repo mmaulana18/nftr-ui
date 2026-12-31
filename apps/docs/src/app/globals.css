@@ -20,3 +20,63 @@
     margin: 0;
   }
 }
+
+/* ==========================================================================
+   NFTR Demo Stage Overrides (Scoped ONLY to component demo boxes)
+   - Density: data-density="tight|normal|relaxed" on .nftr-demo-stage
+   - Surface: data-demo-surface="flat|elevated|glass"
+   - Stroke:  data-demo-stroke="on|off"
+   ========================================================================== */
+
+.nftr-demo-stage {
+  position: relative;
+  transition: background-color 180ms ease;
+}
+
+/* Flat Surface Look inside Demo Stage */
+.nftr-demo-stage[data-demo-surface="flat"] .nftr-surface-elevated,
+.nftr-demo-stage[data-demo-surface="flat"] .nftr-surface-glass,
+.nftr-demo-stage[data-demo-surface="flat"] .nftr-demo-surface-target {
+  background: var(--nftr-surface-flat) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Elevated Surface Look inside Demo Stage */
+.nftr-demo-stage[data-demo-surface="elevated"] .nftr-demo-surface-target {
+  background: var(--nftr-surface-elevated);
+  box-shadow: var(--nftr-effect-card-elevated-soft);
+}
+
+/* Glass Surface Look inside Demo Stage: subtle ambient mesh so frosted blur pops */
+.nftr-demo-stage[data-demo-surface="glass"] {
+  background-image:
+    radial-gradient(circle at 18% 24%, color-mix(in srgb, var(--nftr-brand-primary) 18%, transparent), transparent 46%),
+    radial-gradient(circle at 82% 76%, color-mix(in srgb, var(--nftr-chart-4) 20%, transparent), transparent 48%),
+    radial-gradient(circle at 52% 48%, color-mix(in srgb, var(--nftr-chart-2) 14%, transparent), transparent 55%) !important;
+}
+
+.nftr-demo-stage[data-demo-surface="glass"] .nftr-surface-elevated,
+.nftr-demo-stage[data-demo-surface="glass"] .nftr-surface-flat,
+.nftr-demo-stage[data-demo-surface="glass"] .nftr-demo-surface-target {
+  background: var(--nftr-surface-glass) !important;
+  border-color: var(--nftr-border-glass) !important;
+  box-shadow: var(--nftr-effect-glass-surface) !important;
+  backdrop-filter: blur(16px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+}
+
+/* Stroke Off Mode inside Demo Stage: removes 1px component strokes/borders cleanly */
+.nftr-demo-stage[data-demo-stroke="off"] {
+  --nftr-border-default: transparent;
+  --nftr-border-subtle: transparent;
+  --nftr-border-strong: transparent;
+  --nftr-border-glass: transparent;
+  --nftr-sidebar-border: transparent;
+}
+
+.nftr-demo-stage[data-demo-stroke="off"] * {
+  border-color: transparent !important;
+  outline-color: transparent !important;
+}

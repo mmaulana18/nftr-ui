@@ -112,6 +112,362 @@ export interface ComponentDocSpec {
   renderPreview: (density: NftrDensity) => React.ReactNode;
 }
 
+function InteractiveButtonDemo({ density }: { density: NftrDensity }) {
+  const [lastAction, setLastAction] = React.useState<string | null>(null);
+  const [count, setCount] = React.useState(0);
+
+  const fire = (label: string) => {
+    setCount(c => c + 1);
+    setLastAction(label);
+  };
+
+  return (
+    <div className="flex flex-col items-center gap-5">
+      <div className="flex flex-wrap items-center justify-center gap-3.5">
+        <Button variant="primary" size="md" density={density} onClick={() => fire('Cluster deployed')}>
+          <SparklesIcon size={16} />
+          Deploy Cluster
+        </Button>
+        <Button variant="secondary" size="md" density={density} onClick={() => fire('Endpoint added')}>
+          <PlusIcon size={16} />
+          Add Endpoint
+        </Button>
+        <Button variant="subtle" size="md" density={density} onClick={() => fire('Subtle action triggered')}>
+          Subtle Action
+        </Button>
+        <Button variant="ghost" size="md" density={density} onClick={() => fire('Ghost clicked')}>
+          Ghost
+        </Button>
+      </div>
+      <div className="flex flex-wrap items-center justify-center gap-3.5">
+        <Button variant="primary" size="sm" density={density} onClick={() => fire('Small primary clicked')}>
+          Small
+        </Button>
+        <Button variant="primary" size="md" density={density} forceFocus onClick={() => fire('Focused button clicked')}>
+          Focused
+        </Button>
+        <Button variant="primary" size="lg" density={density} onClick={() => fire('Large tactile clicked')}>
+          Large Tactile
+        </Button>
+        <Button variant="primary" size="md" density={density} disabled>
+          Disabled
+        </Button>
+      </div>
+      <p className="text-[12px] text-[var(--nftr-text-muted)]">
+        {lastAction ? `${lastAction} · ${count} click${count > 1 ? 's' : ''}` : 'Click any button to test tactile press feedback'}
+      </p>
+    </div>
+  );
+}
+
+function InteractiveIconButtonDemo({ density }: { density: NftrDensity }) {
+  const [hasNotif, setHasNotif] = React.useState(true);
+  const [status, setStatus] = React.useState('Click any icon button to test interaction');
+
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <div className="flex flex-wrap items-center justify-center gap-3.5">
+        <IconButton
+          variant="outline"
+          size="md"
+          density={density}
+          showBadge={hasNotif}
+          aria-label="Notifications"
+          onClick={() => {
+            setHasNotif(v => !v);
+            setStatus(hasNotif ? 'Notifications marked read' : 'Unread badge restored');
+          }}
+        >
+          <BellIcon size={16} />
+        </IconButton>
+        <IconButton
+          variant="primary"
+          size="md"
+          density={density}
+          aria-label="Generate"
+          onClick={() => setStatus('AI generation triggered')}
+        >
+          <SparklesIcon size={16} />
+        </IconButton>
+        <IconButton
+          variant="primary"
+          size="md"
+          density={density}
+          forceFocus
+          aria-label="Focused"
+          onClick={() => setStatus('Primary focus ring button clicked')}
+        >
+          <ZapIcon size={16} />
+        </IconButton>
+        <IconButton
+          variant="ghost"
+          size="md"
+          density={density}
+          aria-label="Settings"
+          onClick={() => setStatus('Opened settings panel')}
+        >
+          <SettingsIcon size={16} />
+        </IconButton>
+        <IconButton
+          variant="outline"
+          size="sm"
+          density={density}
+          aria-label="Globe"
+          onClick={() => setStatus('Switched edge region')}
+        >
+          <GlobeIcon size={15} />
+        </IconButton>
+        <IconButton
+          variant="outline"
+          size="lg"
+          density={density}
+          aria-label="Copy"
+          onClick={() => setStatus('Copied snippet to clipboard')}
+        >
+          <CopyIcon size={18} />
+        </IconButton>
+      </div>
+      <span className="text-[12px] text-[var(--nftr-text-muted)]">{status}</span>
+    </div>
+  );
+}
+
+function InteractiveSidebarDemo({ density }: { density: NftrDensity }) {
+  const [activeId, setActiveId] = React.useState('overview');
+  const [useBrand, setUseBrand] = React.useState(false);
+
+  const items = [
+    { id: 'overview', label: 'Telemetry Overview', icon: <HomeIcon size={16} />, badge: '14' },
+    { id: 'clusters', label: 'Live Clusters', icon: <GlobeIcon size={16} /> },
+    { id: 'keys', label: 'API Keys', icon: <SettingsIcon size={16} />, badge: '4' },
+    { id: 'upgrade', label: 'Pro Registry', icon: <SparklesIcon size={16} /> }
+  ];
+
+  return (
+    <div className="flex w-full max-w-[280px] flex-col gap-3">
+      <div className="flex w-full flex-col gap-1.5 rounded-[12px] border border-[var(--nftr-sidebar-border)] bg-[var(--nftr-sidebar-bg)] p-3">
+        {items.map(it => (
+          <SidebarNavItem
+            key={it.id}
+            density={density}
+            label={it.label}
+            icon={it.icon}
+            badge={it.badge}
+            state={activeId === it.id ? (useBrand ? 'active-brand' : 'active') : 'default'}
+            onClick={() => setActiveId(it.id)}
+          />
+        ))}
+      </div>
+      <div className="flex justify-center">
+        <Switch
+          density="tight"
+          label="Active Brand Purple style"
+          checked={useBrand}
+          onCheckedChange={setUseBrand}
+        />
+      </div>
+    </div>
+  );
+}
+
+function InteractiveAlertDemo({ density }: { density: NftrDensity }) {
+  const [showCritical, setShowCritical] = React.useState(true);
+  const [showWarning, setShowWarning] = React.useState(true);
+
+  return (
+    <div className="flex w-full max-w-[560px] flex-col gap-3.5">
+      {showCritical && (
+        <div className="relative">
+          <Alert
+            density={density}
+            layout="inline-banner"
+            tone="critical"
+            title="Payment failed for INV-2080"
+            description="Could not charge $490.00 to card ending in 4242."
+            date="2m ago"
+          />
+          <button
+            type="button"
+            onClick={() => setShowCritical(false)}
+            className="absolute top-2.5 right-3 cursor-pointer text-[11px] font-medium text-[var(--nftr-text-muted)] hover:text-[var(--nftr-text-strong)]"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
+      {showWarning && (
+        <div className="relative">
+          <Alert
+            density={density}
+            layout="alert-card"
+            tone="warning"
+            title="US-West H100 Quota at 84%"
+            description="Auto-scaling policy will provision 4 burst nodes when utilization passes 90%."
+            date="Live"
+          />
+          <button
+            type="button"
+            onClick={() => setShowWarning(false)}
+            className="absolute top-3 right-3 cursor-pointer text-[11px] font-medium text-[var(--nftr-text-muted)] hover:text-[var(--nftr-text-strong)]"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
+      {(!showCritical || !showWarning) && (
+        <div className="flex justify-center">
+          <Button
+            variant="secondary"
+            size="sm"
+            density={density}
+            onClick={() => {
+              setShowCritical(true);
+              setShowWarning(true);
+            }}
+          >
+            Restore dismissed alerts
+          </Button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function InteractiveChatThreadDemo({ density }: { density: NftrDensity }) {
+  const [activeId, setActiveId] = React.useState('copilot');
+  const [readIds, setReadIds] = React.useState<string[]>(['copilot', 'ops']);
+
+  const threads = [
+    { id: 'copilot', name: 'PulseGrid Copilot', initials: 'AI', preview: 'P95 latency stabilized at 38ms across 14 regions.', time: '2m' },
+    { id: 'alerts', name: 'Infra Alerts', initials: 'IA', preview: 'US-West H100 quota crossed 84% threshold.', time: '14m' },
+    { id: 'ops', name: 'Design Ops', initials: 'DO', preview: '541 tokens exported cleanly to nftr-tokens.css.', time: '1h' }
+  ];
+
+  return (
+    <div className="flex w-full max-w-[340px] flex-col gap-1 rounded-[12px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] p-2">
+      {threads.map(t => (
+        <ChatThreadRow
+          key={t.id}
+          density={density}
+          name={t.name}
+          initials={t.initials}
+          preview={t.preview}
+          time={t.time}
+          state={activeId === t.id ? 'active' : readIds.includes(t.id) ? 'default' : 'unread'}
+          onClick={() => {
+            setActiveId(t.id);
+            if (!readIds.includes(t.id)) setReadIds(prev => [...prev, t.id]);
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function InteractiveChatBubbleDemo({ density }: { density: NftrDensity }) {
+  const [draft, setDraft] = React.useState('');
+  const [messages, setMessages] = React.useState<
+    { id: number; direction: 'incoming' | 'outgoing'; sender: string; time: string; message: string }[]
+  >([
+    {
+      id: 1,
+      direction: 'outgoing',
+      sender: 'You',
+      time: '14:02',
+      message: 'Summarize inference spend for this week and flag any cluster over 80% quota.'
+    },
+    {
+      id: 2,
+      direction: 'incoming',
+      sender: 'PulseGrid Copilot',
+      time: '14:02',
+      message: 'Weekly spend is $12,480 (+9.4%). Only US-West H100 is above threshold at 84%; 4 burst nodes are queued.'
+    }
+  ]);
+
+  const sendMessage = (e: React.FormEvent) => {
+    e.preventDefault();
+    const text = draft.trim();
+    if (!text) return;
+    const now = new Date();
+    const time = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    setMessages(prev => [
+      ...prev,
+      { id: Date.now(), direction: 'outgoing', sender: 'You', time, message: text },
+      {
+        id: Date.now() + 1,
+        direction: 'incoming',
+        sender: 'PulseGrid Copilot',
+        time,
+        message: `Got it — checked live telemetry for "${text}". All 14 regions remain within SLA.`
+      }
+    ]);
+    setDraft('');
+  };
+
+  return (
+    <div className="flex w-full max-w-[460px] flex-col gap-3">
+      <div className="flex max-h-[260px] flex-col gap-3 overflow-y-auto pr-1">
+        {messages.map(m => (
+          <ChatBubble
+            key={m.id}
+            density={density}
+            direction={m.direction}
+            sender={m.sender}
+            time={m.time}
+            message={m.message}
+          />
+        ))}
+      </div>
+      <form onSubmit={sendMessage} className="flex items-center gap-2 border-t border-[var(--nftr-border-subtle)] pt-3">
+        <InputField
+          density={density}
+          placeholder="Send a test message..."
+          value={draft}
+          onChange={e => setDraft(e.target.value)}
+          className="flex-1"
+        />
+        <Button type="submit" variant="primary" size="md" density={density}>
+          <SendIcon size={14} />
+          Send
+        </Button>
+      </form>
+    </div>
+  );
+}
+
+function InteractiveProgressDemo({ density }: { density: NftrDensity }) {
+  const [val, setVal] = React.useState(74);
+
+  return (
+    <div className="flex w-full max-w-[460px] flex-col gap-5">
+      <Slider label="Adjust live meter value" value={val} min={0} max={100} onValueChange={setVal} />
+      <ProgressMeters
+        density={density}
+        type="linear-progress"
+        label="H100 Inference Pool"
+        value={val}
+        tone={val >= 85 ? 'warning' : 'positive'}
+      />
+      <ProgressMeters
+        density={density}
+        type="channel-bar"
+        label="Cloudflare Edge"
+        icon={<GlobeIcon size={15} />}
+        value={Math.max(0, val - 18)}
+        tone="brand"
+      />
+      <ProgressMeters
+        density={density}
+        type="segmented-ticks"
+        label="Monthly Token Credits"
+        value={val}
+        tone="brand"
+      />
+    </div>
+  );
+}
+
 export const COMPONENT_DOCS: ComponentDocSpec[] = [
   {
     slug: 'button',
@@ -151,40 +507,7 @@ export function Example() {
       ['size', '"sm" | "md" | "lg"', '"md"', 'Height scale aligned to Apple HIG 4px grid'],
       ['disabled', 'boolean', 'false', 'Disables interaction and softens visual contrast']
     ],
-    renderPreview: density => (
-      <div className="flex flex-col items-center gap-5">
-        <div className="flex flex-wrap items-center justify-center gap-3.5">
-          <Button variant="primary" size="md" density={density}>
-            <SparklesIcon size={16} />
-            Deploy Cluster
-          </Button>
-          <Button variant="secondary" size="md" density={density}>
-            <PlusIcon size={16} />
-            Add Endpoint
-          </Button>
-          <Button variant="subtle" size="md" density={density}>
-            Subtle Action
-          </Button>
-          <Button variant="ghost" size="md" density={density}>
-            Ghost
-          </Button>
-        </div>
-        <div className="flex flex-wrap items-center justify-center gap-3.5">
-          <Button variant="primary" size="sm" density={density}>
-            Small
-          </Button>
-          <Button variant="primary" size="md" density={density} forceFocus>
-            Focused
-          </Button>
-          <Button variant="primary" size="lg" density={density}>
-            Large Tactile
-          </Button>
-          <Button variant="primary" size="md" density={density} disabled>
-            Disabled
-          </Button>
-        </div>
-      </div>
-    )
+    renderPreview: density => <InteractiveButtonDemo density={density} />
   },
   {
     slug: 'pill-badge',
@@ -543,28 +866,7 @@ export function Example() {
       ['showBadge', 'boolean', 'false', 'Displays an absolute top-right notification dot'],
       ['density', '"tight" | "normal" | "relaxed"', '"relaxed"', 'Sets active icon stroke density']
     ],
-    renderPreview: density => (
-      <div className="flex flex-wrap items-center justify-center gap-3.5">
-        <IconButton variant="outline" size="md" density={density} showBadge aria-label="Notifications">
-          <BellIcon size={16} />
-        </IconButton>
-        <IconButton variant="primary" size="md" density={density} aria-label="Generate">
-          <SparklesIcon size={16} />
-        </IconButton>
-        <IconButton variant="primary" size="md" density={density} forceFocus aria-label="Focused">
-          <ZapIcon size={16} />
-        </IconButton>
-        <IconButton variant="ghost" size="md" density={density} aria-label="Settings">
-          <SettingsIcon size={16} />
-        </IconButton>
-        <IconButton variant="outline" size="sm" density={density} aria-label="Globe">
-          <GlobeIcon size={15} />
-        </IconButton>
-        <IconButton variant="outline" size="lg" density={density} aria-label="Copy">
-          <CopyIcon size={18} />
-        </IconButton>
-      </div>
-    )
+    renderPreview: density => <InteractiveIconButtonDemo density={density} />
   },
   {
     slug: 'toggle',
@@ -1157,14 +1459,7 @@ export function Example() {
       ['icon / badge', 'ReactNode / string | number', '—', 'Leading 16px icon and trailing count pill'],
       ['density', '"tight" | "normal" | "relaxed"', '"relaxed"', 'Row height: 32, 36, or 40px']
     ],
-    renderPreview: density => (
-      <div className="flex w-full max-w-[260px] flex-col gap-1.5 rounded-[12px] border border-[var(--nftr-sidebar-border)] bg-[var(--nftr-sidebar-bg)] p-3">
-        <SidebarNavItem density={density} label="Telemetry Overview" icon={<HomeIcon size={16} />} state="active" badge="14" />
-        <SidebarNavItem density={density} label="Live Clusters" icon={<GlobeIcon size={16} />} state="default" />
-        <SidebarNavItem density={density} label="API Keys" icon={<SettingsIcon size={16} />} state="default" badge="4" />
-        <SidebarNavItem density={density} label="Active Brand CTA" icon={<SparklesIcon size={16} />} state="active-brand" />
-      </div>
-    )
+    renderPreview: density => <InteractiveSidebarDemo density={density} />
   },
   {
     slug: 'top-rail-switcher',
@@ -1477,26 +1772,7 @@ export function Example() {
       ['layout', '"alert-card" | "inline-banner" | "compact-inline"', '"alert-card"', 'Vertical card or horizontal banner layout'],
       ['title / description / date', 'string', '—', 'Alert heading, supporting detail, and timestamp']
     ],
-    renderPreview: density => (
-      <div className="flex w-full max-w-[560px] flex-col gap-3.5">
-        <Alert
-          density={density}
-          layout="inline-banner"
-          tone="critical"
-          title="Payment failed for INV-2080"
-          description="Could not charge $490.00 to card ending in 4242."
-          date="2m ago"
-        />
-        <Alert
-          density={density}
-          layout="alert-card"
-          tone="warning"
-          title="US-West H100 Quota at 84%"
-          description="Auto-scaling policy will provision 4 burst nodes when utilization passes 90%."
-          date="Live"
-        />
-      </div>
-    )
+    renderPreview: density => <InteractiveAlertDemo density={density} />
   },
   {
     slug: 'app-integration-card',
@@ -2333,13 +2609,7 @@ export function Example() {
       ['state', '"default" | "active" | "unread"', '"default"', 'Visual emphasis and purple unread dot'],
       ['name / preview / time', 'string', '—', 'Thread title, message snippet, and timestamp']
     ],
-    renderPreview: density => (
-      <div className="flex w-full max-w-[320px] flex-col gap-1 rounded-[12px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] p-2">
-        <ChatThreadRow density={density} name="PulseGrid Copilot" initials="AI" preview="P95 latency stabilized at 38ms across 14 regions." time="2m" state="active" />
-        <ChatThreadRow density={density} name="Infra Alerts" initials="IA" preview="US-West H100 quota crossed 84% threshold." time="14m" state="unread" />
-        <ChatThreadRow density={density} name="Design Ops" initials="DO" preview="541 tokens exported cleanly to nftr-tokens.css." time="1h" state="default" />
-      </div>
-    )
+    renderPreview: density => <InteractiveChatThreadDemo density={density} />
   },
   {
     slug: 'chat-bubble',
@@ -2367,24 +2637,7 @@ export function Example() {
       ['direction', '"incoming" | "outgoing"', '"incoming"', 'Left-aligned elevated or right-aligned brand purple bubble'],
       ['message / sender / time', 'string', '—', 'Message copy, optional author label, and timestamp']
     ],
-    renderPreview: density => (
-      <div className="flex w-full max-w-[440px] flex-col gap-3">
-        <ChatBubble
-          density={density}
-          direction="outgoing"
-          sender="You"
-          time="14:02"
-          message="Summarize inference spend for this week and flag any cluster over 80% quota."
-        />
-        <ChatBubble
-          density={density}
-          direction="incoming"
-          sender="PulseGrid Copilot"
-          time="14:02"
-          message="Weekly spend is $12,480 (+9.4%). Only US-West H100 is above threshold at 84%; 4 burst nodes are queued."
-        />
-      </div>
-    )
+    renderPreview: density => <InteractiveChatBubbleDemo density={density} />
   },
   {
     slug: 'data-table',
@@ -2453,14 +2706,7 @@ export function Example() {
       ['value', 'number', '0', 'Percentage fill from 0 to 100'],
       ['tone', '"brand" | "positive" | "warning" | "critical"', '"positive"', 'Semantic fill color']
     ],
-    renderPreview: density => (
-      <div className="flex w-full max-w-[460px] flex-col gap-5">
-        <ProgressMeters density={density} type="linear-progress" label="H100 Inference Pool" value={78} tone="positive" />
-        <ProgressMeters density={density} type="channel-bar" label="Cloudflare Edge" icon={<GlobeIcon size={15} />} value={54} tone="brand" />
-        <ProgressMeters density={density} type="segmented-ticks" label="Monthly Token Credits" value={68} tone="brand" />
-        <ProgressMeters density={density} type="linear-progress" label="Empty Onboarding Quota" value={0} tone="brand" />
-      </div>
-    )
+    renderPreview: density => <InteractiveProgressDemo density={density} />
   },
   {
     slug: 'step-line-chart-card',

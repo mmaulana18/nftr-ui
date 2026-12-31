@@ -4,76 +4,43 @@ import * as React from 'react';
 import Link from 'next/link';
 import {
   AlertCircleIcon,
+  CheckIcon,
   CommandIcon,
   CpuIcon,
-  DownloadIcon,
   GlobeIcon,
   ServerIcon,
   SparklesIcon,
-  TrendingUpIcon,
   ZapIcon
 } from '@nftr/icons';
-import { Button, PillBadge } from '@/components/nftr';
+import {
+  Button,
+  Checkbox,
+  PillBadge,
+  ProgressMeters,
+  Slider,
+  StepLineChartCard,
+  Switch
+} from '@/components/nftr';
 import { CopyButton } from '@/components/copy-button';
-import { DensitySwitcher } from '@/components/density-switcher';
+import { DemoControls } from '@/components/demo-controls';
+import { DemoStage } from '@/components/demo-stage';
 import { useNftr } from '@/components/nftr-provider';
 import { cn } from '@/lib/utils';
 
 type StageTab = 'pulsegrid' | 'controls' | 'tokens';
-type Horizon = 'daily' | 'weekly' | 'monthly' | 'yearly';
-
-const CHART_SERIES: Record<
-  Horizon,
-  { headline: string; delta: string; subtitle: string; tooltip: string; labels: string[]; current: string; previous: string }
-> = {
-  daily: {
-    headline: '$2,340',
-    delta: '+6.1%',
-    subtitle: 'vs. $2,205 yesterday',
-    tooltip: '$412 · 16:00',
-    labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', '23:59'],
-    current: 'M 0 132 H 95 V 118 H 190 V 88 H 285 V 62 H 380 V 44 H 475 V 74 H 570 V 102 H 640',
-    previous: 'M 0 144 H 95 V 134 H 190 V 108 H 285 V 86 H 380 V 72 H 475 V 92 H 570 V 116 H 640'
-  },
-  weekly: {
-    headline: '$12,480',
-    delta: '+9.4%',
-    subtitle: 'vs. $11,408 last week',
-    tooltip: '$2,340 · Thu',
-    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-    current: 'M 0 124 H 95 V 98 H 190 V 106 H 285 V 72 H 380 V 46 H 475 V 68 H 570 V 114 H 640',
-    previous: 'M 0 136 H 95 V 118 H 190 V 124 H 285 V 96 H 380 V 78 H 475 V 90 H 570 V 128 H 640'
-  },
-  monthly: {
-    headline: '$54,920',
-    delta: '+14.2%',
-    subtitle: 'vs. $48,091 last month',
-    tooltip: '$16,120 · W3',
-    labels: ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7'],
-    current: 'M 0 138 H 95 V 110 H 190 V 84 H 285 V 54 H 380 V 64 H 475 V 48 H 570 V 66 H 640',
-    previous: 'M 0 146 H 95 V 126 H 190 V 104 H 285 V 84 H 380 V 90 H 475 V 78 H 570 V 94 H 640'
-  },
-  yearly: {
-    headline: '$642,890',
-    delta: '+28.6%',
-    subtitle: 'vs. $499,914 last year',
-    tooltip: '$74,200 · Q3',
-    labels: ['Jan', 'Mar', 'May', 'Jul', 'Sep', 'Nov', 'Dec'],
-    current: 'M 0 142 H 95 V 122 H 190 V 96 H 285 V 76 H 380 V 48 H 475 V 38 H 570 V 52 H 640',
-    previous: 'M 0 150 H 95 V 136 H 190 V 118 H 285 V 100 H 380 V 84 H 475 V 72 H 570 V 88 H 640'
-  }
-};
 
 export default function LandingPage() {
-  const { density, strokeLabel } = useNftr();
+  const { density, surface, strokeEnabled, strokeLabel } = useNftr();
   const [stageTab, setStageTab] = React.useState<StageTab>('pulsegrid');
-  const [horizon, setHorizon] = React.useState<Horizon>('weekly');
-
-  const activeSeries = CHART_SERIES[horizon];
+  const [deployCount, setDeployCount] = React.useState(0);
+  const [autoScale, setAutoScale] = React.useState(true);
+  const [strictTokens, setStrictTokens] = React.useState(true);
+  const [quotaLimit, setQuotaLimit] = React.useState(84);
+  const [alertDismissed, setAlertDismissed] = React.useState(false);
 
   return (
     <main className="flex flex-col">
-      {/* Hero Section */}
+      {/* Hero Section (Permanently Relaxed) */}
       <section className="mx-auto flex w-full max-w-[1280px] flex-col items-center px-6 pt-16 pb-12 text-center lg:px-10">
         <PillBadge tone="purple" showDot>
           Open-Code Registry · 541 Tokens · 65 Multi-Density Masters
@@ -92,13 +59,13 @@ export default function LandingPage() {
 
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <Link href="/components" className="no-underline">
-            <Button variant="primary" size="lg" density={density}>
+            <Button variant="primary" size="lg" density="relaxed">
               <SparklesIcon size={16} />
               Browse Components
             </Button>
           </Link>
           <Link href="/docs/installation" className="no-underline">
-            <Button variant="secondary" size="lg" density={density}>
+            <Button variant="secondary" size="lg" density="relaxed">
               <CommandIcon size={16} />
               Installation Guide
             </Button>
@@ -123,8 +90,8 @@ export default function LandingPage() {
               {(
                 [
                   ['pulsegrid', 'PulseGrid Demo'],
-                  ['controls', 'Controls'],
-                  ['tokens', 'Tokens']
+                  ['controls', 'Interactive Controls'],
+                  ['tokens', 'Surface Looks']
                 ] as const
               ).map(([key, label]) => (
                 <button
@@ -144,15 +111,15 @@ export default function LandingPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">
-              <DensitySwitcher />
+              <DemoControls />
               <PillBadge tone="neutral" showDot>
-                Stroke: {strokeLabel}
+                Icon: {strokeLabel}
               </PillBadge>
             </div>
           </div>
 
-          {/* Stage Body */}
-          <div
+          {/* Isolated Demo Stage Body */}
+          <DemoStage
             className="bg-[var(--nftr-surface-canvas)]"
             style={{
               padding: 'var(--nftr-card-padding)',
@@ -166,15 +133,15 @@ export default function LandingPage() {
                 {/* 3 KPI Cards */}
                 <div className="grid grid-cols-1 gap-[var(--nftr-grid-gutter)] md:grid-cols-3">
                   {[
-                    { icon: ServerIcon, label: 'Active Clusters', value: '14 Regions', delta: '+12.4%' },
+                    { icon: ServerIcon, label: 'Active Clusters', value: `${14 + deployCount} Regions`, delta: '+12.4%' },
                     { icon: ZapIcon, label: 'Monthly Inference Spend', value: '$142,890', delta: '+8.4%' },
-                    { icon: CpuIcon, label: 'Global P95 Latency', value: '38 ms', delta: '-11.0%' }
+                    { icon: CpuIcon, label: 'Global P95 Latency', value: `${Math.max(24, 38 - deployCount * 2)} ms`, delta: '-11.0%' }
                   ].map(kpi => {
                     const Icon = kpi.icon;
                     return (
                       <div
                         key={kpi.label}
-                        className="flex flex-col gap-3 rounded-[12px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] shadow-[var(--nftr-effect-card-elevated-soft)]"
+                        className="nftr-surface-elevated flex flex-col gap-3 rounded-[12px] border border-[var(--nftr-border-default)]"
                         style={{ padding: 'var(--nftr-card-padding)' }}
                       >
                         <div className="flex h-8 w-8 items-center justify-center rounded-[8px] border border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-subtle)] text-[var(--nftr-text-secondary)]">
@@ -182,7 +149,7 @@ export default function LandingPage() {
                         </div>
                         <span className="text-[13px] text-[var(--nftr-text-secondary)]">{kpi.label}</span>
                         <div className="flex items-center justify-between gap-2">
-                          <strong className="text-[24px] font-semibold leading-7 tracking-[-0.02em] text-[var(--nftr-text-strong)]">
+                          <strong className="text-[24px] font-semibold leading-7 tracking-[-0.02em] tabular-nums text-[var(--nftr-text-strong)]">
                             {kpi.value}
                           </strong>
                           <PillBadge tone="green" showDot>
@@ -194,139 +161,56 @@ export default function LandingPage() {
                   })}
                 </div>
 
-                {/* Split Row: Step-Line Chart + Right Stack */}
+                {/* Split Row: Hover-Interactive Step-Line Chart + Right Stack */}
                 <div className="grid grid-cols-1 gap-[var(--nftr-grid-gutter)] lg:grid-cols-[1fr_390px]">
-                  {/* Step-Line Chart Card */}
-                  <div
-                    className="flex flex-col justify-between gap-5 rounded-[12px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] shadow-[var(--nftr-effect-card-elevated-soft)]"
-                    style={{ padding: 'var(--nftr-card-padding)' }}
-                  >
-                    <div className="flex flex-wrap items-start justify-between gap-4">
-                      <div>
-                        <p className="text-[13px] font-medium text-[var(--nftr-text-secondary)]">
-                          API Inference Spend
-                        </p>
-                        <p className="mt-1 text-[28px] font-semibold leading-8 tracking-[-0.02em] text-[var(--nftr-text-strong)]">
-                          {activeSeries.headline}
-                        </p>
-                        <p className="mt-1.5 inline-flex items-center gap-1.5 text-[12px] text-[var(--nftr-text-secondary)]">
-                          <TrendingUpIcon size={13} className="text-[var(--nftr-status-positive)]" />
-                          <span className="font-medium text-[var(--nftr-status-positive)]">
-                            {activeSeries.delta}
-                          </span>
-                          <span>{activeSeries.subtitle}</span>
-                        </p>
-                      </div>
+                  <StepLineChartCard density={density} />
 
-                      <div className="flex flex-col items-end gap-2">
-                        <div className="inline-flex rounded-[8px] border border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-control)] p-1">
-                          {(['daily', 'weekly', 'monthly', 'yearly'] as const).map(h => (
-                            <button
-                              key={h}
-                              type="button"
-                              onClick={() => setHorizon(h)}
-                              className={cn(
-                                'cursor-pointer rounded-[6px] px-2.5 py-1 text-[12px] font-medium capitalize transition-all',
-                                horizon === h
-                                  ? 'bg-[var(--nftr-surface-elevated)] text-[var(--nftr-text-strong)] shadow-[var(--nftr-effect-button-secondary-tactile)]'
-                                  : 'text-[var(--nftr-text-secondary)] hover:text-[var(--nftr-text-strong)]'
-                              )}
-                            >
-                              {h}
-                            </button>
-                          ))}
-                        </div>
-                        <div className="flex items-center gap-4 text-[12px] text-[var(--nftr-text-secondary)]">
-                          <span className="inline-flex items-center gap-1.5">
-                            <span className="h-2 w-2 rounded-full bg-[var(--nftr-chart-1)]" />
-                            Current period
-                          </span>
-                          <span className="inline-flex items-center gap-1.5">
-                            <span className="h-2 w-2 rounded-full bg-[var(--nftr-chart-4)]" />
-                            Previous period
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Orthogonal 90° Step-Line SVG */}
-                    <div className="relative pt-4">
-                      <div className="pointer-events-none absolute top-1 left-[58%] -translate-x-1/2 rounded-[6px] bg-[var(--nftr-text-strong)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--nftr-surface-canvas)] shadow-sm">
-                        {activeSeries.tooltip}
-                      </div>
-                      <svg viewBox="0 0 640 165" className="h-[175px] w-full overflow-visible">
-                        {[32, 74, 116, 158].map(y => (
-                          <line
-                            key={y}
-                            x1="0"
-                            y1={y}
-                            x2="640"
-                            y2={y}
-                            stroke="var(--nftr-border-subtle)"
-                            strokeWidth="1"
-                          />
-                        ))}
-                        <path
-                          d={activeSeries.previous}
-                          fill="none"
-                          stroke="var(--nftr-chart-4)"
-                          strokeWidth="1.5"
-                        />
-                        <path
-                          d={activeSeries.current}
-                          fill="none"
-                          stroke="var(--nftr-chart-1)"
-                          strokeWidth="2"
-                        />
-                        <circle
-                          cx="380"
-                          cy="46"
-                          r="4.5"
-                          fill="var(--nftr-chart-1)"
-                          stroke="var(--nftr-surface-canvas)"
-                          strokeWidth="2"
-                        />
-                      </svg>
-                      <div className="mt-2 flex justify-between text-[11px] text-[var(--nftr-text-muted)]">
-                        {activeSeries.labels.map(lbl => (
-                          <span key={lbl}>{lbl}</span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="flex items-center justify-between border-t border-[var(--nftr-border-subtle)] pt-3.5 text-[13px]">
-                      <span className="font-medium text-[var(--nftr-text-strong)]">
-                        View detailed breakdown →
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 text-[var(--nftr-text-secondary)]">
-                        <DownloadIcon size={14} />
-                        Download CSV
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Right Stack: Alert + Cluster Allocation */}
+                  {/* Right Stack: Interactive Alert + Cluster Allocation */}
                   <div className="flex flex-col gap-[var(--nftr-card-gap)]">
                     <div
-                      className="rounded-[12px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] shadow-[var(--nftr-effect-card-elevated-soft)]"
+                      className="nftr-surface-elevated rounded-[12px] border border-[var(--nftr-border-default)]"
                       style={{ padding: 'var(--nftr-card-padding)' }}
                     >
-                      <div className="flex items-center justify-between">
-                        <span className="flex h-7 w-7 items-center justify-center rounded-[7px] bg-[var(--nftr-status-warning-subtle)] text-[var(--nftr-status-warning)]">
-                          <AlertCircleIcon size={15} />
-                        </span>
-                        <span className="text-[12px] text-[var(--nftr-text-muted)]">Live</span>
-                      </div>
-                      <h3 className="mt-3 text-[14px] font-semibold text-[var(--nftr-text-strong)]">
-                        US-West H100 Quota at 84%
-                      </h3>
-                      <p className="mt-1.5 text-[13px] leading-[var(--nftr-leading-13)] text-[var(--nftr-text-secondary)]">
-                        Auto-scaling policy will provision 4 burst nodes when utilization passes 90%.
-                      </p>
+                      {alertDismissed ? (
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="text-[13px] text-[var(--nftr-text-secondary)]">
+                            Quota alert acknowledged.
+                          </span>
+                          <Button
+                            variant="subtle"
+                            size="sm"
+                            density={density}
+                            onClick={() => setAlertDismissed(false)}
+                          >
+                            Restore
+                          </Button>
+                        </div>
+                      ) : (
+                        <>
+                          <div className="flex items-center justify-between">
+                            <span className="flex h-7 w-7 items-center justify-center rounded-[7px] bg-[var(--nftr-status-warning-subtle)] text-[var(--nftr-status-warning)]">
+                              <AlertCircleIcon size={15} />
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => setAlertDismissed(true)}
+                              className="cursor-pointer text-[12px] text-[var(--nftr-text-muted)] hover:text-[var(--nftr-text-strong)]"
+                            >
+                              Dismiss
+                            </button>
+                          </div>
+                          <h3 className="mt-3 text-[14px] font-semibold text-[var(--nftr-text-strong)]">
+                            US-West H100 Quota at {quotaLimit}%
+                          </h3>
+                          <p className="mt-1.5 text-[13px] leading-[var(--nftr-leading-13)] text-[var(--nftr-text-secondary)]">
+                            Auto-scaling policy {autoScale ? 'will provision' : 'is paused for'} 4 burst nodes when utilization passes 90%.
+                          </p>
+                        </>
+                      )}
                     </div>
 
                     <div
-                      className="flex flex-1 flex-col justify-between gap-4 rounded-[12px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] shadow-[var(--nftr-effect-card-elevated-soft)]"
+                      className="nftr-surface-elevated flex flex-1 flex-col justify-between gap-4 rounded-[12px] border border-[var(--nftr-border-default)]"
                       style={{ padding: 'var(--nftr-card-padding)' }}
                     >
                       <div className="flex items-center justify-between">
@@ -337,30 +221,28 @@ export default function LandingPage() {
                           Healthy
                         </PillBadge>
                       </div>
-
                       <div className="flex flex-col gap-3.5">
-                        {[
-                          { label: 'H100 Inference Pool', pct: 78 },
-                          { label: 'L40S Batch Workers', pct: 54 },
-                          { label: 'Edge Rerankers', pct: 31 }
-                        ].map(item => (
-                          <div key={item.label} className="flex flex-col gap-1.5">
-                            <span className="text-[13px] text-[var(--nftr-text-secondary)]">
-                              {item.label}
-                            </span>
-                            <div className="flex items-center gap-3">
-                              <div className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--nftr-surface-control)]">
-                                <div
-                                  className="h-full rounded-full bg-[var(--nftr-status-positive)] transition-all"
-                                  style={{ width: `${item.pct}%` }}
-                                />
-                              </div>
-                              <span className="w-9 text-right font-mono text-[12px] font-medium text-[var(--nftr-text-strong)]">
-                                {item.pct}%
-                              </span>
-                            </div>
-                          </div>
-                        ))}
+                        <ProgressMeters
+                          density={density}
+                          type="linear-progress"
+                          label="H100 Inference Pool"
+                          value={Math.min(100, quotaLimit)}
+                          tone={quotaLimit >= 85 ? 'warning' : 'positive'}
+                        />
+                        <ProgressMeters
+                          density={density}
+                          type="linear-progress"
+                          label="L40S Batch Workers"
+                          value={54}
+                          tone="brand"
+                        />
+                        <ProgressMeters
+                          density={density}
+                          type="linear-progress"
+                          label="Edge Rerankers"
+                          value={31}
+                          tone="positive"
+                        />
                       </div>
                     </div>
                   </div>
@@ -369,35 +251,60 @@ export default function LandingPage() {
             )}
 
             {stageTab === 'controls' && (
-              <div className="flex flex-col items-center justify-center gap-6 py-12">
-                <div className="flex flex-wrap items-center justify-center gap-3.5">
-                  <Button variant="primary" size="md" density={density}>
-                    <SparklesIcon size={16} />
-                    Deploy Cluster
-                  </Button>
-                  <Button variant="secondary" size="md" density={density}>
-                    Secondary Tactile
-                  </Button>
-                  <Button variant="subtle" size="md" density={density}>
-                    Subtle Action
-                  </Button>
-                  <Button variant="ghost" size="md" density={density}>
-                    Ghost
-                  </Button>
+              <div className="nftr-surface-elevated mx-auto flex w-full max-w-[780px] flex-col gap-6 rounded-[14px] border border-[var(--nftr-border-default)] p-7">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <Button
+                      variant="primary"
+                      size="md"
+                      density={density}
+                      onClick={() => setDeployCount(c => c + 1)}
+                    >
+                      {deployCount > 0 ? <CheckIcon size={16} /> : <SparklesIcon size={16} />}
+                      {deployCount > 0 ? `Deployed (${deployCount})` : 'Deploy Cluster'}
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      size="md"
+                      density={density}
+                      onClick={() => setDeployCount(0)}
+                    >
+                      Reset
+                    </Button>
+                    <Button variant="subtle" size="md" density={density} forceFocus>
+                      Focused Ring
+                    </Button>
+                  </div>
+
+                  <PillBadge tone="purple" showDot>
+                    {density} · {surface} · stroke {strokeEnabled ? 'on' : 'off'}
+                  </PillBadge>
                 </div>
-                <div className="flex flex-wrap items-center justify-center gap-3.5">
-                  <Button variant="primary" size="sm" density={density}>
-                    Small
-                  </Button>
-                  <Button variant="primary" size="md" density={density} forceFocus>
-                    Focused Double-Ring
-                  </Button>
-                  <Button variant="primary" size="lg" density={density}>
-                    Large Tactile
-                  </Button>
-                  <Button variant="primary" size="md" density={density} disabled>
-                    Disabled
-                  </Button>
+
+                <div className="grid grid-cols-1 gap-5 border-t border-[var(--nftr-border-subtle)] pt-5 sm:grid-cols-2">
+                  <div className="flex flex-col gap-3">
+                    <Switch
+                      density={density}
+                      label="Auto-scale burst nodes"
+                      checked={autoScale}
+                      onCheckedChange={setAutoScale}
+                    />
+                    <Checkbox
+                      density={density}
+                      label="Enforce 0 raw hex tokens"
+                      checked={strictTokens}
+                      onCheckedChange={setStrictTokens}
+                    />
+                  </div>
+                  <div className="flex flex-col justify-center gap-2">
+                    <Slider
+                      label="Quota alert threshold"
+                      value={quotaLimit}
+                      min={40}
+                      max={100}
+                      onValueChange={setQuotaLimit}
+                    />
+                  </div>
                 </div>
               </div>
             )}
@@ -434,7 +341,7 @@ export default function LandingPage() {
                 </div>
               </div>
             )}
-          </div>
+          </DemoStage>
         </div>
       </section>
 

@@ -5,60 +5,96 @@ import { cn } from '@/lib/utils';
 
 export type ChartHorizon = 'daily' | 'weekly' | 'monthly' | 'yearly';
 
-const HORIZON_DATA: Record<
-  ChartHorizon,
-  {
-    headline: string;
-    delta: string;
-    subtitle: string;
-    tooltip: string;
-    labels: string[];
-    currentPath: string;
-    previousPath: string;
-    dot: { x: number; y: number };
-  }
-> = {
+interface StepPoint {
+  label: string;
+  currentVal: string;
+  previousVal: string;
+  delta: string;
+  x: number;
+  y: number;
+  prevY: number;
+}
+
+interface HorizonSeries {
+  headline: string;
+  delta: string;
+  subtitle: string;
+  points: StepPoint[];
+}
+
+const HORIZON_DATA: Record<ChartHorizon, HorizonSeries> = {
   daily: {
     headline: '$2,340',
     delta: '+6.1%',
     subtitle: 'vs. $2,205 yesterday',
-    tooltip: '$412 · 16:00',
-    labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', '23:59'],
-    currentPath: 'M 0 132 H 95 V 118 H 190 V 88 H 285 V 62 H 380 V 44 H 475 V 74 H 570 V 102 H 640',
-    previousPath: 'M 0 144 H 95 V 134 H 190 V 108 H 285 V 86 H 380 V 72 H 475 V 92 H 570 V 116 H 640',
-    dot: { x: 380, y: 44 }
+    points: [
+      { label: '00:00', currentVal: '$184', previousVal: '$170', delta: '+8.2%', x: 0, y: 132, prevY: 144 },
+      { label: '04:00', currentVal: '$226', previousVal: '$202', delta: '+11.9%', x: 95, y: 118, prevY: 134 },
+      { label: '08:00', currentVal: '$318', previousVal: '$284', delta: '+12.0%', x: 190, y: 88, prevY: 108 },
+      { label: '12:00', currentVal: '$374', previousVal: '$338', delta: '+10.7%', x: 285, y: 62, prevY: 86 },
+      { label: '16:00', currentVal: '$412', previousVal: '$368', delta: '+12.0%', x: 380, y: 44, prevY: 72 },
+      { label: '20:00', currentVal: '$348', previousVal: '$312', delta: '+11.5%', x: 475, y: 74, prevY: 92 },
+      { label: '23:59', currentVal: '$278', previousVal: '$256', delta: '+8.6%', x: 570, y: 102, prevY: 116 }
+    ]
   },
   weekly: {
     headline: '$12,480',
     delta: '+9.4%',
     subtitle: 'vs. $11,408 last week',
-    tooltip: '$2,340 · Thu',
-    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-    currentPath: 'M 0 124 H 95 V 98 H 190 V 106 H 285 V 72 H 380 V 46 H 475 V 68 H 570 V 114 H 640',
-    previousPath: 'M 0 136 H 95 V 118 H 190 V 124 H 285 V 96 H 380 V 78 H 475 V 90 H 570 V 128 H 640',
-    dot: { x: 380, y: 46 }
+    points: [
+      { label: 'Mon', currentVal: '$1,420', previousVal: '$1,310', delta: '+8.4%', x: 0, y: 124, prevY: 136 },
+      { label: 'Tue', currentVal: '$1,790', previousVal: '$1,620', delta: '+10.5%', x: 95, y: 98, prevY: 118 },
+      { label: 'Wed', currentVal: '$1,680', previousVal: '$1,540', delta: '+9.1%', x: 190, y: 106, prevY: 124 },
+      { label: 'Thu', currentVal: '$2,110', previousVal: '$1,890', delta: '+11.6%', x: 285, y: 72, prevY: 96 },
+      { label: 'Fri', currentVal: '$2,340', previousVal: '$2,074', delta: '+12.8%', x: 380, y: 46, prevY: 78 },
+      { label: 'Sat', currentVal: '$1,920', previousVal: '$1,780', delta: '+7.9%', x: 475, y: 68, prevY: 90 },
+      { label: 'Sun', currentVal: '$1,220', previousVal: '$1,194', delta: '+2.2%', x: 570, y: 114, prevY: 128 }
+    ]
   },
   monthly: {
     headline: '$54,920',
     delta: '+14.2%',
     subtitle: 'vs. $48,091 last month',
-    tooltip: '$16,120 · W3',
-    labels: ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7'],
-    currentPath: 'M 0 138 H 95 V 110 H 190 V 84 H 285 V 54 H 380 V 64 H 475 V 48 H 570 V 66 H 640',
-    previousPath: 'M 0 146 H 95 V 126 H 190 V 104 H 285 V 84 H 380 V 90 H 475 V 78 H 570 V 94 H 640',
-    dot: { x: 475, y: 48 }
+    points: [
+      { label: 'W1', currentVal: '$6,420', previousVal: '$5,810', delta: '+10.5%', x: 0, y: 138, prevY: 146 },
+      { label: 'W2', currentVal: '$7,840', previousVal: '$6,920', delta: '+13.3%', x: 95, y: 110, prevY: 126 },
+      { label: 'W3', currentVal: '$9,120', previousVal: '$7,850', delta: '+16.2%', x: 190, y: 84, prevY: 104 },
+      { label: 'W4', currentVal: '$10,640', previousVal: '$9,140', delta: '+16.4%', x: 285, y: 54, prevY: 84 },
+      { label: 'W5', currentVal: '$9,880', previousVal: '$8,690', delta: '+13.7%', x: 380, y: 64, prevY: 90 },
+      { label: 'W6', currentVal: '$11,020', previousVal: '$9,681', delta: '+13.8%', x: 475, y: 48, prevY: 78 },
+      { label: 'W7', currentVal: '$9,410', previousVal: '$8,410', delta: '+11.9%', x: 570, y: 66, prevY: 94 }
+    ]
   },
   yearly: {
     headline: '$642,890',
     delta: '+28.6%',
     subtitle: 'vs. $499,914 last year',
-    tooltip: '$74,200 · Sep',
-    labels: ['Jan', 'Mar', 'May', 'Jul', 'Sep', 'Nov', 'Dec'],
-    currentPath: 'M 0 142 H 95 V 122 H 190 V 96 H 285 V 76 H 380 V 48 H 475 V 38 H 570 V 52 H 640',
-    previousPath: 'M 0 150 H 95 V 136 H 190 V 118 H 285 V 100 H 380 V 84 H 475 V 72 H 570 V 88 H 640',
-    dot: { x: 475, y: 38 }
+    points: [
+      { label: 'Jan', currentVal: '$48,200', previousVal: '$39,400', delta: '+22.3%', x: 0, y: 142, prevY: 150 },
+      { label: 'Mar', currentVal: '$62,800', previousVal: '$51,200', delta: '+22.7%', x: 95, y: 122, prevY: 136 },
+      { label: 'May', currentVal: '$84,100', previousVal: '$67,800', delta: '+24.0%', x: 190, y: 96, prevY: 118 },
+      { label: 'Jul', currentVal: '$98,400', previousVal: '$76,900', delta: '+28.0%', x: 285, y: 76, prevY: 100 },
+      { label: 'Sep', currentVal: '$118,900', previousVal: '$88,200', delta: '+34.8%', x: 380, y: 48, prevY: 84 },
+      { label: 'Nov', currentVal: '$124,600', previousVal: '$94,800', delta: '+31.4%', x: 475, y: 38, prevY: 72 },
+      { label: 'Dec', currentVal: '$105,890', previousVal: '$81,614', delta: '+29.7%', x: 570, y: 52, prevY: 88 }
+    ]
   }
 };
+
+function buildStepPath(points: StepPoint[], usePrev = false): string {
+  const stepWidth = 95;
+  let d = '';
+  points.forEach((pt, idx) => {
+    const y = usePrev ? pt.prevY : pt.y;
+    const xEnd = idx === points.length - 1 ? 640 : pt.x + stepWidth;
+    if (idx === 0) {
+      d += `M ${pt.x} ${y} H ${xEnd}`;
+    } else {
+      d += ` V ${y} H ${xEnd}`;
+    }
+  });
+  return d;
+}
 
 export interface StepLineChartCardProps {
   title?: string;
@@ -84,15 +120,40 @@ export function StepLineChartCard({
   className
 }: StepLineChartCardProps) {
   const [internal, setInternal] = React.useState<ChartHorizon>(defaultPeriod);
+  const [hoveredIdx, setHoveredIdx] = React.useState<number | null>(null);
+  const [csvFeedback, setCsvFeedback] = React.useState(false);
+
   const current = controlledPeriod ?? internal;
   const series = HORIZON_DATA[current];
+  const currentPath = React.useMemo(() => buildStepPath(series.points, false), [series.points]);
+  const previousPath = React.useMemo(() => buildStepPath(series.points, true), [series.points]);
+
+  const activePoint = hoveredIdx !== null ? series.points[hoveredIdx] : null;
+  const highlightPoint = activePoint ?? series.points[4];
 
   const select = (p: ChartHorizon) => {
     if (controlledPeriod === undefined) setInternal(p);
+    setHoveredIdx(null);
     onPeriodChange?.(p);
   };
 
+  const handleExportCsv = () => {
+    const rows = [
+      'Period,Current,Previous,Delta',
+      ...series.points.map(p => `${p.label},${p.currentVal},${p.previousVal},${p.delta}`)
+    ].join('\n');
+    try {
+      navigator.clipboard?.writeText(rows);
+    } catch {
+      // ignore
+    }
+    setCsvFeedback(true);
+    setTimeout(() => setCsvFeedback(false), 1800);
+  };
+
   const pad = density === 'tight' ? 'p-4' : density === 'normal' ? 'p-5' : 'p-6';
+  const dotCenterX = highlightPoint.x + (highlightPoint.x === 570 ? 35 : 47.5);
+  const tooltipPct = Math.min(Math.max((dotCenterX / 640) * 100, 14), 86);
 
   return (
     <div
@@ -106,13 +167,17 @@ export function StepLineChartCard({
     >
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-[13px] font-medium text-[var(--nftr-text-secondary)]">{title}</p>
-          <p className="mt-1 text-[28px] font-semibold leading-8 tracking-[-0.02em] text-[var(--nftr-text-strong)]">
-            {series.headline}
+          <p className="text-[13px] font-medium text-[var(--nftr-text-secondary)]">
+            {activePoint ? `${title} · ${activePoint.label}` : title}
+          </p>
+          <p className="mt-1 text-[28px] font-semibold leading-8 tracking-[-0.02em] tabular-nums text-[var(--nftr-text-strong)]">
+            {activePoint ? activePoint.currentVal : series.headline}
           </p>
           <p className="mt-1.5 text-[12px] text-[var(--nftr-text-secondary)]">
-            <span className="font-medium text-[var(--nftr-status-positive)]">{series.delta}</span>{' '}
-            {series.subtitle}
+            <span className="font-medium text-[var(--nftr-status-positive)]">
+              {activePoint ? activePoint.delta : series.delta}
+            </span>{' '}
+            {activePoint ? `vs. ${activePoint.previousVal} prev period` : series.subtitle}
           </p>
         </div>
 
@@ -150,13 +215,16 @@ export function StepLineChartCard({
         </div>
       </div>
 
-      <div className="relative pt-4">
+      <div
+        className="relative pt-5"
+        onMouseLeave={() => setHoveredIdx(null)}
+      >
         {showTooltip && (
           <div
-            style={{ left: `${(series.dot.x / 640) * 100}%` }}
-            className="pointer-events-none absolute top-0 -translate-x-1/2 rounded-[6px] bg-[var(--nftr-text-strong)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--nftr-surface-canvas)] shadow-sm"
+            style={{ left: `${tooltipPct}%` }}
+            className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 whitespace-nowrap rounded-[6px] bg-[var(--nftr-text-strong)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--nftr-surface-canvas)] shadow-sm transition-all duration-150"
           >
-            {series.tooltip}
+            {highlightPoint.currentVal} · {highlightPoint.label} ({highlightPoint.delta})
           </div>
         )}
         <svg viewBox="0 0 640 165" className="h-[175px] w-full overflow-visible">
@@ -171,30 +239,96 @@ export function StepLineChartCard({
               strokeWidth="1"
             />
           ))}
-          <path d={series.previousPath} fill="none" stroke="var(--nftr-chart-4)" strokeWidth="1.5" />
-          <path d={series.currentPath} fill="none" stroke="var(--nftr-chart-1)" strokeWidth="2" />
+
+          {/* Active vertical guide */}
+          <line
+            x1={dotCenterX}
+            y1="14"
+            x2={dotCenterX}
+            y2="160"
+            stroke="var(--nftr-brand-primary)"
+            strokeWidth="1"
+            strokeDasharray="3 3"
+            strokeOpacity={activePoint ? '0.65' : '0.28'}
+          />
+
+          <path d={previousPath} fill="none" stroke="var(--nftr-chart-4)" strokeWidth="1.5" />
+          <path d={currentPath} fill="none" stroke="var(--nftr-chart-1)" strokeWidth="2.2" />
+
+          {/* Previous point marker */}
           <circle
-            cx={series.dot.x}
-            cy={series.dot.y}
-            r="4.5"
+            cx={dotCenterX}
+            cy={highlightPoint.prevY}
+            r={activePoint ? '4' : '3'}
+            fill="var(--nftr-chart-4)"
+            stroke="var(--nftr-surface-canvas)"
+            strokeWidth="1.5"
+          />
+
+          {/* Active current point marker */}
+          <circle
+            cx={dotCenterX}
+            cy={highlightPoint.y}
+            r={activePoint ? '5.5' : '4.5'}
             fill="var(--nftr-chart-1)"
             stroke="var(--nftr-surface-canvas)"
             strokeWidth="2"
           />
+
+          {/* Interactive full-height hover bands */}
+          {series.points.map((pt, idx) => {
+            const w = idx === series.points.length - 1 ? 70 : 95;
+            return (
+              <rect
+                key={pt.label}
+                x={pt.x}
+                y={0}
+                width={w}
+                height={165}
+                fill="transparent"
+                className="cursor-crosshair"
+                onMouseEnter={() => setHoveredIdx(idx)}
+              />
+            );
+          })}
         </svg>
-        <div className="mt-2 flex justify-between text-[11px] text-[var(--nftr-text-muted)]">
-          {series.labels.map(lbl => (
-            <span key={lbl}>{lbl}</span>
+
+        <div className="mt-2 grid grid-cols-7 text-center text-[11px]">
+          {series.points.map((pt, idx) => (
+            <button
+              key={pt.label}
+              type="button"
+              onMouseEnter={() => setHoveredIdx(idx)}
+              onFocus={() => setHoveredIdx(idx)}
+              className={cn(
+                'cursor-pointer rounded px-1 py-0.5 transition-colors',
+                hoveredIdx === idx
+                  ? 'font-semibold text-[var(--nftr-brand-primary)]'
+                  : 'text-[var(--nftr-text-muted)] hover:text-[var(--nftr-text-strong)]'
+              )}
+            >
+              {pt.label}
+            </button>
           ))}
         </div>
       </div>
 
       {showFooter && (
         <div className="flex items-center justify-between border-t border-[var(--nftr-border-subtle)] pt-3.5 text-[13px]">
-          <span className="font-medium text-[var(--nftr-text-strong)]">
-            View detailed breakdown →
-          </span>
-          <span className="text-[var(--nftr-text-secondary)]">Download CSV</span>
+          <button
+            type="button"
+            onClick={() => setHoveredIdx(prev => (prev === null ? 0 : (prev + 1) % series.points.length))}
+            className="cursor-pointer font-medium text-[var(--nftr-text-strong)] transition-colors hover:text-[var(--nftr-brand-primary)]"
+          >
+            Inspect next period →
+          </button>
+          <button
+            type="button"
+            onClick={handleExportCsv}
+            className="cursor-pointer text-[var(--nftr-text-secondary)] transition-colors hover:text-[var(--nftr-text-strong)]"
+          >
+            {csvFeedback ? 'CSV copied ✓' : 'Download CSV'}
+          </button>
         </div>
       )}
     </div>

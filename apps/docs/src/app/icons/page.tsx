@@ -4,7 +4,8 @@ import * as React from 'react';
 import manifest from '@nftr/icons/manifest';
 import { SearchIcon } from '@nftr/icons';
 import { PillBadge } from '@/components/nftr';
-import { DensitySwitcher } from '@/components/density-switcher';
+import { DemoControls } from '@/components/demo-controls';
+import { DemoStage } from '@/components/demo-stage';
 import { useNftr } from '@/components/nftr-provider';
 import { cn } from '@/lib/utils';
 
@@ -73,7 +74,7 @@ export default function IconsCatalogPage() {
           </label>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <DensitySwitcher />
+            <DemoControls />
             <div className="inline-flex rounded-[8px] border border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-control)] p-1">
               {[14, 20, 24].map(sz => (
                 <button
@@ -95,7 +96,7 @@ export default function IconsCatalogPage() {
         </div>
       </header>
 
-      <div className="flex flex-col gap-8">
+      <DemoStage className="flex flex-col gap-8 rounded-[16px] p-1">
         {grouped.map(([category, items]) => (
           <section key={category} className="flex flex-col gap-3">
             <div className="flex items-baseline justify-between">
@@ -114,7 +115,7 @@ export default function IconsCatalogPage() {
                   type="button"
                   onClick={() => handleCopy(ic.componentName, ic.name)}
                   className={cn(
-                    'flex cursor-pointer flex-col items-center justify-center gap-2.5 rounded-[10px] border bg-[var(--nftr-surface-elevated)] px-2.5 py-4 text-[var(--nftr-text-strong)] transition-all hover:border-[var(--nftr-brand-primary)]',
+                    'nftr-demo-surface-target flex cursor-pointer flex-col items-center justify-center gap-2.5 rounded-[10px] border bg-[var(--nftr-surface-elevated)] px-2.5 py-4 text-[var(--nftr-text-strong)] transition-all hover:border-[var(--nftr-brand-primary)]',
                     copiedName === ic.name
                       ? 'border-[var(--nftr-status-positive)]'
                       : 'border-[var(--nftr-border-default)]'
@@ -146,7 +147,7 @@ export default function IconsCatalogPage() {
             </div>
           </section>
         ))}
-      </div>
+      </DemoStage>
     </main>
   );
 }

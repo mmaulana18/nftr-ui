@@ -64,6 +64,31 @@ import {
   Tooltip,
   TopRailSwitcher
 } from '@/components/nftr';
+import { DemoControls } from '@/components/demo-controls';
+import { DemoStage } from '@/components/demo-stage';
+import {
+  MiniAreaDemo,
+  MiniBarDemo,
+  MiniButtonDemo,
+  MiniCalendarDemo,
+  MiniComboDemo,
+  MiniCommandDemo,
+  MiniContextMenuDemo,
+  MiniDataTableDemo,
+  MiniDialogDemo,
+  MiniDrawerDemo,
+  MiniDropdownDemo,
+  MiniFunnelDemo,
+  MiniGaugeDemo,
+  MiniHeatmapDemo,
+  MiniHoverCardDemo,
+  MiniIconButtonDemo,
+  MiniOnboardingDemo,
+  MiniPopoverDemo,
+  MiniSankeyDemo,
+  MiniSheetDemo,
+  MiniStepLineDemo
+} from '@/components/catalog-mini-demos';
 import { useNftr } from '@/components/nftr-provider';
 import { cn } from '@/lib/utils';
 
@@ -215,47 +240,22 @@ export default function ComponentsCatalogPage() {
             </div>
           </div>
 
-          <PillBadge tone="purple" showDot>
-            Density: {density} · {strokeLabel}
-          </PillBadge>
+          <DemoControls />
         </div>
       </header>
 
       {/* Components Grid */}
       <section className="grid grid-cols-1 gap-[var(--nftr-grid-gutter)] md:grid-cols-2 lg:grid-cols-3">
         {visibleItems.map(item => (
-          <Link
+          <div
             key={item.slug}
-            href={item.href}
-            className="group flex flex-col gap-4 rounded-[12px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] p-5 shadow-[var(--nftr-effect-card-elevated-soft)] transition-all hover:border-[var(--nftr-border-focus)] no-underline"
+            className="group flex flex-col gap-4 rounded-[12px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] p-5 shadow-[var(--nftr-effect-card-elevated-soft)] transition-all hover:border-[var(--nftr-border-focus)]"
           >
-            <div className="flex h-[160px] items-center justify-center rounded-[8px] border border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-subtle)] p-4">
-              {item.slug === 'button' && (
-                <div className="flex items-center gap-2.5">
-                  <Button variant="primary" size="md" density={density}>
-                    <SparklesIcon size={15} />
-                    Deploy
-                  </Button>
-                  <Button variant="secondary" size="md" density={density}>
-                    Secondary
-                  </Button>
-                </div>
-              )}
-              {item.slug === 'icon-button' && (
-                <div className="flex items-center gap-2.5">
-                  <IconButton variant="outline" showBadge aria-label="Bell">
-                    <BellIcon size={16} />
-                  </IconButton>
-                  <IconButton variant="primary" aria-label="Sparkles">
-                    <SparklesIcon size={16} />
-                  </IconButton>
-                  <IconButton variant="primary" forceFocus aria-label="Focused">
-                    <ZapIcon size={16} />
-                  </IconButton>
-                </div>
-              )}
+            <DemoStage className="flex h-[176px] items-center justify-center rounded-[10px] border border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-subtle)] p-4">
+              {item.slug === 'button' && <MiniButtonDemo density={density} />}
+              {item.slug === 'icon-button' && <MiniIconButtonDemo density={density} />}
               {item.slug === 'toggle' && (
-                <div className="flex items-center gap-2.5" onClick={e => e.preventDefault()}>
+                <div className="flex items-center gap-2.5">
                   <Toggle variant="outline" density={density} defaultPressed>
                     Pinned
                   </Toggle>
@@ -265,28 +265,24 @@ export default function ComponentsCatalogPage() {
                 </div>
               )}
               {item.slug === 'toggle-group' && (
-                <div onClick={e => e.preventDefault()}>
-                  <ToggleGroup
-                    type="single"
-                    density="normal"
-                    defaultValue="weekly"
-                    items={[
-                      { value: 'daily', label: 'Daily' },
-                      { value: 'weekly', label: 'Weekly' },
-                      { value: 'monthly', label: 'Monthly' }
-                    ]}
-                  />
-                </div>
+                <ToggleGroup
+                  type="single"
+                  density={density}
+                  defaultValue="weekly"
+                  items={[
+                    { value: 'daily', label: 'Daily' },
+                    { value: 'weekly', label: 'Weekly' },
+                    { value: 'monthly', label: 'Monthly' }
+                  ]}
+                />
               )}
               {item.slug === 'button-group' && (
-                <div className="flex flex-wrap items-center justify-center gap-2" onClick={e => e.preventDefault()}>
-                  <ButtonGroup
-                    type="split-primary"
-                    density="normal"
-                    primaryLabel="Deploy"
-                    primaryIcon={<SparklesIcon size={14} />}
-                  />
-                </div>
+                <ButtonGroup
+                  type="split-primary"
+                  density={density}
+                  primaryLabel="Deploy"
+                  primaryIcon={<SparklesIcon size={14} />}
+                />
               )}
               {item.slug === 'pill-badge' && (
                 <div className="flex flex-wrap items-center justify-center gap-2">
@@ -296,10 +292,10 @@ export default function ComponentsCatalogPage() {
                 </div>
               )}
               {item.slug === 'input-field' && (
-                <div className="w-full max-w-[250px]" onClick={e => e.preventDefault()}>
+                <div className="w-full max-w-[250px]">
                   <InputField
                     variant="search"
-                    density="normal"
+                    density={density}
                     placeholder="Filter clusters..."
                     leftIcon={<SearchIcon size={14} />}
                     shortcut="⌘K"
@@ -307,129 +303,119 @@ export default function ComponentsCatalogPage() {
                 </div>
               )}
               {item.slug === 'select' && (
-                <div onClick={e => e.preventDefault()}>
-                  <Select
-                    variant="inline-status"
-                    showDot
-                    density="normal"
-                    options={[
-                      { value: 'healthy', label: 'All Healthy' },
-                      { value: 'warn', label: 'Quota 84%' }
-                    ]}
-                  />
-                </div>
+                <Select
+                  variant="inline-status"
+                  showDot
+                  density={density}
+                  options={[
+                    { value: 'healthy', label: 'All Healthy' },
+                    { value: 'warn', label: 'Quota 84%' }
+                  ]}
+                />
               )}
               {item.slug === 'textarea' && (
-                <div className="w-full max-w-[240px]" onClick={e => e.preventDefault()}>
-                  <Textarea size="sm" density="tight" placeholder="Incident notes..." />
+                <div className="w-full max-w-[240px]">
+                  <Textarea size="sm" density={density} placeholder="Incident notes..." />
                 </div>
               )}
               {item.slug === 'checkbox' && (
-                <div className="flex flex-col gap-2" onClick={e => e.preventDefault()}>
-                  <Checkbox defaultChecked label="Auto-scale" />
-                  <Checkbox defaultChecked="indeterminate" label="Partial" />
+                <div className="flex flex-col gap-2">
+                  <Checkbox density={density} defaultChecked label="Auto-scale" />
+                  <Checkbox density={density} defaultChecked="indeterminate" label="Partial" />
                 </div>
               )}
               {item.slug === 'switch' && (
-                <div className="flex flex-col gap-2.5" onClick={e => e.preventDefault()}>
-                  <Switch defaultChecked label="Live Stream" />
+                <div className="flex flex-col gap-2.5">
+                  <Switch density={density} defaultChecked label="Live Stream" />
                 </div>
               )}
               {item.slug === 'radio' && (
-                <div onClick={e => e.preventDefault()}>
-                  <RadioGroup
-                    name="Tier"
-                    density="tight"
-                    defaultValue="pro"
-                    options={[
-                      { value: 'free', label: '@nftr Free' },
-                      { value: 'pro', label: '@nftr-pro' }
-                    ]}
-                  />
-                </div>
+                <RadioGroup
+                  name={`tier-${item.slug}`}
+                  density={density}
+                  defaultValue="pro"
+                  options={[
+                    { value: 'free', label: '@nftr Free' },
+                    { value: 'pro', label: '@nftr-pro' }
+                  ]}
+                />
               )}
               {item.slug === 'field' && (
-                <div className="w-full max-w-[230px]" onClick={e => e.preventDefault()}>
-                  <Field label="Endpoint" required density="tight">
-                    <InputField density="tight" placeholder="https://api..." />
+                <div className="w-full max-w-[230px]">
+                  <Field label="Endpoint" required density={density}>
+                    <InputField density={density} placeholder="https://api..." />
                   </Field>
                 </div>
               )}
               {item.slug === 'input-group' && (
-                <div className="w-full max-w-[250px]" onClick={e => e.preventDefault()}>
-                  <InputGroup density="tight" prefix="https://" defaultValue="nftr.ui" />
+                <div className="w-full max-w-[250px]">
+                  <InputGroup density={density} prefix="https://" defaultValue="nftr.ui" />
                 </div>
               )}
               {item.slug === 'input-otp' && (
-                <div onClick={e => e.preventDefault()}>
-                  <InputOTP length={4} density="tight" defaultValue="482" />
-                </div>
+                <InputOTP length={4} density={density} defaultValue="482" />
               )}
               {item.slug === 'sidebar-nav-item' && (
-                <div className="w-[210px]" onClick={e => e.preventDefault()}>
-                  <SidebarNavItem label="Telemetry" icon={<HomeIcon size={15} />} state="active" badge="14" density="normal" />
+                <div className="w-[210px]">
+                  <SidebarNavItem label="Telemetry" icon={<HomeIcon size={15} />} state="active" badge="14" density={density} />
                 </div>
               )}
               {item.slug === 'top-rail-switcher' && (
-                <div onClick={e => e.preventDefault()}>
-                  <TopRailSwitcher
-                    density="normal"
-                    defaultActiveId="home"
-                    items={[
-                      { id: 'home', label: 'Home', icon: <HomeIcon size={14} /> },
-                      { id: 'net', label: 'Edge', icon: <GlobeIcon size={14} /> },
-                      { id: 'cfg', label: 'Ops', icon: <SettingsIcon size={14} /> }
-                    ]}
-                  />
-                </div>
+                <TopRailSwitcher
+                  density={density}
+                  defaultActiveId="home"
+                  items={[
+                    { id: 'home', label: 'Home', icon: <HomeIcon size={14} /> },
+                    { id: 'net', label: 'Edge', icon: <GlobeIcon size={14} /> },
+                    { id: 'cfg', label: 'Ops', icon: <SettingsIcon size={14} /> }
+                  ]}
+                />
               )}
               {item.slug === 'breadcrumb' && (
                 <Breadcrumb items={[{ label: 'Docs' }, { label: 'Components' }, { label: 'Tabs' }]} />
               )}
               {item.slug === 'tabs' && (
-                <div onClick={e => e.preventDefault()}>
-                  <Tabs
-                    type="segmented"
-                    density="tight"
-                    defaultValue="weekly"
-                    items={[
-                      { value: 'daily', label: 'Daily' },
-                      { value: 'weekly', label: 'Weekly' },
-                      { value: 'monthly', label: 'Monthly' }
-                    ]}
-                  />
-                </div>
+                <Tabs
+                  type="segmented"
+                  density={density}
+                  defaultValue="weekly"
+                  items={[
+                    { value: 'daily', label: 'Daily' },
+                    { value: 'weekly', label: 'Weekly' },
+                    { value: 'monthly', label: 'Monthly' }
+                  ]}
+                />
               )}
               {item.slug === 'pagination' && (
-                <div className="w-full max-w-[260px]" onClick={e => e.preventDefault()}>
-                  <Pagination defaultPage={2} totalPages={5} density="tight" />
+                <div className="w-full max-w-[260px]">
+                  <Pagination defaultPage={2} totalPages={5} density={density} />
                 </div>
               )}
               {item.slug === 'card' && (
-                <Card variant="elevated" density="tight" title="Elevated Soft" footerMeta="Look 2" className="w-[220px]" />
+                <Card variant="elevated" density={density} title="Elevated Soft" footerMeta="Look 2" className="w-[220px]" />
               )}
               {item.slug === 'kpi-card' && (
-                <KpiCard layout="compact" density="tight" label="P95 Latency" value="38 ms" trend="-11%" className="w-[220px]" />
+                <KpiCard layout="compact" density={density} label="P95 Latency" value="38 ms" trend="-11%" className="w-[220px]" />
               )}
               {item.slug === 'alert' && (
-                <Alert layout="compact-inline" tone="warning" title="Quota at 84%" description="4 burst nodes" className="w-[245px]" />
+                <Alert layout="compact-inline" density={density} tone="warning" title="Quota at 84%" description="4 burst nodes" className="w-[245px]" />
               )}
               {item.slug === 'app-integration-card' && (
-                <div className="w-[235px]" onClick={e => e.preventDefault()}>
-                  <AppIntegrationCard appName="Cloudflare" category="Edge" description="Live traces" status="connected" density="tight" />
+                <div className="w-[235px]">
+                  <AppIntegrationCard appName="Cloudflare" category="Edge" description="Live traces" status="connected" density={density} />
                 </div>
               )}
               {item.slug === 'info-member-tile' && (
-                <InfoMemberTile type="member-tile" initials="MY" title="M. Maulana" subtitle="ops@nftr.ui" value="Owner" density="tight" className="w-[245px]" />
+                <InfoMemberTile type="member-tile" initials="MY" title="M. Maulana" subtitle="ops@nftr.ui" value="Owner" density={density} className="w-[245px]" />
               )}
               {item.slug === 'accordion' && (
-                <div className="w-[245px]" onClick={e => e.preventDefault()}>
-                  <Accordion density="tight" items={[{ id: 'a', question: 'Own the code?', answer: '100% open-code.' }]} />
+                <div className="w-[245px]">
+                  <Accordion density={density} items={[{ id: 'a', question: 'Own the code?', answer: '100% open-code.' }]} />
                 </div>
               )}
               {item.slug === 'collapsible' && (
-                <div className="w-[235px]" onClick={e => e.preventDefault()}>
-                  <Collapsible heading="Routing Headers" badge="3" defaultOpen={false} density="tight">
+                <div className="w-[235px]">
+                  <Collapsible heading="Routing Headers" badge="3" defaultOpen={false} density={density}>
                     <span className="text-[12px]">us-west-2</span>
                   </Collapsible>
                 </div>
@@ -437,96 +423,40 @@ export default function ComponentsCatalogPage() {
               {item.slug === 'empty' && (
                 <EmptyState size="compact" title="No streams yet" description="Connect a cluster." className="py-4" />
               )}
-              {item.slug === 'onboarding-auth-card' && (
-                <div className="flex flex-col items-center gap-2 text-center">
-                  <PillBadge tone="purple">4 Interactive Steps</PillBadge>
-                  <span className="text-[12px] text-[var(--nftr-text-secondary)]">Login · Register · OTP · Setup</span>
-                </div>
-              )}
-              {item.slug === 'dialog' && (
-                <div className="w-[230px] rounded-[10px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] p-3.5 shadow-[var(--nftr-effect-shadow-md)]">
-                  <div className="text-[13px] font-semibold text-[var(--nftr-text-strong)]">Rotate API Key</div>
-                  <div className="mt-1 text-[11px] text-[var(--nftr-text-muted)]">15m grace window active</div>
-                </div>
-              )}
-              {item.slug === 'drawer' && (
-                <div className="flex w-[220px] flex-col items-center rounded-t-[12px] border border-b-0 border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] p-3">
-                  <span className="mb-2 h-1 w-8 rounded-full bg-[var(--nftr-border-default)]" />
-                  <span className="text-[12px] font-medium text-[var(--nftr-text-strong)]">Bottom Drawer</span>
-                </div>
-              )}
-              {item.slug === 'sheet' && (
-                <div className="flex h-[100px] w-[220px] overflow-hidden rounded-[8px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-flat)]">
-                  <div className="flex-1" />
-                  <div className="w-[105px] border-l border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] p-2.5 text-[11px] font-medium text-[var(--nftr-text-strong)]">
-                    Inspector
-                  </div>
-                </div>
-              )}
+              {item.slug === 'onboarding-auth-card' && <MiniOnboardingDemo />}
+              {item.slug === 'dialog' && <MiniDialogDemo density={density} />}
+              {item.slug === 'drawer' && <MiniDrawerDemo density={density} />}
+              {item.slug === 'sheet' && <MiniSheetDemo density={density} />}
               {item.slug === 'toast' && (
-                <Toast density="tight" tone="positive" title="Tokens synced" message="541 vars exported" className="w-[245px]" />
+                <Toast density={density} tone="positive" title="Tokens synced" message="541 vars exported" className="w-[245px]" />
               )}
-              {item.slug === 'popover' && (
-                <div className="rounded-[10px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] px-4 py-2.5 text-[12px] font-medium text-[var(--nftr-text-strong)] shadow-[var(--nftr-effect-shadow-md)]">
-                  Floating Filter Panel
-                </div>
-              )}
-              {item.slug === 'hover-card' && (
-                <div className="flex items-center gap-2.5 rounded-[10px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] p-3 shadow-[var(--nftr-effect-shadow-md)]">
-                  <Avatar size="sm" tone="purple" initials="PG" />
-                  <div className="text-[12px] font-medium text-[var(--nftr-text-strong)]">PulseGrid</div>
-                </div>
-              )}
+              {item.slug === 'popover' && <MiniPopoverDemo density={density} />}
+              {item.slug === 'hover-card' && <MiniHoverCardDemo />}
               {item.slug === 'tooltip' && (
                 <Tooltip label="Copy CLI" shortcut="⌘C" tone="dark">
-                  <span className="rounded-[7px] bg-[var(--nftr-text-strong)] px-2.5 py-1 text-[12px] font-medium text-[var(--nftr-surface-canvas)]">
-                    Copy CLI ⌘C
+                  <span className="cursor-pointer rounded-[7px] bg-[var(--nftr-text-strong)] px-2.5 py-1 text-[12px] font-medium text-[var(--nftr-surface-canvas)]">
+                    Hover me ⌘C
                   </span>
                 </Tooltip>
               )}
-              {item.slug === 'dropdown-menu' && (
-                <div className="w-[210px] rounded-[9px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] p-1.5 text-[12px] shadow-[var(--nftr-effect-shadow-sm)]">
-                  <div className="rounded-[6px] bg-[var(--nftr-sidebar-item-active)] px-2.5 py-1.5 font-medium text-[var(--nftr-text-strong)]">Copy Endpoint</div>
-                  <div className="px-2.5 py-1.5 text-[var(--nftr-status-critical)]">Drain Cluster</div>
-                </div>
-              )}
-              {item.slug === 'context-menu' && (
-                <div className="rounded-[8px] border border-dashed border-[var(--nftr-border-default)] px-4 py-3 text-[12px] text-[var(--nftr-text-secondary)]">
-                  Right-click actions ⌘I
-                </div>
-              )}
-              {item.slug === 'command' && (
-                <div className="flex w-[225px] items-center justify-between rounded-[8px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] px-3 py-2 text-[12px] text-[var(--nftr-text-muted)]">
-                  <span>Type a command...</span>
-                  <Kbd tone="outline">⌘K</Kbd>
-                </div>
-              )}
+              {item.slug === 'dropdown-menu' && <MiniDropdownDemo density={density} />}
+              {item.slug === 'context-menu' && <MiniContextMenuDemo />}
+              {item.slug === 'command' && <MiniCommandDemo />}
               {item.slug === 'combobox' && (
-                <div className="w-[225px]" onClick={e => e.preventDefault()}>
-                  <Combobox density="tight" defaultValue="us-west" options={[{ value: 'us-west', label: 'US-West (Oregon)' }, { value: 'eu', label: 'EU-Central' }]} />
+                <div className="w-[225px]">
+                  <Combobox density={density} defaultValue="us-west" options={[{ value: 'us-west', label: 'US-West (Oregon)' }, { value: 'eu', label: 'EU-Central' }]} />
                 </div>
               )}
-              {item.slug === 'calendar' && (
-                <div className="flex items-center gap-1.5 font-mono text-[12px]">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-[6px] bg-[var(--nftr-brand-primary)] text-[var(--nftr-text-inverse)]">12</span>
-                  <span className="flex h-7 w-7 items-center justify-center rounded-[6px] bg-[var(--nftr-primitives-color-purple-light-2)] text-[var(--nftr-brand-primary)]">13</span>
-                  <span className="flex h-7 w-7 items-center justify-center rounded-[6px] bg-[var(--nftr-primitives-color-purple-light-2)] text-[var(--nftr-brand-primary)]">14</span>
-                  <span className="flex h-7 w-7 items-center justify-center rounded-[6px] bg-[var(--nftr-brand-primary)] text-[var(--nftr-text-inverse)]">15</span>
-                </div>
-              )}
-              {item.slug === 'date-picker' && (
-                <div onClick={e => e.preventDefault()}>
-                  <DatePicker density="tight" type="range" />
-                </div>
-              )}
+              {item.slug === 'calendar' && <MiniCalendarDemo />}
+              {item.slug === 'date-picker' && <DatePicker density={density} type="range" />}
               {item.slug === 'chat-thread-row' && (
-                <div className="w-[245px]" onClick={e => e.preventDefault()}>
-                  <ChatThreadRow density="tight" name="PulseGrid AI" initials="AI" preview="P95 stabilized at 38ms" time="2m" state="unread" />
+                <div className="w-[245px]">
+                  <ChatThreadRow density={density} name="PulseGrid AI" initials="AI" preview="P95 stabilized at 38ms" time="2m" state="unread" />
                 </div>
               )}
               {item.slug === 'chat-bubble' && (
                 <div className="w-[235px]">
-                  <ChatBubble density="tight" direction="outgoing" message="Check US-West H100 quota" />
+                  <ChatBubble density={density} direction="outgoing" message="Check US-West H100 quota" />
                 </div>
               )}
               {item.slug === 'avatar' && (
@@ -566,7 +496,7 @@ export default function ComponentsCatalogPage() {
                 </div>
               )}
               {item.slug === 'slider' && (
-                <div className="w-full max-w-[240px]" onClick={e => e.preventDefault()}>
+                <div className="w-full max-w-[240px]">
                   <Slider label="Quota Limit" defaultValue={72} />
                 </div>
               )}
@@ -577,98 +507,42 @@ export default function ComponentsCatalogPage() {
                   <Spinner size="lg" tone="muted" />
                 </div>
               )}
-              {item.slug === 'data-table' && (
-                <div className="w-[245px] overflow-hidden rounded-[8px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] text-[11px]">
-                  <div className="flex justify-between border-b border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-flat)] px-3 py-1.5 font-medium text-[var(--nftr-text-muted)]">
-                    <span>CLUSTER</span><span>SPEND</span>
-                  </div>
-                  <div className="flex justify-between border-b border-[var(--nftr-border-subtle)] px-3 py-2 text-[var(--nftr-text-strong)]">
-                    <span>us-west-h100</span><span className="font-mono">$48,200</span>
-                  </div>
-                  <div className="flex justify-between px-3 py-2 text-[var(--nftr-text-strong)]">
-                    <span>eu-l40s</span><span className="font-mono">$24,910</span>
-                  </div>
-                </div>
-              )}
+              {item.slug === 'data-table' && <MiniDataTableDemo />}
               {item.slug === 'progress-meters' && (
                 <div className="w-[235px]">
-                  <ProgressMeters type="segmented-ticks" label="API Credits" value={72} tone="brand" />
+                  <ProgressMeters density={density} type="segmented-ticks" label="API Credits" value={72} tone="brand" />
                 </div>
               )}
-              {item.slug === 'step-line-chart-card' && (
-                <div className="w-[240px] rounded-[10px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] p-3.5">
-                  <div className="flex items-center justify-between text-[12px] text-[var(--nftr-text-secondary)]">
-                    <span>Inference Spend</span>
-                    <PillBadge tone="purple">+9.4%</PillBadge>
-                  </div>
-                  <div className="mt-1 text-[20px] font-semibold text-[var(--nftr-text-strong)]">$12,480</div>
-                </div>
-              )}
-              {item.slug === 'vertical-bar-chart-card' && (
-                <div className="flex h-20 items-end gap-2">
-                  {[42, 68, 54, 96, 78, 60].map((h, i) => (
-                    <span
-                      key={i}
-                      className="w-4 rounded-t-[4px]"
-                      style={{ height: `${h}%`, backgroundColor: i === 3 ? 'var(--nftr-chart-1)' : 'var(--nftr-chart-2)' }}
-                    />
-                  ))}
-                </div>
-              )}
-              {item.slug === 'combo-bar-line-chart-card' && (
-                <div className="flex flex-col items-center gap-1.5">
-                  <PillBadge tone="purple">99.94% SLA</PillBadge>
-                  <span className="text-[11px] text-[var(--nftr-text-muted)]">Bars + Trend Overlay</span>
-                </div>
-              )}
-              {item.slug === 'area-chart-card' && (
-                <svg viewBox="0 0 180 60" className="h-14 w-44">
-                  <path d="M 0 48 C 40 36, 80 18, 120 26 C 150 32, 165 12, 180 14" fill="none" stroke="var(--nftr-chart-1)" strokeWidth="2.2" />
-                  <path d="M 0 54 C 40 46, 80 34, 120 38 C 150 42, 165 26, 180 28" fill="none" stroke="var(--nftr-chart-4)" strokeWidth="1.6" />
-                </svg>
-              )}
-              {item.slug === 'gauge-rings-card' && (
-                <div className="flex items-center gap-3">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full border-4 border-[var(--nftr-chart-1)] font-mono text-[12px] font-semibold text-[var(--nftr-text-strong)]">
-                    78%
-                  </span>
-                  <span className="text-[12px] text-[var(--nftr-text-secondary)]">Concentric Rings</span>
-                </div>
-              )}
-              {item.slug === 'heatmap-grid-card' && (
-                <div className="grid grid-cols-6 gap-1.5">
-                  {[0.15, 0.4, 0.85, 0.6, 1, 0.3, 0.35, 0.7, 1, 0.8, 0.5, 0.2].map((op, i) => (
-                    <span key={i} className="h-4 w-4 rounded-[3px]" style={{ backgroundColor: 'var(--nftr-chart-1)', opacity: op }} />
-                  ))}
-                </div>
-              )}
-              {item.slug === 'sankey-scatter-card' && (
-                <svg viewBox="0 0 160 56" className="h-14 w-40">
-                  <path d="M 8 14 C 60 14, 100 12, 152 12" fill="none" stroke="var(--nftr-chart-1)" strokeWidth="10" strokeOpacity="0.28" />
-                  <path d="M 8 36 C 60 36, 100 42, 152 42" fill="none" stroke="var(--nftr-chart-4)" strokeWidth="8" strokeOpacity="0.32" />
-                </svg>
-              )}
-              {item.slug === 'acquisition-funnel-card' && (
-                <div className="flex w-[200px] flex-col gap-1.5">
-                  {[100, 72, 46, 24].map((w, i) => (
-                    <div key={i} className="h-2.5 rounded-[4px]" style={{ width: `${w}%`, backgroundColor: `var(--nftr-chart-${i + 1})` }} />
-                  ))}
-                </div>
-              )}
-            </div>
+              {item.slug === 'step-line-chart-card' && <MiniStepLineDemo />}
+              {item.slug === 'vertical-bar-chart-card' && <MiniBarDemo />}
+              {item.slug === 'combo-bar-line-chart-card' && <MiniComboDemo />}
+              {item.slug === 'area-chart-card' && <MiniAreaDemo />}
+              {item.slug === 'gauge-rings-card' && <MiniGaugeDemo />}
+              {item.slug === 'heatmap-grid-card' && <MiniHeatmapDemo />}
+              {item.slug === 'sankey-scatter-card' && <MiniSankeyDemo />}
+              {item.slug === 'acquisition-funnel-card' && <MiniFunnelDemo />}
+            </DemoStage>
 
-            <div className="flex items-center justify-between gap-2">
+            <Link
+              href={item.href}
+              className="flex items-center justify-between gap-2 rounded-[8px] px-1 py-0.5 transition-colors hover:bg-[var(--nftr-surface-subtle)] no-underline"
+            >
               <div>
                 <h2 className="text-[14px] font-medium text-[var(--nftr-text-strong)] group-hover:text-[var(--nftr-brand-primary)]">
                   {item.title}
                 </h2>
                 <p className="text-[12px] text-[var(--nftr-text-muted)]">{item.meta}</p>
               </div>
-              <PillBadge tone={item.tier === 'pro' ? 'purple' : 'green'} showDot>
-                {item.tier === 'pro' ? '@nftr-pro' : '@nftr · Free'}
-              </PillBadge>
-            </div>
-          </Link>
+              <div className="flex items-center gap-2">
+                <PillBadge tone={item.tier === 'pro' ? 'purple' : 'green'} showDot>
+                  {item.tier === 'pro' ? '@nftr-pro' : '@nftr · Free'}
+                </PillBadge>
+                <span className="text-[12px] font-medium text-[var(--nftr-text-muted)] group-hover:text-[var(--nftr-brand-primary)]">
+                  →
+                </span>
+              </div>
+            </Link>
+          </div>
         ))}
       </section>
 
@@ -690,7 +564,7 @@ export default function ComponentsCatalogPage() {
             </p>
           </div>
           <Link href="/icons" className="no-underline">
-            <Button variant="secondary" size="md" density={density}>
+            <Button variant="secondary" size="md" density="relaxed">
               View All 57 Icons
             </Button>
           </Link>

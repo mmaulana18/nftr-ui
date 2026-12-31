@@ -189,7 +189,7 @@ export default function PricingPage() {
                 <Button
                   variant={tier.featured ? 'primary' : 'secondary'}
                   size="lg"
-                  density={density}
+                  density="relaxed"
                   className="w-full"
                 >
                   {tier.featured && <SparklesIcon size={15} />}
@@ -201,7 +201,7 @@ export default function PricingPage() {
                 <Button
                   variant={tier.featured ? 'primary' : 'secondary'}
                   size="lg"
-                  density={density}
+                  density="relaxed"
                   className="w-full"
                 >
                   {tier.featured && <SparklesIcon size={15} />}
@@ -260,7 +260,7 @@ export default function PricingPage() {
           </h2>
         </div>
         <Accordion
-          density={density}
+          density="relaxed"
           items={[
             {
               id: 'own',

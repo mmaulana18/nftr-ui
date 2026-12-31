@@ -6,7 +6,8 @@ import { CheckIcon, SparklesIcon } from '@nftr/icons';
 import { DocsShell } from '@/components/docs-shell';
 import { Button, PillBadge } from '@/components/nftr';
 import { CopyButton } from '@/components/copy-button';
-import { DensitySwitcher } from '@/components/density-switcher';
+import { DemoControls } from '@/components/demo-controls';
+import { DemoStage } from '@/components/demo-stage';
 import { useNftr } from '@/components/nftr-provider';
 import { getComponentDoc } from '@/data/component-docs';
 import { cn } from '@/lib/utils';
@@ -69,7 +70,7 @@ export function ComponentDocView({ slug }: { slug: string }) {
             </p>
           </div>
 
-          <Button variant="secondary" size="md" density={density} onClick={copyAiPrompt}>
+          <Button variant="secondary" size="md" density="relaxed" onClick={copyAiPrompt}>
             {promptCopied ? (
               <CheckIcon size={15} className="text-[var(--nftr-status-positive)]" />
             ) : (
@@ -103,16 +104,18 @@ export function ComponentDocView({ slug }: { slug: string }) {
               ))}
             </div>
 
-            <div className="flex items-center gap-2">
-              <DensitySwitcher />
+            <div className="flex flex-wrap items-center gap-2">
+              <DemoControls />
               <CopyButton value={doc.codeSnippet} />
             </div>
           </div>
 
           {sandboxTab === 'preview' && (
-            <div className="flex min-h-[210px] items-center justify-center bg-[var(--nftr-surface-canvas)] px-8 py-12">
-              {doc.renderPreview(density)}
-            </div>
+            <DemoStage className="flex min-h-[240px] items-center justify-center bg-[var(--nftr-surface-canvas)] px-6 py-10 sm:px-8">
+              <div className="nftr-demo-surface-target flex w-full max-w-[780px] items-center justify-center rounded-[14px] border border-[var(--nftr-border-default)] px-6 py-8 transition-all">
+                {doc.renderPreview(density)}
+              </div>
+            </DemoStage>
           )}
 
           {sandboxTab === 'code' && (

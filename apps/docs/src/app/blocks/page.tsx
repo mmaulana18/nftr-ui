@@ -32,7 +32,8 @@ import {
   VerticalBarChartCard
 } from '@/components/nftr';
 import { CopyButton } from '@/components/copy-button';
-import { DensitySwitcher } from '@/components/density-switcher';
+import { DemoControls } from '@/components/demo-controls';
+import { DemoStage } from '@/components/demo-stage';
 import { useNftr } from '@/components/nftr-provider';
 import { cn } from '@/lib/utils';
 
@@ -69,9 +70,8 @@ export default function BlocksShowcasePage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <DensitySwitcher />
           <Link href="/pricing" className="no-underline">
-            <Button variant="primary" size="md" density={density}>
+            <Button variant="primary" size="md" density="relaxed">
               <SparklesIcon size={15} />
               Unlock @nftr-pro
             </Button>
@@ -105,16 +105,14 @@ export default function BlocksShowcasePage() {
           ))}
         </div>
 
-        <div className="flex items-center gap-2">
-          <PillBadge tone="neutral" showDot>
-            Density: {density} · {strokeLabel}
-          </PillBadge>
+        <div className="flex flex-wrap items-center gap-2">
+          <DemoControls />
           <CopyButton value="npx shadcn@latest add @nftr-pro/step-line-chart-card @nftr-pro/data-table" label="Copy CLI" />
         </div>
       </div>
 
       {/* Interactive App Frame */}
-      <section className="overflow-hidden rounded-[16px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-canvas)] shadow-[var(--nftr-effect-card-elevated-soft)]">
+      <DemoStage className="overflow-hidden rounded-[16px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-canvas)] shadow-[var(--nftr-effect-card-elevated-soft)]">
         <div className="grid min-h-[760px] grid-cols-1 lg:grid-cols-[236px_1fr]">
           {/* App Sidebar */}
           <aside className="hidden flex-col justify-between border-r border-[var(--nftr-sidebar-border)] bg-[var(--nftr-sidebar-bg)] p-4 lg:flex">
@@ -331,7 +329,7 @@ export default function BlocksShowcasePage() {
             )}
           </div>
         </div>
-      </section>
+      </DemoStage>
     </main>
   );
 }
