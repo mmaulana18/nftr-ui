@@ -14,14 +14,17 @@ Website, 65 komponen, 57 ikon, 541 token, dan Rak Katalog `@nftr` + `@nftr-pro` 
 
 ---
 
-## Langkah 2 — Online-kan Website dengan Domain Gratis (5 Menit)
-Pilihan termudah untuk Next.js (nol konfigurasi server, langsung dapat domain gratis `https://<nama-proyek>.vercel.app`):
-1. Daftar/login di **[Vercel](https://vercel.com)** menggunakan akun GitHub Anda *(atau pakai **Cloudflare Workers** untuk domain gratis `*.workers.dev`)*.
-2. Klik **Add New Project → Import `nftr-ui`**, lalu atur 2 hal ini saja:
-   - **Root Directory:** `apps/docs`
-   - **Build Command:** `cd ../.. && npm run tokens:build && npm run icons:build && npm run registry:build && npm run docs:build`
-3. Klik **Deploy** — dalam ~1 menit website NFTR UI Anda (72 halaman + `/r/*.json`) langsung online di domain gratis `.vercel.app`!
-4. *(Opsional nanti saat sudah siap)* Masuk ke **Settings → Domains** untuk menyambungkan custom domain (misal `nftr.ui` atau `nftrui.dev`).
+## Langkah 2 — Online-kan Website di Cloudflare Workers (Domain Gratis `*.workers.dev` · 3 Menit)
+Konfigurasi Cloudflare (`wrangler.jsonc`) dan ekspor statis Next.js (`apps/docs/out`) sudah siap di repositori:
+1. Buka **[Cloudflare Dashboard → Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages)**.
+2. Klik **Create application → Import a repository** (pilih **GitHub**), lalu pilih repositori **`mmaulana18/nftr-ui`**.
+3. Pastikan pengaturannya seperti ini:
+   - **Project / Worker name:** `nftr-ui` *(harus sama dengan `name` di `wrangler.jsonc`)*
+   - **Build command:** `npm run build`
+   - **Deploy command:** `npx wrangler deploy`
+   - **Root directory:** *(kosongkan / biarkan root)*
+4. Klik **Save and Deploy** — dalam ~1 menit seluruh 72 halaman + `/r/*.json` langsung live di domain gratis `https://nftr-ui.<subdomain>.workers.dev` dan otomatis ter-update setiap kali kita push ke GitHub!
+5. *(Opsional nanti saat sudah siap)* Masuk ke **Settings → Domains & Routes → Add Custom Domain** untuk menyambungkan domain Anda sendiri (misal `nftr.ui` atau `nftrui.dev`).
 
 ---
 

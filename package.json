@@ -11,6 +11,7 @@
     "node": ">=20.0.0"
   },
   "scripts": {
+    "build": "npm run tokens:build && npm run icons:build && npm run registry:build && npm run docs:build",
     "tokens:build": "npm --workspace=@nftr/tokens run build",
     "icons:build": "npm --workspace=@nftr/icons run build",
     "registry:build": "npm --workspace=@nftr/registry run build",

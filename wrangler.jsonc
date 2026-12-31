@@ -1,0 +1,14 @@
+{
+  "name": "nftr-ui",
+  "compatibility_date": "2026-12-31",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": "./apps/docs/out",
+    "not_found_handling": "404-page"
+  }
+}
