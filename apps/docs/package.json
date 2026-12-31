@@ -5,6 +5,7 @@
   "description": "Official NFTR UI documentation, interactive density preview, and PulseGrid showcase",
   "scripts": {
     "dev": "next dev --port 3100",
+    "prebuild": "npm --prefix ../.. run tokens:build",
     "build": "next build",
     "start": "next start --port 3100",
     "typecheck": "tsc --noEmit"

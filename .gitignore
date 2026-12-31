@@ -7,6 +7,8 @@ node_modules/
 .next/
 out/
 dist/
+!packages/tokens/dist/
+!packages/tokens/dist/*.css
 build/
 .source/
 .wrangler/
