@@ -28,7 +28,7 @@ export function SiteHeader() {
             <span className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-[var(--nftr-brand-primary)] text-[var(--nftr-text-inverse)] shadow-[var(--nftr-effect-button-primary-tactile)]">
               <ZapIcon size={15} />
             </span>
-            <span className="text-[16px] font-medium leading-5 tracking-[-0.01em]">NFTR UI</span>
+            <span className="whitespace-nowrap text-[16px] font-medium leading-5 tracking-[-0.01em]">NFTR UI</span>
           </Link>
           <PillBadge tone="purple" showDot>
             v0.1 Beta
@@ -62,7 +62,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2.5">
           <Link
             href="/components"
-            className="hidden h-9 items-center justify-between gap-6 rounded-[8px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-subtle)] px-3 text-[13px] text-[var(--nftr-text-muted)] transition-colors hover:border-[var(--nftr-border-focus)] sm:inline-flex no-underline"
+            className="hidden h-9 items-center justify-between gap-6 whitespace-nowrap rounded-[8px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-subtle)] px-3 text-[13px] text-[var(--nftr-text-muted)] transition-colors hover:border-[var(--nftr-border-focus)] xl:inline-flex no-underline"
           >
             <span className="inline-flex items-center gap-2">
               <SearchIcon size={14} />
