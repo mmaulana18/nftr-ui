@@ -25,6 +25,7 @@ const TIERS = [
     name: 'Free Open Source',
     badge: '@nftr · MIT',
     price: '$0',
+    regularPrice: undefined as string | undefined,
     period: 'Forever free',
     desc: 'Everything you need to build clean, multi-density apps with zero lock-in.',
     featured: false,
@@ -40,12 +41,13 @@ const TIERS = [
   },
   {
     name: 'Pro Individual',
-    badge: 'Most Popular · @nftr-pro',
-    price: '$99',
-    period: 'One-time · Lifetime updates',
-    desc: 'Full data visualization suite, PulseGrid screens, and the Figma Master file.',
+    badge: 'Tester Access · @nftr-pro',
+    price: '$1',
+    regularPrice: '$99',
+    period: 'Tester pricing · One-time',
+    desc: 'Full data visualization suite, PulseGrid screens, and the Figma Master file at early tester pricing.',
     featured: true,
-    cta: 'Get Pro Individual',
+    cta: 'Get Tester Access ($1)',
     href: '#license-setup',
     features: [
       'Everything in Free Open Source',
@@ -57,12 +59,13 @@ const TIERS = [
   },
   {
     name: 'Pro Team',
-    badge: 'Up to 10 Developers',
-    price: '$299',
-    period: 'One-time · Lifetime updates',
-    desc: 'For product teams shipping multiple dashboards and client workspaces.',
+    badge: 'Tester · Up to 10 Devs',
+    price: '$1',
+    regularPrice: '$299',
+    period: 'Tester pricing · One-time',
+    desc: 'For product teams testing multiple dashboards and client workspaces during public beta.',
     featured: false,
-    cta: 'Get Pro Team',
+    cta: 'Get Team Tester ($1)',
     href: '#license-setup',
     features: [
       'Everything in Pro Individual',
@@ -82,15 +85,16 @@ export default function PricingPage() {
       {/* Header */}
       <header className="flex flex-col items-center text-center">
         <PillBadge tone="purple" showDot>
-          Hybrid Model · Free Core + Lifetime Pro
+          Beta Tester Pricing · $1 One-Time Pro Access
         </PillBadge>
         <h1 className="mt-4 max-w-[700px] text-[36px] font-semibold leading-[44px] tracking-[-0.03em] text-[var(--nftr-text-strong)] sm:text-[42px] sm:leading-[50px]">
           Start free with 53 components.
           <br />
-          Ship dashboards faster with @nftr-pro.
+          Test @nftr-pro today for $1.
         </h1>
         <p className="mt-4 max-w-[580px] text-[15px] leading-[var(--nftr-leading-16)] text-[var(--nftr-text-secondary)]">
-          Pay once, own the source code forever. No monthly seat taxes or opaque npm lock-in.
+          Public beta tester pricing while we validate checkout and license delivery. Pay once, own
+          the source code forever.
         </p>
       </header>
 
@@ -120,6 +124,11 @@ export default function PricingPage() {
                 <span className="text-[38px] font-semibold leading-none tracking-[-0.03em] text-[var(--nftr-text-strong)]">
                   {tier.price}
                 </span>
+                {tier.regularPrice && (
+                  <span className="text-[16px] font-medium text-[var(--nftr-text-muted)] line-through">
+                    {tier.regularPrice}
+                  </span>
+                )}
                 <span className="text-[13px] text-[var(--nftr-text-muted)]">{tier.period}</span>
               </div>
 
