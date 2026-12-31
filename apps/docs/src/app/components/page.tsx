@@ -23,13 +23,17 @@ import {
 import {
   Avatar,
   Button,
+  ButtonGroup,
+  IconButton,
   Kbd,
   Label,
   PillBadge,
   Separator,
   Skeleton,
   Slider,
-  Spinner
+  Spinner,
+  Toggle,
+  ToggleGroup
 } from '@/components/nftr';
 import { useNftr } from '@/components/nftr-provider';
 import { cn } from '@/lib/utils';
@@ -38,6 +42,10 @@ type TierFilter = 'all' | 'free' | 'pro';
 
 const CATALOG_ITEMS = [
   { slug: 'button', title: 'Button', meta: '75 variants · macOS & iOS', tier: 'free' as const, href: '/docs/components/button' },
+  { slug: 'icon-button', title: 'Icon Button', meta: '36 variants · Centered + Badge', tier: 'free' as const, href: '/docs/components/icon-button' },
+  { slug: 'toggle', title: 'Toggle', meta: '12 variants · Pressed State', tier: 'free' as const, href: '/docs/components/toggle' },
+  { slug: 'toggle-group', title: 'Toggle Group', meta: '4 variants · Single & Multi', tier: 'free' as const, href: '/docs/components/toggle-group' },
+  { slug: 'button-group', title: 'Button Group', meta: '4 variants · Actions & Split CTA', tier: 'free' as const, href: '/docs/components/button-group' },
   { slug: 'pill-badge', title: 'Pill Badge', meta: '42 variants · Outline + Status Dot', tier: 'free' as const, href: '/docs/components/pill-badge' },
   { slug: 'avatar', title: 'Avatar', meta: '13 variants · 5 Sizes · 4 Tones', tier: 'free' as const, href: '/docs/components/avatar' },
   { slug: 'kbd', title: 'Kbd', meta: '3 variants · Subtle, Outline, Dark', tier: 'free' as const, href: '/docs/components/kbd' },
@@ -88,7 +96,7 @@ export default function ComponentsCatalogPage() {
             Components &amp; Core Icons
           </h1>
           <p className="mt-2 text-[14px] leading-[var(--nftr-leading-14)] text-[var(--nftr-text-secondary)]">
-            9 live NFTR registry components (Wave 1 in progress) and 57 stroke-only icons—click any
+            13 live NFTR registry components (Wave 1 in progress) and 57 stroke-only icons—click any
             card to open its interactive docs.
           </p>
         </div>
@@ -110,7 +118,7 @@ export default function ComponentsCatalogPage() {
               {(
                 [
                   ['all', `All (${CATALOG_ITEMS.length})`],
-                  ['free', 'Free @nftr (9)'],
+                  ['free', 'Free @nftr (13)'],
                   ['pro', 'Pro Preview (1)']
                 ] as const
               ).map(([k, lbl]) => (
@@ -155,6 +163,53 @@ export default function ComponentsCatalogPage() {
                   <Button variant="secondary" size="md" density={density}>
                     Secondary
                   </Button>
+                </div>
+              )}
+              {item.slug === 'icon-button' && (
+                <div className="flex items-center gap-2.5">
+                  <IconButton variant="outline" showBadge aria-label="Bell">
+                    <BellIcon size={16} />
+                  </IconButton>
+                  <IconButton variant="primary" aria-label="Sparkles">
+                    <SparklesIcon size={16} />
+                  </IconButton>
+                  <IconButton variant="primary" forceFocus aria-label="Focused">
+                    <ZapIcon size={16} />
+                  </IconButton>
+                </div>
+              )}
+              {item.slug === 'toggle' && (
+                <div className="flex items-center gap-2.5" onClick={e => e.preventDefault()}>
+                  <Toggle variant="outline" density={density} defaultPressed>
+                    Pinned
+                  </Toggle>
+                  <Toggle variant="outline" density={density}>
+                    Muted
+                  </Toggle>
+                </div>
+              )}
+              {item.slug === 'toggle-group' && (
+                <div onClick={e => e.preventDefault()}>
+                  <ToggleGroup
+                    type="single"
+                    density="normal"
+                    defaultValue="weekly"
+                    items={[
+                      { value: 'daily', label: 'Daily' },
+                      { value: 'weekly', label: 'Weekly' },
+                      { value: 'monthly', label: 'Monthly' }
+                    ]}
+                  />
+                </div>
+              )}
+              {item.slug === 'button-group' && (
+                <div className="flex flex-wrap items-center justify-center gap-2" onClick={e => e.preventDefault()}>
+                  <ButtonGroup
+                    type="split-primary"
+                    density="normal"
+                    primaryLabel="Deploy"
+                    primaryIcon={<SparklesIcon size={14} />}
+                  />
                 </div>
               )}
               {item.slug === 'pill-badge' && (

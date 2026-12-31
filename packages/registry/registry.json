@@ -164,6 +164,64 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "icon-button",
+      "type": "registry:ui",
+      "title": "Icon Button",
+      "description": "Square centered icon trigger with outline, primary tactile, and ghost variants, double-ring focus, and absolute badge indicator.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/icon-button.tsx",
+          "target": "src/components/nftr/icon-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "Two-state pressable button with default and outline variants across tight, normal, and relaxed densities.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/toggle.tsx",
+          "target": "src/components/nftr/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "Grouped single-select or multi-select toggles housed in a calm flat surface tray.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/toggle-group.tsx",
+          "target": "src/components/nftr/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "Joined action toolbar and split-primary CTA trigger with crisp hairline separators.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/button-group.tsx",
+          "target": "src/components/nftr/button-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

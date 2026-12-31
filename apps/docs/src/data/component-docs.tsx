@@ -1,17 +1,33 @@
 'use client';
 
 import * as React from 'react';
-import { PlusIcon, SparklesIcon } from '@nftr/icons';
+import {
+  BellIcon,
+  CopyIcon,
+  DownloadIcon,
+  Edit2Icon,
+  FilterIcon,
+  GlobeIcon,
+  PinIcon,
+  PlusIcon,
+  SettingsIcon,
+  SparklesIcon,
+  ZapIcon
+} from '@nftr/icons';
 import {
   Avatar,
   Button,
+  ButtonGroup,
+  IconButton,
   Kbd,
   Label,
   PillBadge,
   Separator,
   Skeleton,
   Slider,
-  Spinner
+  Spinner,
+  Toggle,
+  ToggleGroup
 } from '@/components/nftr';
 import type { NftrDensity } from '@/components/nftr-provider';
 
@@ -424,6 +440,233 @@ export function Example() {
         <Spinner size="sm" tone="muted" />
         <Spinner size="md" tone="muted" />
         <Spinner size="lg" tone="muted" />
+      </div>
+    )
+  },
+  {
+    slug: 'icon-button',
+    title: 'Icon Button',
+    category: 'Core Controls',
+    variantsLabel: '36 variants · Outline, Primary, Ghost + Badge',
+    description:
+      'Centered square icon trigger with zero badge offset drift, tactile depth, and WCAG double-ring primary focus.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/icon-button',
+    codeSnippet: `import { IconButton } from '@/components/nftr/icon-button';
+import { BellIcon, SparklesIcon } from '@nftr/icons';
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-3">
+      <IconButton variant="outline" showBadge aria-label="Notifications">
+        <BellIcon size={16} />
+      </IconButton>
+      <IconButton variant="primary" aria-label="Run AI">
+        <SparklesIcon size={16} />
+      </IconButton>
+    </div>
+  );
+}`,
+    tokensSummary: `--nftr-effect-button-primary-tactile
+--nftr-effect-button-primary-focus: 0 0 0 2px #FFFFFF, 0 0 0 4px #7C39ED
+--nftr-icon-stroke (relaxed): 1.25`,
+    aiPrompt: 'Use @nftr/icon-button with centered @nftr/icons and always include an accessible aria-label.',
+    props: [
+      ['variant', '"outline" | "primary" | "ghost"', '"outline"', 'Surface and contrast level'],
+      ['size', '"sm" | "md" | "lg"', '"md"', 'Square dimensions: 32, 36, or 40px'],
+      ['showBadge', 'boolean', 'false', 'Displays an absolute top-right notification dot'],
+      ['density', '"tight" | "normal" | "relaxed"', '"relaxed"', 'Sets active icon stroke density']
+    ],
+    renderPreview: density => (
+      <div className="flex flex-wrap items-center justify-center gap-3.5">
+        <IconButton variant="outline" size="md" density={density} showBadge aria-label="Notifications">
+          <BellIcon size={16} />
+        </IconButton>
+        <IconButton variant="primary" size="md" density={density} aria-label="Generate">
+          <SparklesIcon size={16} />
+        </IconButton>
+        <IconButton variant="primary" size="md" density={density} forceFocus aria-label="Focused">
+          <ZapIcon size={16} />
+        </IconButton>
+        <IconButton variant="ghost" size="md" density={density} aria-label="Settings">
+          <SettingsIcon size={16} />
+        </IconButton>
+        <IconButton variant="outline" size="sm" density={density} aria-label="Globe">
+          <GlobeIcon size={15} />
+        </IconButton>
+        <IconButton variant="outline" size="lg" density={density} aria-label="Copy">
+          <CopyIcon size={18} />
+        </IconButton>
+      </div>
+    )
+  },
+  {
+    slug: 'toggle',
+    title: 'Toggle',
+    category: 'Core Controls',
+    variantsLabel: '12 variants · Default & Outline · Pressed State',
+    description:
+      'Interactive two-state button for toolbar filters, pinning, or view switches across tight, normal, and relaxed densities.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/toggle',
+    codeSnippet: `import { Toggle } from '@/components/nftr/toggle';
+import { PinIcon } from '@nftr/icons';
+
+export function Example() {
+  return (
+    <Toggle variant="outline" defaultPressed>
+      <PinIcon size={15} />
+      Pinned
+    </Toggle>
+  );
+}`,
+    tokensSummary: `--nftr-brand-primary: #7C39ED
+--nftr-primitives-color-purple-light-2: #EDE3FE
+--nftr-border-default: #E5E5E5`,
+    aiPrompt: 'Use @nftr/toggle for pressable toolbar flags with variant="outline" or "default".',
+    props: [
+      ['variant', '"default" | "outline"', '"outline"', 'Subtle flat or bordered tactile container'],
+      ['pressed / defaultPressed', 'boolean', 'false', 'Controlled or uncontrolled active state'],
+      ['density', '"tight" | "normal" | "relaxed"', '"relaxed"', 'Height and horizontal padding rhythm'],
+      ['disabled', 'boolean', 'false', 'Prevents toggle state changes']
+    ],
+    renderPreview: density => (
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <Toggle variant="outline" density={density} defaultPressed>
+          <PinIcon size={15} />
+          Pinned
+        </Toggle>
+        <Toggle variant="outline" density={density}>
+          <FilterIcon size={15} />
+          Active Only
+        </Toggle>
+        <Toggle variant="default" density={density} defaultPressed>
+          <SparklesIcon size={15} />
+          Auto-Scale
+        </Toggle>
+        <Toggle variant="outline" density={density} disabled>
+          Disabled
+        </Toggle>
+      </div>
+    )
+  },
+  {
+    slug: 'toggle-group',
+    title: 'Toggle Group',
+    category: 'Core Controls',
+    variantsLabel: '4 variants · Single & Multiple Selection',
+    description:
+      'Grouped toggle bar for mutually exclusive view selectors or multi-flag filters housed in a soft flat tray.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/toggle-group',
+    codeSnippet: `import { ToggleGroup } from '@/components/nftr/toggle-group';
+
+export function Example() {
+  return (
+    <ToggleGroup
+      type="single"
+      defaultValue="weekly"
+      items={[
+        { value: 'daily', label: 'Daily' },
+        { value: 'weekly', label: 'Weekly' },
+        { value: 'monthly', label: 'Monthly' }
+      ]}
+    />
+  );
+}`,
+    tokensSummary: `--nftr-surface-flat: #FAFAFA
+--nftr-surface-elevated: #FFFFFF
+--nftr-effect-button-secondary-tactile`,
+    aiPrompt: 'Use @nftr/toggle-group with type="single" or "multiple" for segmented filters and view switchers.',
+    props: [
+      ['type', '"single" | "multiple"', '"single"', 'Single exclusive choice or multi-toggle selection'],
+      ['items', 'ToggleGroupItemSpec[]', '[]', 'Array of { value, label, icon?, disabled? }'],
+      ['density', '"tight" | "normal" | "relaxed"', '"relaxed"', 'Item height & horizontal padding']
+    ],
+    renderPreview: density => (
+      <div className="flex flex-col items-center gap-4">
+        <ToggleGroup
+          type="single"
+          density={density}
+          defaultValue="weekly"
+          items={[
+            { value: 'daily', label: 'Daily' },
+            { value: 'weekly', label: 'Weekly' },
+            { value: 'monthly', label: 'Monthly' },
+            { value: 'yearly', label: 'Yearly' }
+          ]}
+        />
+        <ToggleGroup
+          type="multiple"
+          density={density}
+          defaultValue={['h100', 'edge']}
+          items={[
+            { value: 'h100', label: 'H100', icon: <ZapIcon size={14} /> },
+            { value: 'l40s', label: 'L40S', icon: <GlobeIcon size={14} /> },
+            { value: 'edge', label: 'Edge', icon: <SparklesIcon size={14} /> }
+          ]}
+        />
+      </div>
+    )
+  },
+  {
+    slug: 'button-group',
+    title: 'Button Group',
+    category: 'Core Controls',
+    variantsLabel: '4 variants · Actions Toolbar & Split Primary',
+    description:
+      'Joined action controls and split-primary deploy CTA with crisp hairline dividers and NFTR tactile elevation.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/button-group',
+    codeSnippet: `import { ButtonGroup } from '@/components/nftr/button-group';
+import { CopyIcon, DownloadIcon, Edit2Icon, SparklesIcon } from '@nftr/icons';
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-4">
+      <ButtonGroup
+        type="actions"
+        actions={[
+          { label: 'Edit', icon: <Edit2Icon size={14} /> },
+          { label: 'Copy', icon: <CopyIcon size={14} /> },
+          { label: 'Export', icon: <DownloadIcon size={14} /> }
+        ]}
+      />
+      <ButtonGroup
+        type="split-primary"
+        primaryLabel="Deploy"
+        primaryIcon={<SparklesIcon size={15} />}
+      />
+    </div>
+  );
+}`,
+    tokensSummary: `--nftr-border-default: #E5E5E5
+--nftr-brand-primary: #7C39ED
+--nftr-effect-button-primary-tactile`,
+    aiPrompt: 'Use @nftr/button-group with type="actions" for joined toolbars or type="split-primary" for split CTAs.',
+    props: [
+      ['type', '"actions" | "split-primary"', '"actions"', 'Joined secondary action strip or primary split CTA'],
+      ['actions', 'ButtonGroupAction[]', '[]', 'Items rendered in type="actions" mode'],
+      ['primaryLabel / primaryIcon', 'string / ReactNode', '"Deploy"', 'Main trigger content in split-primary mode'],
+      ['density', '"tight" | "normal" | "relaxed"', '"relaxed"', 'Button height and horizontal padding']
+    ],
+    renderPreview: density => (
+      <div className="flex flex-wrap items-center justify-center gap-4">
+        <ButtonGroup
+          type="actions"
+          density={density}
+          actions={[
+            { label: 'Edit', icon: <Edit2Icon size={14} /> },
+            { label: 'Copy', icon: <CopyIcon size={14} /> },
+            { label: 'Export', icon: <DownloadIcon size={14} /> }
+          ]}
+        />
+        <ButtonGroup
+          type="split-primary"
+          density={density}
+          primaryLabel="Deploy Cluster"
+          primaryIcon={<SparklesIcon size={15} />}
+        />
       </div>
     )
   }

@@ -1,5 +1,9 @@
 export const COMPONENT_SLUGS = [
   'button',
+  'icon-button',
+  'toggle',
+  'toggle-group',
+  'button-group',
   'pill-badge',
   'avatar',
   'kbd',

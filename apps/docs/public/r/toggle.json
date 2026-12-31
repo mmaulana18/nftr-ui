@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle",
+  "type": "registry:ui",
+  "title": "Toggle",
+  "description": "Two-state pressable button with default and outline variants across tight, normal, and relaxed densities.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@nftr/utils",
+    "@nftr/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/nftr/toggle.tsx",
+      "type": "registry:ui",
+      "target": "src/components/nftr/toggle.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\n\nconst toggleVariants = cva(\n  [\n    'inline-flex items-center justify-center gap-2 rounded-[7px] text-[13px] font-medium leading-4',\n    'transition-all duration-150 select-none cursor-pointer outline-none',\n    'disabled:pointer-events-none disabled:opacity-45',\n    'focus-visible:border-[var(--nftr-border-focus)] focus-visible:shadow-[var(--nftr-effect-macos-focus-ring)]',\n    '[&_svg]:shrink-0 [&_svg]:pointer-events-none'\n  ],\n  {\n    variants: {\n      variant: {\n        default:\n          'border border-transparent bg-transparent text-[var(--nftr-text-secondary)] hover:bg-[var(--nftr-surface-control)] hover:text-[var(--nftr-text-strong)] data-[state=on]:bg-[var(--nftr-surface-control)] data-[state=on]:text-[var(--nftr-text-strong)]',\n        outline:\n          'border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] text-[var(--nftr-text-secondary)] shadow-[var(--nftr-effect-button-secondary-tactile)] hover:bg-[var(--nftr-surface-subtle)] hover:text-[var(--nftr-text-strong)] data-[state=on]:border-[var(--nftr-brand-primary)] data-[state=on]:bg-[var(--nftr-primitives-color-purple-light-2)] data-[state=on]:text-[var(--nftr-brand-primary)] dark:data-[state=on]:bg-[var(--nftr-brand-primary)]/20'\n      },\n      density: {\n        tight: 'h-7 px-2',\n        normal: 'h-8 px-2.5',\n        relaxed: 'h-9 px-3.5'\n      }\n    },\n    defaultVariants: {\n      variant: 'outline',\n      density: 'relaxed'\n    }\n  }\n);\n\nexport interface ToggleProps\n  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onChange'>,\n    VariantProps<typeof toggleVariants> {\n  pressed?: boolean;\n  defaultPressed?: boolean;\n  onPressedChange?: (pressed: boolean) => void;\n}\n\nexport const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(\n  (\n    {\n      className,\n      variant,\n      density,\n      pressed: controlledPressed,\n      defaultPressed = false,\n      onPressedChange,\n      onClick,\n      ...props\n    },\n    ref\n  ) => {\n    const [internalPressed, setInternalPressed] = React.useState(defaultPressed);\n    const isPressed = controlledPressed ?? internalPressed;\n\n    const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {\n      const next = !isPressed;\n      if (controlledPressed === undefined) setInternalPressed(next);\n      onPressedChange?.(next);\n      onClick?.(e);\n    };\n\n    return (\n      <button\n        ref={ref}\n        type=\"button\"\n        aria-pressed={isPressed}\n        data-state={isPressed ? 'on' : 'off'}\n        data-nftr-component=\"toggle\"\n        data-density={density ?? undefined}\n        onClick={handleClick}\n        className={cn(toggleVariants({ variant, density }), className)}\n        {...props}\n      />\n    );\n  }\n);\n\nToggle.displayName = 'Toggle';\n\nexport { toggleVariants };\n"
+    }
+  ]
+}

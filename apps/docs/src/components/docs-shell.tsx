@@ -51,9 +51,13 @@ const SIDEBAR_GROUPS: { title: string; items: SidebarItem[] }[] = [
     ]
   },
   {
-    title: 'CORE CONTROLS',
+    title: 'CORE CONTROLS (6)',
     items: [
       { label: 'Button', href: '/docs/components/button', icon: ZapIcon, badge: '75' },
+      { label: 'Icon Button', href: '/docs/components/icon-button', icon: SparklesIcon, badge: '36' },
+      { label: 'Toggle', href: '/docs/components/toggle', icon: CheckIcon, badge: '12' },
+      { label: 'Toggle Group', href: '/docs/components/toggle-group', icon: LayoutGridIcon, badge: '4' },
+      { label: 'Button Group', href: '/docs/components/button-group', icon: CommandIcon, badge: '4' },
       { label: 'Pill Badge', href: '/docs/components/pill-badge', icon: ActivityIcon, badge: '42' }
     ]
   },

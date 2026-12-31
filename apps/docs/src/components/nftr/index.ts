@@ -1,4 +1,8 @@
 export { Button, nftrButtonVariants, type ButtonProps } from '../../../../../packages/registry/free/ui/button';
+export { IconButton, iconButtonVariants, type IconButtonProps } from '../../../../../packages/registry/free/ui/icon-button';
+export { Toggle, toggleVariants, type ToggleProps } from '../../../../../packages/registry/free/ui/toggle';
+export { ToggleGroup, type ToggleGroupProps, type ToggleGroupItemSpec } from '../../../../../packages/registry/free/ui/toggle-group';
+export { ButtonGroup, type ButtonGroupProps, type ButtonGroupAction } from '../../../../../packages/registry/free/ui/button-group';
 export { PillBadge, type PillBadgeProps } from '../../../../../packages/registry/free/ui/pill-badge';
 export { Avatar, type AvatarProps } from '../../../../../packages/registry/free/ui/avatar';
 export { Kbd, type KbdProps } from '../../../../../packages/registry/free/ui/kbd';

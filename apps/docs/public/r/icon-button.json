@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-button",
+  "type": "registry:ui",
+  "title": "Icon Button",
+  "description": "Square centered icon trigger with outline, primary tactile, and ghost variants, double-ring focus, and absolute badge indicator.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@nftr/utils",
+    "@nftr/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/nftr/icon-button.tsx",
+      "type": "registry:ui",
+      "target": "src/components/nftr/icon-button.tsx",
+      "content": "import * as React from 'react';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\n\nconst iconButtonVariants = cva(\n  [\n    'relative inline-flex shrink-0 items-center justify-center',\n    'transition-all duration-150 select-none cursor-pointer outline-none',\n    'disabled:pointer-events-none disabled:opacity-45',\n    '[&_svg]:shrink-0 [&_svg]:pointer-events-none'\n  ],\n  {\n    variants: {\n      variant: {\n        outline: [\n          'border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] text-[var(--nftr-text-strong)]',\n          'shadow-[var(--nftr-effect-button-secondary-tactile)]',\n          'hover:bg-[var(--nftr-surface-subtle)]',\n          'focus-visible:border-[var(--nftr-border-focus)] focus-visible:shadow-[var(--nftr-effect-macos-focus-ring)]'\n        ],\n        primary: [\n          'bg-[var(--nftr-brand-primary)] text-[var(--nftr-text-inverse)]',\n          'shadow-[var(--nftr-effect-button-primary-tactile)]',\n          'hover:bg-[var(--nftr-brand-primary-hover)]',\n          'focus-visible:shadow-[var(--nftr-effect-button-primary-focus)]'\n        ],\n        ghost: [\n          'bg-transparent text-[var(--nftr-text-secondary)]',\n          'hover:bg-[var(--nftr-surface-control)] hover:text-[var(--nftr-text-strong)]',\n          'focus-visible:border focus-visible:border-[var(--nftr-border-focus)] focus-visible:shadow-[var(--nftr-effect-macos-focus-ring)]'\n        ]\n      },\n      size: {\n        sm: 'h-8 w-8 rounded-[6px]',\n        md: 'h-9 w-9 rounded-[8px]',\n        lg: 'h-10 w-10 rounded-[8px]'\n      }\n    },\n    defaultVariants: {\n      variant: 'outline',\n      size: 'md'\n    }\n  }\n);\n\nexport interface IconButtonProps\n  extends React.ButtonHTMLAttributes<HTMLButtonElement>,\n    VariantProps<typeof iconButtonVariants> {\n  density?: 'tight' | 'normal' | 'relaxed';\n  showBadge?: boolean;\n  forceFocus?: boolean;\n}\n\nexport const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(\n  ({ className, variant = 'outline', size = 'md', density = 'relaxed', showBadge = false, forceFocus = false, children, ...props }, ref) => {\n    const focusOverride = forceFocus\n      ? variant === 'primary'\n        ? 'shadow-[var(--nftr-effect-button-primary-focus)]'\n        : 'border-[var(--nftr-border-focus)] shadow-[var(--nftr-effect-macos-focus-ring)]'\n      : undefined;\n\n    return (\n      <button\n        ref={ref}\n        type={props.type ?? 'button'}\n        data-nftr-component=\"icon-button\"\n        data-density={density}\n        className={cn(iconButtonVariants({ variant, size }), focusOverride, className)}\n        {...props}\n      >\n        {children}\n        {showBadge && (\n          <span\n            aria-hidden=\"true\"\n            className=\"pointer-events-none absolute top-1.5 right-1.5 h-2 w-2 rounded-full border border-[var(--nftr-surface-canvas)] bg-[var(--nftr-status-critical)]\"\n          />\n        )}\n      </button>\n    );\n  }\n);\n\nIconButton.displayName = 'IconButton';\n\nexport { iconButtonVariants };\n"
+    }
+  ]
+}

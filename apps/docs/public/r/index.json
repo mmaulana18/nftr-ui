@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "nftr",
   "homepage": "https://nftr.ui",
-  "count": 11,
+  "count": 15,
   "items": [
     {
       "name": "theme",
@@ -124,6 +124,54 @@
       "type": "registry:ui",
       "title": "Spinner",
       "description": "Minimal stroke-only loading indicator bound to --nftr-icon-stroke in sm, md, and lg sizes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "icon-button",
+      "type": "registry:ui",
+      "title": "Icon Button",
+      "description": "Square centered icon trigger with outline, primary tactile, and ghost variants, double-ring focus, and absolute badge indicator.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "Two-state pressable button with default and outline variants across tight, normal, and relaxed densities.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "Grouped single-select or multi-select toggles housed in a calm flat surface tray.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "Joined action toolbar and split-primary CTA trigger with crisp hairline separators.",
       "dependencies": [],
       "registryDependencies": [
         "@nftr/utils",
