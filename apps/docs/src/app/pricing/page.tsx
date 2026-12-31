@@ -31,6 +31,7 @@ const TIERS = [
     featured: false,
     cta: 'Start Free',
     href: '/docs/installation',
+    external: false,
     features: [
       '541 Figma Variables (Light + Dark CSS)',
       '57 Stroke-Only Core Icons (@nftr/icons)',
@@ -48,7 +49,8 @@ const TIERS = [
     desc: 'Full data visualization suite, PulseGrid screens, and the Figma Master file at early tester pricing.',
     featured: true,
     cta: 'Get Tester Access ($1)',
-    href: '#license-setup',
+    href: 'https://buy.polar.sh/polar_cl_qpi5rJxmgYJEdQBQSvXa8xlOq2ORsFCzsr75r1GcWSv',
+    external: true,
     features: [
       'Everything in Free Open Source',
       'All 8 Pro Chart Cards (incl. 4-Horizon Step-Line Chart)',
@@ -66,7 +68,8 @@ const TIERS = [
     desc: 'For product teams testing multiple dashboards and client workspaces during public beta.',
     featured: false,
     cta: 'Get Team Tester ($1)',
-    href: '#license-setup',
+    href: 'https://buy.polar.sh/polar_cl_KUbQLs7Vw10RImcIqzMkidD72KB8gwPjlVcN24YO23l',
+    external: true,
     features: [
       'Everything in Pro Individual',
       'Licensed for up to 10 engineers & designers',
@@ -79,9 +82,36 @@ const TIERS = [
 
 export default function PricingPage() {
   const { density } = useNftr();
+  const [checkoutSuccess, setCheckoutSuccess] = React.useState(false);
+
+  React.useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('checkout') === 'success') {
+      setCheckoutSuccess(true);
+    }
+  }, []);
 
   return (
     <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-14 px-6 py-14 lg:px-10">
+      {checkoutSuccess && (
+        <div className="nftr-surface-elevated flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-[var(--nftr-brand-primary)] px-5 py-4">
+          <div className="flex items-center gap-3">
+            <PillBadge tone="green" showDot>
+              Payment Confirmed
+            </PillBadge>
+            <p className="text-[14px] font-medium text-[var(--nftr-text-strong)]">
+              Thank you for testing NFTR Pro! Check your email from Polar.sh for your instant
+              License Key and follow the setup below.
+            </p>
+          </div>
+          <a
+            href="#license-setup"
+            className="text-[13px] font-medium text-[var(--nftr-brand-primary)] no-underline hover:underline"
+          >
+            Activate key ↓
+          </a>
+        </div>
+      )}
       {/* Header */}
       <header className="flex flex-col items-center text-center">
         <PillBadge tone="purple" showDot>
@@ -149,17 +179,36 @@ export default function PricingPage() {
               </ul>
             </div>
 
-            <Link href={tier.href} className="no-underline">
-              <Button
-                variant={tier.featured ? 'primary' : 'secondary'}
-                size="lg"
-                density={density}
-                className="w-full"
+            {tier.external ? (
+              <a
+                href={tier.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="no-underline"
               >
-                {tier.featured && <SparklesIcon size={15} />}
-                {tier.cta}
-              </Button>
-            </Link>
+                <Button
+                  variant={tier.featured ? 'primary' : 'secondary'}
+                  size="lg"
+                  density={density}
+                  className="w-full"
+                >
+                  {tier.featured && <SparklesIcon size={15} />}
+                  {tier.cta}
+                </Button>
+              </a>
+            ) : (
+              <Link href={tier.href} className="no-underline">
+                <Button
+                  variant={tier.featured ? 'primary' : 'secondary'}
+                  size="lg"
+                  density={density}
+                  className="w-full"
+                >
+                  {tier.featured && <SparklesIcon size={15} />}
+                  {tier.cta}
+                </Button>
+              </Link>
+            )}
           </div>
         ))}
       </section>
@@ -171,14 +220,14 @@ export default function PricingPage() {
       >
         <div className="flex flex-col justify-center gap-3">
           <PillBadge tone="green" showDot className="w-fit">
-            Instant License Delivery · Polar.sh / Lemon Squeezy
+            Instant License Delivery · Powered by Polar.sh
           </PillBadge>
           <h2 className="text-[20px] font-semibold text-[var(--nftr-text-strong)]">
             Install @nftr-pro straight into your codebase
           </h2>
           <p className="text-[14px] leading-[var(--nftr-leading-14)] text-[var(--nftr-text-secondary)]">
-            After checkout, Polar.sh / Lemon Squeezy emails your instant license key and gives you a
-            self-service customer portal for invoices and Figma downloads. Add the key to{' '}
+            After checkout, Polar.sh emails your instant license key and gives you a self-service
+            customer portal for invoices and downloads. Add the key to{' '}
             <code>components.json</code> and run:
           </p>
           <div className="flex items-center justify-between rounded-[9px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-flat)] px-3.5 py-2.5">
