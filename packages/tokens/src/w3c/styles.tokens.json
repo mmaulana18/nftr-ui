@@ -405,6 +405,10 @@
       "secondary-tactile": {
         "$type": "shadow",
         "$value": "0px 1px 1px 0px rgba(15, 23, 42, 0.06), 0px 2px 4px -1px rgba(15, 23, 42, 0.04)"
+      },
+      "primary-focus": {
+        "$type": "shadow",
+        "$value": "inset 0px 1px 1px 0px rgba(255, 255, 255, 0.22), inset 0px -1px 1px 0px rgba(15, 23, 42, 0.14), 0px 0px 0px 2px #FFFFFF, 0px 0px 0px 4px #7C39ED"
       }
     },
     "card": {
