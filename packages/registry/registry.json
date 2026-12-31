@@ -348,6 +348,76 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "sidebar-nav-item",
+      "type": "registry:ui",
+      "title": "Sidebar Nav Item",
+      "description": "Quiet subtle active sidebar item (#F2F2F2 + #0F0F0F + brand icon) plus optional active-brand filled variant.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/sidebar-nav-item.tsx",
+          "target": "src/components/nftr/sidebar-nav-item.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "top-rail-switcher",
+      "type": "registry:ui",
+      "title": "Top Rail Switcher",
+      "description": "Compact workspace switcher expanding the active rail tab label inside a calm control tray.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/top-rail-switcher.tsx",
+          "target": "src/components/nftr/top-rail-switcher.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Hierarchical path trail with hairline chevron separators and active page emphasis.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/breadcrumb.tsx",
+          "target": "src/components/nftr/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs & Segmented",
+      "description": "Segmented pill switcher and clean underline tabs with optional count badges.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/tabs.tsx",
+          "target": "src/components/nftr/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Table and feed page navigator with Previous/Next tactile buttons, smart ellipsis, and page summary.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/pagination.tsx",
+          "target": "src/components/nftr/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb",
+  "type": "registry:ui",
+  "title": "Breadcrumb",
+  "description": "Hierarchical path trail with hairline chevron separators and active page emphasis.",
+  "registryDependencies": [
+    "@nftr/utils",
+    "@nftr/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/nftr/breadcrumb.tsx",
+      "type": "registry:ui",
+      "target": "src/components/nftr/breadcrumb.tsx",
+      "content": "import * as React from 'react';\nimport { cn } from '@/lib/utils';\n\nexport interface BreadcrumbItem {\n  label: string;\n  href?: string;\n}\n\nexport interface BreadcrumbProps extends React.HTMLAttributes<HTMLElement> {\n  items: BreadcrumbItem[];\n  density?: 'tight' | 'normal' | 'relaxed';\n}\n\nexport function Breadcrumb({\n  items,\n  density = 'relaxed',\n  className,\n  ...props\n}: BreadcrumbProps) {\n  return (\n    <nav\n      aria-label=\"Breadcrumb\"\n      data-nftr-component=\"breadcrumb\"\n      data-density={density}\n      className={cn(\n        'inline-flex flex-wrap items-center text-[13px] leading-4',\n        density === 'tight' ? 'gap-1.5' : 'gap-2',\n        className\n      )}\n      {...props}\n    >\n      {items.map((item, idx) => {\n        const isLast = idx === items.length - 1;\n        return (\n          <React.Fragment key={`${item.label}-${idx}`}>\n            {idx > 0 && (\n              <svg\n                aria-hidden=\"true\"\n                width=\"13\"\n                height=\"13\"\n                viewBox=\"0 0 20 20\"\n                fill=\"none\"\n                stroke=\"currentColor\"\n                strokeWidth=\"var(--nftr-icon-stroke-thin, 1.25)\"\n                strokeLinecap=\"round\"\n                strokeLinejoin=\"round\"\n                className=\"text-[var(--nftr-text-muted)]\"\n              >\n                <path d=\"M7.5 5 L12.5 10 L7.5 15\" />\n              </svg>\n            )}\n            {isLast || !item.href ? (\n              <span\n                aria-current={isLast ? 'page' : undefined}\n                className={\n                  isLast\n                    ? 'font-medium text-[var(--nftr-text-strong)]'\n                    : 'text-[var(--nftr-text-secondary)]'\n                }\n              >\n                {item.label}\n              </span>\n            ) : (\n              <a\n                href={item.href}\n                className=\"text-[var(--nftr-text-secondary)] transition-colors hover:text-[var(--nftr-text-strong)] no-underline\"\n              >\n                {item.label}\n              </a>\n            )}\n          </React.Fragment>\n        );\n      })}\n    </nav>\n  );\n}\n"
+    }
+  ]
+}

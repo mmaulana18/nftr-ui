@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "top-rail-switcher",
+  "type": "registry:ui",
+  "title": "Top Rail Switcher",
+  "description": "Compact workspace switcher expanding the active rail tab label inside a calm control tray.",
+  "registryDependencies": [
+    "@nftr/utils",
+    "@nftr/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/nftr/top-rail-switcher.tsx",
+      "type": "registry:ui",
+      "target": "src/components/nftr/top-rail-switcher.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { cn } from '@/lib/utils';\n\nexport interface RailItem {\n  id: string;\n  label: string;\n  icon: React.ReactNode;\n}\n\nexport interface TopRailSwitcherProps {\n  items: RailItem[];\n  activeId?: string;\n  defaultActiveId?: string;\n  onActiveChange?: (id: string) => void;\n  density?: 'tight' | 'normal' | 'relaxed';\n  className?: string;\n}\n\nexport function TopRailSwitcher({\n  items,\n  activeId: controlledActive,\n  defaultActiveId,\n  onActiveChange,\n  density = 'relaxed',\n  className\n}: TopRailSwitcherProps) {\n  const [internal, setInternal] = React.useState(defaultActiveId ?? items[0]?.id ?? '');\n  const current = controlledActive ?? internal;\n\n  const select = (id: string) => {\n    if (controlledActive === undefined) setInternal(id);\n    onActiveChange?.(id);\n  };\n\n  return (\n    <div\n      role=\"tablist\"\n      aria-label=\"Workspace rail switcher\"\n      data-nftr-component=\"top-rail-switcher\"\n      data-density={density}\n      className={cn(\n        'inline-flex items-center gap-1 rounded-[8px] border border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-control)] p-1',\n        className\n      )}\n    >\n      {items.map(item => {\n        const active = item.id === current;\n        return (\n          <button\n            key={item.id}\n            type=\"button\"\n            role=\"tab\"\n            aria-selected={active}\n            onClick={() => select(item.id)}\n            className={cn(\n              'inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] text-[13px] font-medium transition-all select-none',\n              density === 'tight' ? 'h-7 px-2' : 'h-7 px-2.5',\n              active\n                ? 'bg-[var(--nftr-surface-elevated)] text-[var(--nftr-text-strong)] shadow-[var(--nftr-effect-button-secondary-tactile)]'\n                : 'text-[var(--nftr-text-secondary)] hover:text-[var(--nftr-text-strong)]'\n            )}\n          >\n            <span className={active ? 'text-[var(--nftr-brand-primary)]' : undefined}>\n              {item.icon}\n            </span>\n            {active && <span>{item.label}</span>}\n          </button>\n        );\n      })}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -9,16 +9,20 @@ import {
   Edit2Icon,
   FilterIcon,
   GlobeIcon,
+  HomeIcon,
+  MessageSquareIcon,
   PinIcon,
   PlusIcon,
   SearchIcon,
   SendIcon,
   SettingsIcon,
   SparklesIcon,
+  UsersIcon,
   ZapIcon
 } from '@nftr/icons';
 import {
   Avatar,
+  Breadcrumb,
   Button,
   ButtonGroup,
   Checkbox,
@@ -29,24 +33,28 @@ import {
   InputOTP,
   Kbd,
   Label,
+  Pagination,
   PillBadge,
   RadioGroup,
   Select,
   Separator,
+  SidebarNavItem,
   Skeleton,
   Slider,
   Spinner,
   Switch,
+  Tabs,
   Textarea,
   Toggle,
-  ToggleGroup
+  ToggleGroup,
+  TopRailSwitcher
 } from '@/components/nftr';
 import type { NftrDensity } from '@/components/nftr-provider';
 
 export interface ComponentDocSpec {
   slug: string;
   title: string;
-  category: 'Pure Atoms' | 'Core Controls' | 'Forms';
+  category: 'Pure Atoms' | 'Core Controls' | 'Forms' | 'Navigation';
   variantsLabel: string;
   description: string;
   tier: 'free' | 'pro';
@@ -1070,6 +1078,230 @@ export function Example() {
         defaultValue="4829"
         helperText="Enter the 6-digit verification code sent to ops@pulsegrid.dev."
       />
+    )
+  },
+  {
+    slug: 'sidebar-nav-item',
+    title: 'Sidebar Nav Item',
+    category: 'Navigation',
+    variantsLabel: '8 variants · Quiet Active & Active Brand',
+    description:
+      'Calibrated NFTR sidebar link using quiet subtle active state (#F2F2F2 + #0F0F0F + brand icon) plus optional active-brand filled pill.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/sidebar-nav-item',
+    codeSnippet: `import { SidebarNavItem } from '@/components/nftr/sidebar-nav-item';
+import { HomeIcon, SparklesIcon, ZapIcon } from '@nftr/icons';
+
+export function Example() {
+  return (
+    <div className="flex w-60 flex-col gap-1">
+      <SidebarNavItem label="Overview" icon={<HomeIcon size={16} />} state="active" badge="14" />
+      <SidebarNavItem label="Deployments" icon={<ZapIcon size={16} />} state="default" />
+      <SidebarNavItem label="Upgrade Pro" icon={<SparklesIcon size={16} />} state="active-brand" />
+    </div>
+  );
+}`,
+    tokensSummary: `--nftr-sidebar-item-active: #F2F2F2
+--nftr-sidebar-item-active-text: #0F0F0F
+--nftr-brand-primary: #7C39ED`,
+    aiPrompt: 'Use @nftr/sidebar-nav-item with state="active" (quiet subtle) by default inside app sidebars.',
+    props: [
+      ['state', '"default" | "active" | "active-brand"', '"default"', 'Quiet subtle active or filled purple brand highlight'],
+      ['label', 'string', '—', 'Navigation item title'],
+      ['icon / badge', 'ReactNode / string | number', '—', 'Leading 16px icon and trailing count pill'],
+      ['density', '"tight" | "normal" | "relaxed"', '"relaxed"', 'Row height: 32, 36, or 40px']
+    ],
+    renderPreview: density => (
+      <div className="flex w-full max-w-[260px] flex-col gap-1.5 rounded-[12px] border border-[var(--nftr-sidebar-border)] bg-[var(--nftr-sidebar-bg)] p-3">
+        <SidebarNavItem density={density} label="Telemetry Overview" icon={<HomeIcon size={16} />} state="active" badge="14" />
+        <SidebarNavItem density={density} label="Live Clusters" icon={<GlobeIcon size={16} />} state="default" />
+        <SidebarNavItem density={density} label="API Keys" icon={<SettingsIcon size={16} />} state="default" badge="4" />
+        <SidebarNavItem density={density} label="Active Brand CTA" icon={<SparklesIcon size={16} />} state="active-brand" />
+      </div>
+    )
+  },
+  {
+    slug: 'top-rail-switcher',
+    title: 'Top Rail Switcher',
+    category: 'Navigation',
+    variantsLabel: '6 variants · Home, Team & Chat Modes',
+    description:
+      'Compact top-rail workspace switcher that expands the active section label inside a soft tactile pill.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/top-rail-switcher',
+    codeSnippet: `import { TopRailSwitcher } from '@/components/nftr/top-rail-switcher';
+import { HomeIcon, MessageSquareIcon, UsersIcon } from '@nftr/icons';
+
+export function Example() {
+  return (
+    <TopRailSwitcher
+      defaultActiveId="home"
+      items={[
+        { id: 'home', label: 'Workspace', icon: <HomeIcon size={15} /> },
+        { id: 'team', label: 'Team', icon: <UsersIcon size={15} /> },
+        { id: 'chat', label: 'AI Chat', icon: <MessageSquareIcon size={15} /> }
+      ]}
+    />
+  );
+}`,
+    tokensSummary: `--nftr-surface-control: #F2F2F2
+--nftr-surface-elevated: #FFFFFF
+--nftr-brand-primary: #7C39ED`,
+    aiPrompt: 'Use @nftr/top-rail-switcher at the top of sidebars to switch between Home, Team, and Chat workspaces.',
+    props: [
+      ['items', 'RailItem[]', '[]', 'Array of { id, label, icon } rail targets'],
+      ['activeId / defaultActiveId', 'string', 'items[0].id', 'Active workspace tab ID'],
+      ['onActiveChange', '(id: string) => void', '—', 'Callback fired on rail selection']
+    ],
+    renderPreview: density => (
+      <TopRailSwitcher
+        density={density}
+        defaultActiveId="home"
+        items={[
+          { id: 'home', label: 'Workspace', icon: <HomeIcon size={15} /> },
+          { id: 'team', label: 'Team', icon: <UsersIcon size={15} /> },
+          { id: 'chat', label: 'AI Chat', icon: <MessageSquareIcon size={15} /> }
+        ]}
+      />
+    )
+  },
+  {
+    slug: 'breadcrumb',
+    title: 'Breadcrumb',
+    category: 'Navigation',
+    variantsLabel: '4 variants · 2-Level & 3-Level Trails',
+    description:
+      'Clean hierarchical path indicator with 1.25px chevron separators and strong active leaf text.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/breadcrumb',
+    codeSnippet: `import { Breadcrumb } from '@/components/nftr/breadcrumb';
+
+export function Example() {
+  return (
+    <Breadcrumb
+      items={[
+        { label: 'PulseGrid', href: '/' },
+        { label: 'Clusters', href: '/components' },
+        { label: 'US-West H100' }
+      ]}
+    />
+  );
+}`,
+    tokensSummary: `--nftr-text-secondary: #757575
+--nftr-text-strong: #0F0F0F`,
+    aiPrompt: 'Use @nftr/breadcrumb at the top of nested docs and detail pages.',
+    props: [
+      ['items', 'BreadcrumbItem[]', '[]', 'Array of { label, href? }; final item renders as current page'],
+      ['density', '"tight" | "normal" | "relaxed"', '"relaxed"', 'Gap between trail segments']
+    ],
+    renderPreview: density => (
+      <div className="flex flex-col items-center gap-4">
+        <Breadcrumb
+          density={density}
+          items={[
+            { label: 'PulseGrid', href: '#preview' },
+            { label: 'Telemetry', href: '#preview' },
+            { label: 'US-West H100' }
+          ]}
+        />
+        <Breadcrumb
+          density={density}
+          items={[
+            { label: 'Docs', href: '#preview' },
+            { label: 'Breadcrumb' }
+          ]}
+        />
+      </div>
+    )
+  },
+  {
+    slug: 'tabs',
+    title: 'Tabs & Segmented',
+    category: 'Navigation',
+    variantsLabel: '8 variants · Segmented Pill & Underline',
+    description:
+      'Interactive segmented control and clean underline tabs supporting optional badges and disabled items.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/tabs',
+    codeSnippet: `import { Tabs } from '@/components/nftr/tabs';
+
+export function Example() {
+  return (
+    <Tabs
+      type="segmented"
+      defaultValue="weekly"
+      items={[
+        { value: 'daily', label: 'Daily' },
+        { value: 'weekly', label: 'Weekly' },
+        { value: 'monthly', label: 'Monthly' },
+        { value: 'yearly', label: 'Yearly' }
+      ]}
+    />
+  );
+}`,
+    tokensSummary: `--nftr-brand-primary: #7C39ED
+--nftr-surface-control: #F2F2F2
+--nftr-effect-button-secondary-tactile`,
+    aiPrompt: 'Use @nftr/tabs with type="segmented" for compact switchers or type="underline" for page sections.',
+    props: [
+      ['type', '"segmented" | "underline"', '"segmented"', 'Elevated pill tray or hairline bottom-bar tabs'],
+      ['items', 'TabItem[]', '[]', 'Array of { value, label, badge?, disabled? }'],
+      ['value / defaultValue', 'string', 'items[0].value', 'Controlled or uncontrolled active tab']
+    ],
+    renderPreview: density => (
+      <div className="flex w-full max-w-[440px] flex-col items-center gap-6">
+        <Tabs
+          type="segmented"
+          density={density}
+          defaultValue="weekly"
+          items={[
+            { value: 'daily', label: 'Daily' },
+            { value: 'weekly', label: 'Weekly' },
+            { value: 'monthly', label: 'Monthly' },
+            { value: 'yearly', label: 'Yearly' }
+          ]}
+        />
+        <Tabs
+          type="underline"
+          density={density}
+          defaultValue="overview"
+          className="w-full"
+          items={[
+            { value: 'overview', label: 'Overview' },
+            { value: 'endpoints', label: 'Endpoints', badge: 14 },
+            { value: 'logs', label: 'Live Traces' },
+            { value: 'billing', label: 'Quotas' }
+          ]}
+        />
+      </div>
+    )
+  },
+  {
+    slug: 'pagination',
+    title: 'Pagination',
+    category: 'Navigation',
+    variantsLabel: '4 variants · Smart Ellipsis & Tactile Controls',
+    description:
+      'Interactive page navigation bar with tactile Previous/Next buttons, active purple indicator, and smart ellipsis.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/pagination',
+    codeSnippet: `import { Pagination } from '@/components/nftr/pagination';
+
+export function Example() {
+  return <Pagination defaultPage={2} totalPages={12} />;
+}`,
+    tokensSummary: `--nftr-brand-primary: #7C39ED
+--nftr-border-subtle: #F0F0F0`,
+    aiPrompt: 'Use @nftr/pagination below Data Tables and list feeds.',
+    props: [
+      ['totalPages', 'number', '—', 'Total available page count'],
+      ['page / defaultPage', 'number', '1', 'Controlled or uncontrolled current page'],
+      ['onPageChange', '(page: number) => void', '—', 'Callback fired when user switches pages']
+    ],
+    renderPreview: density => (
+      <div className="w-full max-w-[540px]">
+        <Pagination density={density} defaultPage={2} totalPages={12} />
+      </div>
     )
   }
 ];

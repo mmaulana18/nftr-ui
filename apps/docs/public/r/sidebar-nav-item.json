@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar-nav-item",
+  "type": "registry:ui",
+  "title": "Sidebar Nav Item",
+  "description": "Quiet subtle active sidebar item (#F2F2F2 + #0F0F0F + brand icon) plus optional active-brand filled variant.",
+  "registryDependencies": [
+    "@nftr/utils",
+    "@nftr/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/nftr/sidebar-nav-item.tsx",
+      "type": "registry:ui",
+      "target": "src/components/nftr/sidebar-nav-item.tsx",
+      "content": "import * as React from 'react';\nimport { cn } from '@/lib/utils';\n\nexport interface SidebarNavItemProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {\n  label: string;\n  icon?: React.ReactNode;\n  badge?: string | number;\n  state?: 'default' | 'active' | 'active-brand';\n  density?: 'tight' | 'normal' | 'relaxed';\n}\n\nexport const SidebarNavItem = React.forwardRef<HTMLButtonElement, SidebarNavItemProps>(\n  (\n    {\n      className,\n      label,\n      icon,\n      badge,\n      state = 'default',\n      density = 'relaxed',\n      ...props\n    },\n    ref\n  ) => {\n    const heightClass = density === 'tight' ? 'h-8 px-2' : density === 'normal' ? 'h-9 px-2.5' : 'h-10 px-3';\n\n    return (\n      <button\n        ref={ref}\n        type={props.type ?? 'button'}\n        aria-current={state === 'active' || state === 'active-brand' ? 'page' : undefined}\n        data-nftr-component=\"sidebar-nav-item\"\n        data-state={state}\n        data-density={density}\n        className={cn(\n          'flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-[8px] text-[14px] transition-colors outline-none select-none',\n          'focus-visible:shadow-[var(--nftr-effect-macos-focus-ring)]',\n          heightClass,\n          state === 'default' &&\n            'text-[var(--nftr-sidebar-text)] hover:bg-[var(--nftr-sidebar-item-hover)] hover:text-[var(--nftr-text-strong)]',\n          state === 'active' &&\n            'bg-[var(--nftr-sidebar-item-active)] font-medium text-[var(--nftr-sidebar-item-active-text)]',\n          state === 'active-brand' &&\n            'bg-[var(--nftr-brand-primary)] font-medium text-[var(--nftr-text-inverse)] shadow-[var(--nftr-effect-button-primary-tactile)]',\n          className\n        )}\n        {...props}\n      >\n        <span className=\"inline-flex min-w-0 items-center gap-2.5\">\n          {icon && (\n            <span\n              className={cn(\n                'shrink-0',\n                state === 'active' && 'text-[var(--nftr-brand-primary)]',\n                state === 'active-brand' && 'text-[var(--nftr-text-inverse)]',\n                state === 'default' && 'text-[var(--nftr-sidebar-text-muted)]'\n              )}\n            >\n              {icon}\n            </span>\n          )}\n          <span className=\"truncate\">{label}</span>\n        </span>\n        {badge !== undefined && (\n          <span\n            className={cn(\n              'shrink-0 rounded-full px-2 py-0.5 font-mono text-[11px] leading-none',\n              state === 'active-brand'\n                ? 'bg-[var(--nftr-primitives-color-alpha-white-22)] text-[var(--nftr-text-inverse)]'\n                : 'bg-[var(--nftr-surface-elevated)] text-[var(--nftr-text-secondary)]'\n            )}\n          >\n            {badge}\n          </span>\n        )}\n      </button>\n    );\n  }\n);\n\nSidebarNavItem.displayName = 'SidebarNavItem';\n"
+    }
+  ]
+}

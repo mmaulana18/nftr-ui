@@ -80,6 +80,16 @@ const SIDEBAR_GROUPS: { title: string; items: SidebarItem[] }[] = [
     ]
   },
   {
+    title: 'NAVIGATION (5)',
+    items: [
+      { label: 'Sidebar Nav Item', href: '/docs/components/sidebar-nav-item', icon: HomeIcon, badge: '8' },
+      { label: 'Top Rail Switcher', href: '/docs/components/top-rail-switcher', icon: LayoutGridIcon, badge: '6' },
+      { label: 'Breadcrumb', href: '/docs/components/breadcrumb', icon: CommandIcon, badge: '4' },
+      { label: 'Tabs & Segmented', href: '/docs/components/tabs', icon: ActivityIcon, badge: '8' },
+      { label: 'Pagination', href: '/docs/components/pagination', icon: BarChart2Icon, badge: '4' }
+    ]
+  },
+  {
     title: 'PRO BLOCKS (@nftr-pro)',
     items: [
       { label: 'Step-Line Chart', href: '/#showcase', icon: BarChart2Icon, badge: 'Pro' },

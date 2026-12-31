@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "nftr",
   "homepage": "https://nftr.ui",
-  "count": 24,
+  "count": 29,
   "items": [
     {
       "name": "theme",
@@ -271,6 +271,61 @@
       "type": "registry:ui",
       "title": "Input OTP",
       "description": "Multi-slot one-time passcode input with auto-advance, backspace navigation, and paste handling.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "sidebar-nav-item",
+      "type": "registry:ui",
+      "title": "Sidebar Nav Item",
+      "description": "Quiet subtle active sidebar item (#F2F2F2 + #0F0F0F + brand icon) plus optional active-brand filled variant.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "top-rail-switcher",
+      "type": "registry:ui",
+      "title": "Top Rail Switcher",
+      "description": "Compact workspace switcher expanding the active rail tab label inside a calm control tray.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Hierarchical path trail with hairline chevron separators and active page emphasis.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs & Segmented",
+      "description": "Segmented pill switcher and clean underline tabs with optional count badges.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Table and feed page navigator with Previous/Next tactile buttons, smart ellipsis, and page summary.",
       "dependencies": [],
       "registryDependencies": [
         "@nftr/utils",

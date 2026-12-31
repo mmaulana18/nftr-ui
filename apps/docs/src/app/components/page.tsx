@@ -22,6 +22,7 @@ import {
 } from '@nftr/icons';
 import {
   Avatar,
+  Breadcrumb,
   Button,
   ButtonGroup,
   Checkbox,
@@ -32,17 +33,21 @@ import {
   InputOTP,
   Kbd,
   Label,
+  Pagination,
   PillBadge,
   RadioGroup,
   Select,
   Separator,
+  SidebarNavItem,
   Skeleton,
   Slider,
   Spinner,
   Switch,
+  Tabs,
   Textarea,
   Toggle,
-  ToggleGroup
+  ToggleGroup,
+  TopRailSwitcher
 } from '@/components/nftr';
 import { useNftr } from '@/components/nftr-provider';
 import { cn } from '@/lib/utils';
@@ -65,6 +70,11 @@ const CATALOG_ITEMS = [
   { slug: 'field', title: 'Field', meta: '6 variants · Label + Error Wrapper', tier: 'free' as const, href: '/docs/components/field' },
   { slug: 'input-group', title: 'Input Group', meta: '6 variants · Prefix, Suffix, Action', tier: 'free' as const, href: '/docs/components/input-group' },
   { slug: 'input-otp', title: 'Input OTP', meta: '8 variants · 6-Digit Auto-Advance', tier: 'free' as const, href: '/docs/components/input-otp' },
+  { slug: 'sidebar-nav-item', title: 'Sidebar Nav Item', meta: '8 variants · Quiet Active & Brand', tier: 'free' as const, href: '/docs/components/sidebar-nav-item' },
+  { slug: 'top-rail-switcher', title: 'Top Rail Switcher', meta: '6 variants · Workspace Rail', tier: 'free' as const, href: '/docs/components/top-rail-switcher' },
+  { slug: 'breadcrumb', title: 'Breadcrumb', meta: '4 variants · 2 & 3 Level Trail', tier: 'free' as const, href: '/docs/components/breadcrumb' },
+  { slug: 'tabs', title: 'Tabs & Segmented', meta: '8 variants · Pill & Underline', tier: 'free' as const, href: '/docs/components/tabs' },
+  { slug: 'pagination', title: 'Pagination', meta: '4 variants · Smart Ellipsis', tier: 'free' as const, href: '/docs/components/pagination' },
   { slug: 'avatar', title: 'Avatar', meta: '13 variants · 5 Sizes · 4 Tones', tier: 'free' as const, href: '/docs/components/avatar' },
   { slug: 'kbd', title: 'Kbd', meta: '3 variants · Subtle, Outline, Dark', tier: 'free' as const, href: '/docs/components/kbd' },
   { slug: 'label', title: 'Label', meta: '4 variants · Required & Optional', tier: 'free' as const, href: '/docs/components/label' },
@@ -114,8 +124,8 @@ export default function ComponentsCatalogPage() {
             Components &amp; Core Icons
           </h1>
           <p className="mt-2 text-[14px] leading-[var(--nftr-leading-14)] text-[var(--nftr-text-secondary)]">
-            22 live Wave 1 NFTR registry components and 57 stroke-only icons—click any card to open
-            its interactive docs.
+            27 live NFTR registry components (Wave 1 complete + Navigation) and 57 stroke-only
+            icons—click any card to open its interactive docs.
           </p>
         </div>
 
@@ -136,7 +146,7 @@ export default function ComponentsCatalogPage() {
               {(
                 [
                   ['all', `All (${CATALOG_ITEMS.length})`],
-                  ['free', 'Free @nftr (22)'],
+                  ['free', 'Free @nftr (27)'],
                   ['pro', 'Pro Preview (1)']
                 ] as const
               ).map(([k, lbl]) => (
@@ -305,6 +315,46 @@ export default function ComponentsCatalogPage() {
               {item.slug === 'input-otp' && (
                 <div onClick={e => e.preventDefault()}>
                   <InputOTP length={4} density="tight" defaultValue="482" />
+                </div>
+              )}
+              {item.slug === 'sidebar-nav-item' && (
+                <div className="w-[210px]" onClick={e => e.preventDefault()}>
+                  <SidebarNavItem label="Telemetry" icon={<HomeIcon size={15} />} state="active" badge="14" density="normal" />
+                </div>
+              )}
+              {item.slug === 'top-rail-switcher' && (
+                <div onClick={e => e.preventDefault()}>
+                  <TopRailSwitcher
+                    density="normal"
+                    defaultActiveId="home"
+                    items={[
+                      { id: 'home', label: 'Home', icon: <HomeIcon size={14} /> },
+                      { id: 'net', label: 'Edge', icon: <GlobeIcon size={14} /> },
+                      { id: 'cfg', label: 'Ops', icon: <SettingsIcon size={14} /> }
+                    ]}
+                  />
+                </div>
+              )}
+              {item.slug === 'breadcrumb' && (
+                <Breadcrumb items={[{ label: 'Docs' }, { label: 'Components' }, { label: 'Tabs' }]} />
+              )}
+              {item.slug === 'tabs' && (
+                <div onClick={e => e.preventDefault()}>
+                  <Tabs
+                    type="segmented"
+                    density="tight"
+                    defaultValue="weekly"
+                    items={[
+                      { value: 'daily', label: 'Daily' },
+                      { value: 'weekly', label: 'Weekly' },
+                      { value: 'monthly', label: 'Monthly' }
+                    ]}
+                  />
+                </div>
+              )}
+              {item.slug === 'pagination' && (
+                <div className="w-full max-w-[260px]" onClick={e => e.preventDefault()}>
+                  <Pagination defaultPage={2} totalPages={5} density="tight" />
                 </div>
               )}
               {item.slug === 'avatar' && (

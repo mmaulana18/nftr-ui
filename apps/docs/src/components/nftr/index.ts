@@ -13,6 +13,11 @@ export { RadioGroup, type RadioGroupProps, type RadioOption } from '../../../../
 export { Field, type FieldProps } from '../../../../../packages/registry/free/ui/field';
 export { InputGroup, type InputGroupProps } from '../../../../../packages/registry/free/ui/input-group';
 export { InputOTP, type InputOTPProps } from '../../../../../packages/registry/free/ui/input-otp';
+export { SidebarNavItem, type SidebarNavItemProps } from '../../../../../packages/registry/free/ui/sidebar-nav-item';
+export { TopRailSwitcher, type TopRailSwitcherProps, type RailItem } from '../../../../../packages/registry/free/ui/top-rail-switcher';
+export { Breadcrumb, type BreadcrumbProps, type BreadcrumbItem } from '../../../../../packages/registry/free/ui/breadcrumb';
+export { Tabs, type TabsProps, type TabItem } from '../../../../../packages/registry/free/ui/tabs';
+export { Pagination, type PaginationProps } from '../../../../../packages/registry/free/ui/pagination';
 export { Avatar, type AvatarProps } from '../../../../../packages/registry/free/ui/avatar';
 export { Kbd, type KbdProps } from '../../../../../packages/registry/free/ui/kbd';
 export { Label, type LabelProps } from '../../../../../packages/registry/free/ui/label';
