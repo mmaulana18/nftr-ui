@@ -510,11 +510,14 @@ export default function LandingPage() {
             <Link href="/components" className="hover:text-[var(--nftr-text-strong)] no-underline">
               Components
             </Link>
-            <Link href="/icons" className="hover:text-[var(--nftr-text-strong)] no-underline">
-              Icons
+            <Link href="/blocks" className="hover:text-[var(--nftr-text-strong)] no-underline">
+              Blocks
             </Link>
-            <Link href="/r/index.json" className="hover:text-[var(--nftr-text-strong)] no-underline">
-              Registry JSON
+            <Link href="/docs/mcp" className="hover:text-[var(--nftr-text-strong)] no-underline">
+              MCP Guide
+            </Link>
+            <Link href="/pricing" className="hover:text-[var(--nftr-text-strong)] no-underline">
+              Pricing
             </Link>
           </div>
         </div>

@@ -38,8 +38,11 @@ const SIDEBAR_GROUPS: { title: string; items: SidebarItem[] }[] = [
     items: [
       { label: 'Introduction', href: '/', icon: HomeIcon },
       { label: 'Installation', href: '/docs/installation', icon: CommandIcon },
-      { label: 'Core Icons (57)', href: '/icons', icon: SparklesIcon },
-      { label: 'All Components', href: '/components', icon: LayoutGridIcon }
+      { label: 'AI Agent & MCP', href: '/docs/mcp', icon: SparklesIcon },
+      { label: 'Core Icons (57)', href: '/icons', icon: GlobeIcon },
+      { label: 'All Components (65)', href: '/components', icon: LayoutGridIcon },
+      { label: 'PulseGrid Blocks', href: '/blocks', icon: BarChart2Icon, badge: 'Pro' },
+      { label: 'Pricing', href: '/pricing', icon: KeyIcon }
     ]
   },
   {
@@ -238,9 +241,9 @@ export function DocsShell({
             <p className="text-[12px] leading-[18px] text-[var(--nftr-text-secondary)]">
               Unlock 8 chart cards, advanced Data Table, and 3 full PulseGrid screens in v1.0.
             </p>
-            <Link href="/#showcase" className="mt-1 no-underline">
+            <Link href="/pricing" className="mt-1 no-underline">
               <Button variant="secondary" size="sm" density="relaxed" className="w-full">
-                Preview Showcase
+                View @nftr-pro Pricing
               </Button>
             </Link>
           </div>

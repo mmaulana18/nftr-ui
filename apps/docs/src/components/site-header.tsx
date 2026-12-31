@@ -12,7 +12,8 @@ const NAV_ITEMS = [
   { href: '/docs/installation', matchPrefix: '/docs', label: 'Docs' },
   { href: '/components', matchPrefix: '/components', label: 'Components' },
   { href: '/icons', matchPrefix: '/icons', label: 'Icons' },
-  { href: '/#showcase', matchPrefix: '/blocks', label: 'Blocks' }
+  { href: '/blocks', matchPrefix: '/blocks', label: 'Blocks' },
+  { href: '/pricing', matchPrefix: '/pricing', label: 'Pricing' }
 ];
 
 export function SiteHeader() {
