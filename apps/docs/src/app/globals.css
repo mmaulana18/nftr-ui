@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "../../../../packages/tokens/dist/nftr-tailwind.css";
+
+@layer base {
+  * {
+    border-color: var(--nftr-border-default);
+  }
+
+  html {
+    font-family: var(--nftr-font-sans);
+    background-color: var(--nftr-surface-canvas);
+    color: var(--nftr-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--nftr-surface-canvas);
+    color: var(--nftr-text-primary);
+    margin: 0;
+  }
+}

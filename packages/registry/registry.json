@@ -2,5 +2,68 @@
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "nftr",
   "homepage": "https://nftr.ui",
-  "items": []
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:style",
+      "title": "NFTR Theme Tokens (v3.3)",
+      "description": "541 Figma Variables, 34 Text Styles, 15 Effect Styles, Light/Dark calibration, Multi-Density (tight/normal/relaxed), and Tailwind CSS v4 bridge.",
+      "files": [
+        {
+          "path": "../../packages/tokens/dist/nftr-tokens.css",
+          "target": "src/styles/nftr-tokens.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "../../packages/tokens/dist/nftr-tailwind.css",
+          "target": "src/styles/nftr-tailwind.css",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "NFTR Class Utility",
+      "description": "Standard cn() helper powered by clsx and tailwind-merge.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "free/lib/utils.ts",
+          "target": "src/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Tactile action triggers calibrated for Tight, Normal, and Relaxed densities with double-ring focus and 1.25px stroke icons.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/button.tsx",
+          "target": "src/components/nftr/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pill-badge",
+      "type": "registry:ui",
+      "title": "Pill Badge",
+      "description": "Default outline status badge with semantic indicator dot and multi-density spacing.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/pill-badge.tsx",
+          "target": "src/components/nftr/pill-badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
 }

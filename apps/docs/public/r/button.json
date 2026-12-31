@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "type": "registry:ui",
+  "title": "Button",
+  "description": "Tactile action triggers calibrated for Tight, Normal, and Relaxed densities with double-ring focus and 1.25px stroke icons.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@nftr/utils",
+    "@nftr/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/nftr/button.tsx",
+      "type": "registry:ui",
+      "target": "src/components/nftr/button.tsx",
+      "content": "import * as React from 'react';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\n\nconst nftrButtonVariants = cva(\n  [\n    'inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium',\n    'transition-all duration-150 select-none cursor-pointer',\n    'disabled:pointer-events-none disabled:opacity-45',\n    'outline-none [&_svg]:shrink-0 [&_svg]:pointer-events-none'\n  ],\n  {\n    variants: {\n      variant: {\n        primary: [\n          'bg-[var(--nftr-brand-primary)] text-[var(--nftr-text-inverse)]',\n          'shadow-[var(--nftr-effect-button-primary-tactile)]',\n          'hover:bg-[var(--nftr-brand-primary-hover)]',\n          'focus-visible:shadow-[var(--nftr-effect-button-primary-focus)]'\n        ],\n        secondary: [\n          'bg-[var(--nftr-surface-elevated)] text-[var(--nftr-text-strong)]',\n          'border border-[var(--nftr-border-default)]',\n          'shadow-[var(--nftr-effect-button-secondary-tactile)]',\n          'hover:bg-[var(--nftr-surface-subtle)]',\n          'focus-visible:border-[var(--nftr-border-focus)] focus-visible:shadow-[var(--nftr-effect-macos-focus-ring)]'\n        ],\n        subtle: [\n          'bg-[var(--nftr-surface-control)] text-[var(--nftr-text-strong)]',\n          'hover:bg-[var(--nftr-surface-control-hover)]',\n          'focus-visible:border focus-visible:border-[var(--nftr-border-focus)] focus-visible:shadow-[var(--nftr-effect-macos-focus-ring)]'\n        ],\n        ghost: [\n          'bg-transparent text-[var(--nftr-text-secondary)]',\n          'hover:bg-[var(--nftr-surface-control)] hover:text-[var(--nftr-text-strong)]',\n          'focus-visible:border focus-visible:border-[var(--nftr-border-focus)] focus-visible:shadow-[var(--nftr-effect-macos-focus-ring)]'\n        ],\n        destructive: [\n          'bg-[var(--nftr-status-critical)] text-[var(--nftr-text-inverse)]',\n          'shadow-[var(--nftr-effect-button-secondary-tactile)]',\n          'hover:opacity-90',\n          'focus-visible:shadow-[var(--nftr-effect-macos-focus-ring-destructive)]'\n        ]\n      },\n      size: {\n        sm: 'h-8 rounded-[7px] text-[13px] leading-[16px]',\n        md: 'h-9 rounded-[8px] text-[14px] leading-[20px]',\n        lg: 'h-10 rounded-[10px] text-[14px] leading-[20px]'\n      },\n      density: {\n        tight: 'px-3',\n        normal: 'px-4',\n        relaxed: 'px-5'\n      }\n    },\n    defaultVariants: {\n      variant: 'primary',\n      size: 'md',\n      density: 'relaxed'\n    }\n  }\n);\n\nexport interface ButtonProps\n  extends React.ButtonHTMLAttributes<HTMLButtonElement>,\n    VariantProps<typeof nftrButtonVariants> {\n  /** Force visual focus ring state (useful for docs previews) */\n  forceFocus?: boolean;\n}\n\nexport const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(\n  ({ className, variant, size, density, forceFocus, ...props }, ref) => {\n    const focusOverride = forceFocus\n      ? variant === 'primary' || !variant\n        ? 'shadow-[var(--nftr-effect-button-primary-focus)]'\n        : 'border-[var(--nftr-border-focus)] shadow-[var(--nftr-effect-macos-focus-ring)]'\n      : undefined;\n\n    return (\n      <button\n        ref={ref}\n        data-nftr-component=\"button\"\n        data-density={density ?? undefined}\n        className={cn(nftrButtonVariants({ variant, size, density }), focusOverride, className)}\n        {...props}\n      />\n    );\n  }\n);\n\nButton.displayName = 'Button';\n\nexport { nftrButtonVariants };\n"
+    }
+  ]
+}

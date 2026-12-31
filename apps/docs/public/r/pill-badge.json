@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pill-badge",
+  "type": "registry:ui",
+  "title": "Pill Badge",
+  "description": "Default outline status badge with semantic indicator dot and multi-density spacing.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@nftr/utils",
+    "@nftr/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/nftr/pill-badge.tsx",
+      "type": "registry:ui",
+      "target": "src/components/nftr/pill-badge.tsx",
+      "content": "import * as React from 'react';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\n\nconst pillBadgeVariants = cva(\n  'inline-flex items-center gap-1.5 font-medium whitespace-nowrap select-none transition-colors',\n  {\n    variants: {\n      shape: {\n        outline: 'rounded-full border bg-[var(--nftr-surface-elevated)]',\n        pill: 'rounded-full border border-transparent',\n        rounded: 'rounded-[6px] border border-transparent'\n      },\n      tone: {\n        neutral: 'border-[var(--nftr-border-default)] text-[var(--nftr-text-secondary)]',\n        purple: 'border-[var(--nftr-border-default)] text-[var(--nftr-text-strong)]',\n        green: 'border-[var(--nftr-border-default)] text-[var(--nftr-text-strong)]',\n        blue: 'border-[var(--nftr-border-default)] text-[var(--nftr-text-strong)]',\n        yellow: 'border-[var(--nftr-border-default)] text-[var(--nftr-text-strong)]',\n        red: 'border-[var(--nftr-border-default)] text-[var(--nftr-text-strong)]'\n      },\n      density: {\n        normal: 'h-6 px-2.5 text-[12px] leading-[16px]',\n        relaxed: 'h-6 px-3 text-[12px] leading-[16px]'\n      }\n    },\n    defaultVariants: {\n      shape: 'outline',\n      tone: 'neutral',\n      density: 'relaxed'\n    }\n  }\n);\n\nconst dotColors: Record<NonNullable<VariantProps<typeof pillBadgeVariants>['tone']>, string> = {\n  neutral: 'bg-[var(--nftr-text-muted)]',\n  purple: 'bg-[var(--nftr-brand-primary)]',\n  green: 'bg-[var(--nftr-status-positive)]',\n  blue: 'bg-[var(--nftr-action-primary)]',\n  yellow: 'bg-[var(--nftr-status-warning)]',\n  red: 'bg-[var(--nftr-status-critical)]'\n};\n\nexport interface PillBadgeProps\n  extends React.HTMLAttributes<HTMLSpanElement>,\n    VariantProps<typeof pillBadgeVariants> {\n  showDot?: boolean;\n}\n\nexport function PillBadge({\n  className,\n  shape,\n  tone = 'neutral',\n  density,\n  showDot = true,\n  children,\n  ...props\n}: PillBadgeProps) {\n  return (\n    <span\n      data-nftr-component=\"pill-badge\"\n      className={cn(pillBadgeVariants({ shape, tone, density }), className)}\n      {...props}\n    >\n      {showDot && <span className={cn('h-1.5 w-1.5 rounded-full shrink-0', dotColors[tone ?? 'neutral'])} />}\n      {children}\n    </span>\n  );\n}\n"
+    }
+  ]
+}

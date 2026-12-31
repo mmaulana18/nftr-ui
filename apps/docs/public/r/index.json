@@ -1,0 +1,53 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "nftr",
+  "homepage": "https://nftr.ui",
+  "count": 4,
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:style",
+      "title": "NFTR Theme Tokens (v3.3)",
+      "description": "541 Figma Variables, 34 Text Styles, 15 Effect Styles, Light/Dark calibration, Multi-Density (tight/normal/relaxed), and Tailwind CSS v4 bridge.",
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "NFTR Class Utility",
+      "description": "Standard cn() helper powered by clsx and tailwind-merge.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": []
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Tactile action triggers calibrated for Tight, Normal, and Relaxed densities with double-ring focus and 1.25px stroke icons.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "pill-badge",
+      "type": "registry:ui",
+      "title": "Pill Badge",
+      "description": "Default outline status badge with semantic indicator dot and multi-density spacing.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    }
+  ]
+}
