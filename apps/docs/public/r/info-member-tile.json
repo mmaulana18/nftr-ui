@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "info-member-tile",
+  "type": "registry:ui",
+  "title": "Info & Member Tile",
+  "description": "Team member identity tile and clean key-value metadata row.",
+  "registryDependencies": [
+    "@nftr/utils",
+    "@nftr/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/nftr/info-member-tile.tsx",
+      "type": "registry:ui",
+      "target": "src/components/nftr/info-member-tile.tsx",
+      "content": "import * as React from 'react';\nimport { cn } from '@/lib/utils';\n\nexport interface InfoMemberTileProps extends React.HTMLAttributes<HTMLDivElement> {\n  type?: 'member-tile' | 'key-value-row';\n  title: string;\n  subtitle?: string;\n  value?: string;\n  initials?: string;\n  density?: 'tight' | 'normal' | 'relaxed';\n}\n\nexport function InfoMemberTile({\n  type = 'member-tile',\n  title,\n  subtitle,\n  value,\n  initials = 'NF',\n  density = 'relaxed',\n  className,\n  ...props\n}: InfoMemberTileProps) {\n  const pad = density === 'tight' ? 'px-3 py-2' : density === 'normal' ? 'px-4 py-2.5' : 'px-4 py-3.5';\n\n  if (type === 'key-value-row') {\n    return (\n      <div\n        data-nftr-component=\"info-member-tile\"\n        data-density={density}\n        className={cn(\n          'flex w-full items-center justify-between gap-4 border-b border-[var(--nftr-border-subtle)] last:border-b-0',\n          pad,\n          className\n        )}\n        {...props}\n      >\n        <div className=\"min-w-0\">\n          <div className=\"text-[13px] font-medium text-[var(--nftr-text-secondary)]\">{title}</div>\n          {subtitle && <div className=\"text-[12px] text-[var(--nftr-text-muted)]\">{subtitle}</div>}\n        </div>\n        {value && (\n          <span className=\"shrink-0 font-mono text-[13px] font-medium text-[var(--nftr-text-strong)]\">\n            {value}\n          </span>\n        )}\n      </div>\n    );\n  }\n\n  return (\n    <div\n      data-nftr-component=\"info-member-tile\"\n      data-density={density}\n      className={cn(\n        'flex w-full items-center justify-between gap-3 rounded-[10px] border border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-elevated)]',\n        pad,\n        className\n      )}\n      {...props}\n    >\n      <div className=\"flex min-w-0 items-center gap-3\">\n        <span className=\"flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--nftr-border-avatar)] bg-[var(--nftr-primitives-color-purple-light-2)] text-[12px] font-semibold text-[var(--nftr-primitives-color-token-ink-purple)]\">\n          {initials}\n        </span>\n        <div className=\"min-w-0\">\n          <div className=\"truncate text-[13px] font-semibold text-[var(--nftr-text-strong)]\">\n            {title}\n          </div>\n          {subtitle && (\n            <div className=\"truncate text-[12px] text-[var(--nftr-text-muted)]\">{subtitle}</div>\n          )}\n        </div>\n      </div>\n      {value && (\n        <span className=\"shrink-0 rounded-full border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-flat)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--nftr-text-secondary)]\">\n          {value}\n        </span>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

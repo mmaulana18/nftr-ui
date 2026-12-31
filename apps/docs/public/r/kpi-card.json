@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kpi-card",
+  "type": "registry:ui",
+  "title": "KPI Card",
+  "description": "Executive metric card supporting with-icon, compact, sparkline, flat, and glass layouts.",
+  "registryDependencies": [
+    "@nftr/utils",
+    "@nftr/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/nftr/kpi-card.tsx",
+      "type": "registry:ui",
+      "target": "src/components/nftr/kpi-card.tsx",
+      "content": "import * as React from 'react';\nimport { cn } from '@/lib/utils';\n\nexport interface KpiCardProps extends React.HTMLAttributes<HTMLDivElement> {\n  label: string;\n  value: string;\n  trend?: string;\n  trendTone?: 'positive' | 'negative' | 'neutral';\n  icon?: React.ReactNode;\n  layout?: 'with-icon' | 'compact' | 'executive' | 'sparkline' | 'executive-flat' | 'executive-glass';\n  density?: 'tight' | 'normal' | 'relaxed';\n}\n\nexport function KpiCard({\n  label,\n  value,\n  trend,\n  trendTone = 'positive',\n  icon,\n  layout = 'with-icon',\n  density = 'relaxed',\n  className,\n  ...props\n}: KpiCardProps) {\n  const surfaceClass =\n    layout === 'executive-flat'\n      ? 'nftr-surface-flat'\n      : layout === 'executive-glass'\n        ? 'nftr-surface-glass'\n        : 'nftr-surface-elevated';\n\n  const pad = density === 'tight' ? 'p-4' : density === 'normal' ? 'p-5' : 'p-6';\n  const dotClass =\n    trendTone === 'negative'\n      ? 'bg-[var(--nftr-status-critical)]'\n      : trendTone === 'neutral'\n        ? 'bg-[var(--nftr-text-muted)]'\n        : 'bg-[var(--nftr-status-positive)]';\n\n  return (\n    <div\n      data-nftr-component=\"kpi-card\"\n      data-layout={layout}\n      data-density={density}\n      className={cn('flex flex-col justify-between gap-3 rounded-[12px]', surfaceClass, pad, className)}\n      {...props}\n    >\n      <div className=\"flex items-center justify-between gap-2\">\n        {icon && layout !== 'compact' ? (\n          <span className=\"flex h-8 w-8 items-center justify-center rounded-[8px] border border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-subtle)] text-[var(--nftr-text-secondary)]\">\n            {icon}\n          </span>\n        ) : (\n          <span className=\"text-[13px] font-medium text-[var(--nftr-text-secondary)]\">{label}</span>\n        )}\n        {layout === 'sparkline' && (\n          <svg width=\"64\" height=\"22\" viewBox=\"0 0 64 22\" fill=\"none\" aria-hidden=\"true\">\n            <path\n              d=\"M2 18 L14 14 L26 16 L38 8 L50 10 L62 3\"\n              stroke=\"var(--nftr-chart-1)\"\n              strokeWidth=\"1.75\"\n              strokeLinecap=\"round\"\n              strokeLinejoin=\"round\"\n            />\n          </svg>\n        )}\n      </div>\n\n      {icon && layout !== 'compact' && (\n        <span className=\"text-[13px] text-[var(--nftr-text-secondary)]\">{label}</span>\n      )}\n\n      <div className=\"flex items-center justify-between gap-2\">\n        <strong className=\"text-[24px] font-semibold leading-7 tracking-[-0.02em] text-[var(--nftr-text-strong)]\">\n          {value}\n        </strong>\n        {trend && (\n          <span className=\"inline-flex h-6 items-center gap-1.5 rounded-full border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] px-2.5 text-[12px] font-medium text-[var(--nftr-text-strong)]\">\n            <span className={cn('h-1.5 w-1.5 rounded-full', dotClass)} />\n            {trend}\n          </span>\n        )}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

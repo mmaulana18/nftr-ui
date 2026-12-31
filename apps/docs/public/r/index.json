@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "nftr",
   "homepage": "https://nftr.ui",
-  "count": 29,
+  "count": 38,
   "items": [
     {
       "name": "theme",
@@ -326,6 +326,105 @@
       "type": "registry:ui",
       "title": "Pagination",
       "description": "Table and feed page navigator with Previous/Next tactile buttons, smart ellipsis, and page summary.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Container supporting 3 official NFTR looks (flat, elevated, glass) plus header-divider and flush-table layouts.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "kpi-card",
+      "type": "registry:ui",
+      "title": "KPI Card",
+      "description": "Executive metric card supporting with-icon, compact, sparkline, flat, and glass layouts.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert Banner & Card",
+      "description": "Warning and critical notifications in alert-card, inline-banner, and compact-inline layouts.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "app-integration-card",
+      "type": "registry:ui",
+      "title": "App Integration Card",
+      "description": "Third-party connector card with live connected/available status pill and tactile action footer.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "info-member-tile",
+      "type": "registry:ui",
+      "title": "Info & Member Tile",
+      "description": "Team member identity tile and clean key-value metadata row.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion & Item",
+      "description": "Single or multi-expandable Q&A accordion container and standalone AccordionItem.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "Expandable single-section disclosure panel with subtle header tray and optional count badge.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty State",
+      "description": "Calm dashed placeholder for empty dashboards, search zero-results, and onboarding workspaces.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "onboarding-auth-card",
+      "type": "registry:ui",
+      "title": "Onboarding Auth Card",
+      "description": "Interactive 4-step authentication & workspace setup card (login, register, verify-otp, workspace-setup).",
       "dependencies": [],
       "registryDependencies": [
         "@nftr/utils",

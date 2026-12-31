@@ -21,17 +21,25 @@ import {
   ZapIcon
 } from '@nftr/icons';
 import {
+  Accordion,
+  Alert,
+  AppIntegrationCard,
   Avatar,
   Breadcrumb,
   Button,
   ButtonGroup,
+  Card,
   Checkbox,
+  Collapsible,
+  EmptyState,
   Field,
   IconButton,
+  InfoMemberTile,
   InputField,
   InputGroup,
   InputOTP,
   Kbd,
+  KpiCard,
   Label,
   Pagination,
   PillBadge,
@@ -75,6 +83,15 @@ const CATALOG_ITEMS = [
   { slug: 'breadcrumb', title: 'Breadcrumb', meta: '4 variants · 2 & 3 Level Trail', tier: 'free' as const, href: '/docs/components/breadcrumb' },
   { slug: 'tabs', title: 'Tabs & Segmented', meta: '8 variants · Pill & Underline', tier: 'free' as const, href: '/docs/components/tabs' },
   { slug: 'pagination', title: 'Pagination', meta: '4 variants · Smart Ellipsis', tier: 'free' as const, href: '/docs/components/pagination' },
+  { slug: 'card', title: 'Card', meta: '12 variants · Flat, Elevated, Glass', tier: 'free' as const, href: '/docs/components/card' },
+  { slug: 'kpi-card', title: 'KPI Card', meta: '12 variants · Sparkline & Executive', tier: 'free' as const, href: '/docs/components/kpi-card' },
+  { slug: 'alert', title: 'Alert Banner & Card', meta: '12 variants · Warning & Critical', tier: 'free' as const, href: '/docs/components/alert' },
+  { slug: 'app-integration-card', title: 'App Integration Card', meta: '4 variants · Connected & Available', tier: 'free' as const, href: '/docs/components/app-integration-card' },
+  { slug: 'info-member-tile', title: 'Info & Member Tile', meta: '4 variants · Roster & Key-Value', tier: 'free' as const, href: '/docs/components/info-member-tile' },
+  { slug: 'accordion', title: 'Accordion & Item', meta: '6 variants · Single & Multi', tier: 'free' as const, href: '/docs/components/accordion' },
+  { slug: 'collapsible', title: 'Collapsible', meta: '4 variants · Disclosure Tray', tier: 'free' as const, href: '/docs/components/collapsible' },
+  { slug: 'empty', title: 'Empty State', meta: '4 variants · Onboarding Zero State', tier: 'free' as const, href: '/docs/components/empty' },
+  { slug: 'onboarding-auth-card', title: 'Onboarding Auth Card', meta: '8 variants · 4-Step Auth Flow', tier: 'free' as const, href: '/docs/components/onboarding-auth-card' },
   { slug: 'avatar', title: 'Avatar', meta: '13 variants · 5 Sizes · 4 Tones', tier: 'free' as const, href: '/docs/components/avatar' },
   { slug: 'kbd', title: 'Kbd', meta: '3 variants · Subtle, Outline, Dark', tier: 'free' as const, href: '/docs/components/kbd' },
   { slug: 'label', title: 'Label', meta: '4 variants · Required & Optional', tier: 'free' as const, href: '/docs/components/label' },
@@ -124,8 +141,8 @@ export default function ComponentsCatalogPage() {
             Components &amp; Core Icons
           </h1>
           <p className="mt-2 text-[14px] leading-[var(--nftr-leading-14)] text-[var(--nftr-text-secondary)]">
-            27 live NFTR registry components (Wave 1 complete + Navigation) and 57 stroke-only
-            icons—click any card to open its interactive docs.
+            37 live Public Beta components (Waves 1 & 2 complete) and 57 stroke-only icons—click any
+            card to open its interactive docs.
           </p>
         </div>
 
@@ -146,7 +163,7 @@ export default function ComponentsCatalogPage() {
               {(
                 [
                   ['all', `All (${CATALOG_ITEMS.length})`],
-                  ['free', 'Free @nftr (27)'],
+                  ['free', 'Free @nftr (36)'],
                   ['pro', 'Pro Preview (1)']
                 ] as const
               ).map(([k, lbl]) => (
@@ -355,6 +372,44 @@ export default function ComponentsCatalogPage() {
               {item.slug === 'pagination' && (
                 <div className="w-full max-w-[260px]" onClick={e => e.preventDefault()}>
                   <Pagination defaultPage={2} totalPages={5} density="tight" />
+                </div>
+              )}
+              {item.slug === 'card' && (
+                <Card variant="elevated" density="tight" title="Elevated Soft" footerMeta="Look 2" className="w-[220px]" />
+              )}
+              {item.slug === 'kpi-card' && (
+                <KpiCard layout="compact" density="tight" label="P95 Latency" value="38 ms" trend="-11%" className="w-[220px]" />
+              )}
+              {item.slug === 'alert' && (
+                <Alert layout="compact-inline" tone="warning" title="Quota at 84%" description="4 burst nodes" className="w-[245px]" />
+              )}
+              {item.slug === 'app-integration-card' && (
+                <div className="w-[235px]" onClick={e => e.preventDefault()}>
+                  <AppIntegrationCard appName="Cloudflare" category="Edge" description="Live traces" status="connected" density="tight" />
+                </div>
+              )}
+              {item.slug === 'info-member-tile' && (
+                <InfoMemberTile type="member-tile" initials="MY" title="M. Maulana" subtitle="ops@nftr.ui" value="Owner" density="tight" className="w-[245px]" />
+              )}
+              {item.slug === 'accordion' && (
+                <div className="w-[245px]" onClick={e => e.preventDefault()}>
+                  <Accordion density="tight" items={[{ id: 'a', question: 'Own the code?', answer: '100% open-code.' }]} />
+                </div>
+              )}
+              {item.slug === 'collapsible' && (
+                <div className="w-[235px]" onClick={e => e.preventDefault()}>
+                  <Collapsible heading="Routing Headers" badge="3" defaultOpen={false} density="tight">
+                    <span className="text-[12px]">us-west-2</span>
+                  </Collapsible>
+                </div>
+              )}
+              {item.slug === 'empty' && (
+                <EmptyState size="compact" title="No streams yet" description="Connect a cluster." className="py-4" />
+              )}
+              {item.slug === 'onboarding-auth-card' && (
+                <div className="flex flex-col items-center gap-2 text-center">
+                  <PillBadge tone="purple">4 Interactive Steps</PillBadge>
+                  <span className="text-[12px] text-[var(--nftr-text-secondary)]">Login · Register · OTP · Setup</span>
                 </div>
               )}
               {item.slug === 'avatar' && (

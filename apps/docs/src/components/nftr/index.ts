@@ -18,6 +18,15 @@ export { TopRailSwitcher, type TopRailSwitcherProps, type RailItem } from '../..
 export { Breadcrumb, type BreadcrumbProps, type BreadcrumbItem } from '../../../../../packages/registry/free/ui/breadcrumb';
 export { Tabs, type TabsProps, type TabItem } from '../../../../../packages/registry/free/ui/tabs';
 export { Pagination, type PaginationProps } from '../../../../../packages/registry/free/ui/pagination';
+export { Card, type CardProps } from '../../../../../packages/registry/free/ui/card';
+export { KpiCard, type KpiCardProps } from '../../../../../packages/registry/free/ui/kpi-card';
+export { Alert, type AlertProps } from '../../../../../packages/registry/free/ui/alert';
+export { AppIntegrationCard, type AppIntegrationCardProps } from '../../../../../packages/registry/free/ui/app-integration-card';
+export { InfoMemberTile, type InfoMemberTileProps } from '../../../../../packages/registry/free/ui/info-member-tile';
+export { Accordion, AccordionItem, type AccordionProps, type AccordionItemProps, type AccordionEntry } from '../../../../../packages/registry/free/ui/accordion';
+export { Collapsible, type CollapsibleProps } from '../../../../../packages/registry/free/ui/collapsible';
+export { EmptyState, type EmptyStateProps } from '../../../../../packages/registry/free/ui/empty';
+export { OnboardingAuthCard, type OnboardingAuthCardProps, type OnboardingStep } from '../../../../../packages/registry/free/ui/onboarding-auth-card';
 export { Avatar, type AvatarProps } from '../../../../../packages/registry/free/ui/avatar';
 export { Kbd, type KbdProps } from '../../../../../packages/registry/free/ui/kbd';
 export { Label, type LabelProps } from '../../../../../packages/registry/free/ui/label';

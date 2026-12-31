@@ -5,6 +5,7 @@ import {
   BellIcon,
   CalendarIcon,
   CopyIcon,
+  CpuIcon,
   DownloadIcon,
   Edit2Icon,
   FilterIcon,
@@ -12,27 +13,39 @@ import {
   HomeIcon,
   MessageSquareIcon,
   PinIcon,
+  PlugIcon,
   PlusIcon,
   SearchIcon,
   SendIcon,
+  ServerIcon,
   SettingsIcon,
   SparklesIcon,
   UsersIcon,
+  WebhookIcon,
   ZapIcon
 } from '@nftr/icons';
 import {
+  Accordion,
+  Alert,
+  AppIntegrationCard,
   Avatar,
   Breadcrumb,
   Button,
   ButtonGroup,
+  Card,
   Checkbox,
+  Collapsible,
+  EmptyState,
   Field,
   IconButton,
+  InfoMemberTile,
   InputField,
   InputGroup,
   InputOTP,
   Kbd,
+  KpiCard,
   Label,
+  OnboardingAuthCard,
   Pagination,
   PillBadge,
   RadioGroup,
@@ -54,7 +67,7 @@ import type { NftrDensity } from '@/components/nftr-provider';
 export interface ComponentDocSpec {
   slug: string;
   title: string;
-  category: 'Pure Atoms' | 'Core Controls' | 'Forms' | 'Navigation';
+  category: 'Pure Atoms' | 'Core Controls' | 'Forms' | 'Navigation' | 'Cards & Content';
   variantsLabel: string;
   description: string;
   tier: 'free' | 'pro';
@@ -1303,6 +1316,412 @@ export function Example() {
         <Pagination density={density} defaultPage={2} totalPages={12} />
       </div>
     )
+  },
+  {
+    slug: 'card',
+    title: 'Card',
+    category: 'Cards & Content',
+    variantsLabel: '12 variants · Flat, Elevated, Glass & Header-Divider',
+    description:
+      'Signature NFTR container supporting all 3 official surface looks (flat, elevated, glass), header dividers, and optional footer metadata.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/card',
+    codeSnippet: `import { Card } from '@/components/nftr/card';
+import { PillBadge } from '@/components/nftr/pill-badge';
+
+export function Example() {
+  return (
+    <Card
+      variant="elevated"
+      title="Cluster Allocation"
+      description="Live GPU utilization across active regions."
+      action={<PillBadge tone="green">Healthy</PillBadge>}
+      footerMeta="Updated just now"
+    >
+      <p className="text-sm">14 regions streaming telemetry.</p>
+    </Card>
+  );
+}`,
+    tokensSummary: `--nftr-effect-card-elevated-soft
+--nftr-effect-glass-surface
+--nftr-card-padding (relaxed): 24px`,
+    aiPrompt: 'Use @nftr/card with variant="flat" | "elevated" | "glass" | "header-divider".',
+    props: [
+      ['variant', '"default" | "header-divider" | "flush-table" | "flat" | "elevated" | "glass"', '"elevated"', 'NFTR surface look & header divider treatment'],
+      ['title / description', 'string', '—', 'Optional card heading and supporting caption'],
+      ['action / footerMeta', 'ReactNode / string', '—', 'Top-right action slot and bottom metadata bar']
+    ],
+    renderPreview: density => (
+      <div className="grid w-full max-w-[680px] grid-cols-1 gap-4 sm:grid-cols-2">
+        <Card
+          variant="flat"
+          density={density}
+          title="Flat Surface"
+          description="Quiet subtle container with hairline border."
+          footerMeta="Look 1 · flat"
+        >
+          <span className="text-[13px] text-[var(--nftr-text-secondary)]">Ideal for sidebars and secondary groups.</span>
+        </Card>
+        <Card
+          variant="header-divider"
+          density={density}
+          title="Elevated Soft"
+          description="Primary card with soft shadow depth."
+          action={<PillBadge tone="green">Live</PillBadge>}
+          footerMeta="Look 2 · elevated"
+        >
+          <span className="text-[13px] text-[var(--nftr-text-secondary)]">14 inference clusters operating normally.</span>
+        </Card>
+      </div>
+    )
+  },
+  {
+    slug: 'kpi-card',
+    title: 'KPI Card',
+    category: 'Cards & Content',
+    variantsLabel: '12 variants · With-Icon, Compact, Sparkline & Glass',
+    description:
+      'High-clarity executive KPI tile with metric typography, trend pill, icon badge, and optional inline sparkline.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/kpi-card',
+    codeSnippet: `import { KpiCard } from '@/components/nftr/kpi-card';
+import { CpuIcon } from '@nftr/icons';
+
+export function Example() {
+  return (
+    <KpiCard
+      layout="sparkline"
+      icon={<CpuIcon size={16} />}
+      label="Global P95 Latency"
+      value="38 ms"
+      trend="-11.0%"
+    />
+  );
+}`,
+    tokensSummary: `--nftr-effect-card-elevated-soft
+--nftr-chart-1: #7C39ED
+--nftr-status-positive: #20C933`,
+    aiPrompt: 'Use @nftr/kpi-card in dashboard top rows with layout="with-icon" | "compact" | "sparkline".',
+    props: [
+      ['layout', '"with-icon" | "compact" | "executive" | "sparkline" | "executive-flat" | "executive-glass"', '"with-icon"', 'Card layout and surface look'],
+      ['label / value', 'string', '—', 'Metric heading and primary formatted readout'],
+      ['trend / trendTone', 'string / "positive" | "negative" | "neutral"', '—', 'Outline trend pill indicator']
+    ],
+    renderPreview: density => (
+      <div className="grid w-full max-w-[640px] grid-cols-1 gap-4 sm:grid-cols-2">
+        <KpiCard density={density} layout="with-icon" icon={<ServerIcon size={16} />} label="Active Clusters" value="14 Regions" trend="+12.4%" />
+        <KpiCard density={density} layout="sparkline" icon={<CpuIcon size={16} />} label="Global P95 Latency" value="38 ms" trend="-11.0%" />
+      </div>
+    )
+  },
+  {
+    slug: 'alert',
+    title: 'Alert Banner & Card',
+    category: 'Cards & Content',
+    variantsLabel: '12 variants · Warning & Critical · Card & Inline',
+    description:
+      'Calm operational alerts in card, inline-banner, and compact-inline layouts across warning and critical tones.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/alert',
+    codeSnippet: `import { Alert } from '@/components/nftr/alert';
+
+export function Example() {
+  return (
+    <Alert
+      layout="alert-card"
+      tone="warning"
+      title="US-West H100 Quota at 84%"
+      description="Auto-scaling will provision 4 burst nodes past 90%."
+      date="Live"
+    />
+  );
+}`,
+    tokensSummary: `--nftr-status-warning: #FCB400
+--nftr-status-critical: #EF3061`,
+    aiPrompt: 'Use @nftr/alert with tone="warning" or "critical" and layout="alert-card" or "inline-banner".',
+    props: [
+      ['tone', '"warning" | "critical"', '"warning"', 'Semantic alert color accent'],
+      ['layout', '"alert-card" | "inline-banner" | "compact-inline"', '"alert-card"', 'Vertical card or horizontal banner layout'],
+      ['title / description / date', 'string', '—', 'Alert heading, supporting detail, and timestamp']
+    ],
+    renderPreview: density => (
+      <div className="flex w-full max-w-[560px] flex-col gap-3.5">
+        <Alert
+          density={density}
+          layout="inline-banner"
+          tone="critical"
+          title="Payment failed for INV-2080"
+          description="Could not charge $490.00 to card ending in 4242."
+          date="2m ago"
+        />
+        <Alert
+          density={density}
+          layout="alert-card"
+          tone="warning"
+          title="US-West H100 Quota at 84%"
+          description="Auto-scaling policy will provision 4 burst nodes when utilization passes 90%."
+          date="Live"
+        />
+      </div>
+    )
+  },
+  {
+    slug: 'app-integration-card',
+    title: 'App Integration Card',
+    category: 'Cards & Content',
+    variantsLabel: '4 variants · Connected & Available States',
+    description:
+      'Interactive integration marketplace tile with live Connected/Available status indicator and tactile toggle button.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/app-integration-card',
+    codeSnippet: `import { AppIntegrationCard } from '@/components/nftr/app-integration-card';
+import { WebhookIcon } from '@nftr/icons';
+
+export function Example() {
+  return (
+    <AppIntegrationCard
+      appName="Cloudflare Workers"
+      category="Edge Compute"
+      description="Stream edge telemetry logs directly into PulseGrid."
+      logo={<WebhookIcon size={18} />}
+      status="connected"
+    />
+  );
+}`,
+    tokensSummary: `--nftr-effect-card-elevated-soft
+--nftr-status-positive: #20C933`,
+    aiPrompt: 'Use @nftr/app-integration-card inside integration directories and settings grids.',
+    props: [
+      ['appName / category / description', 'string', '—', 'Integration identity and summary'],
+      ['status', '"connected" | "available"', '"available"', 'Current connection state (click button to toggle)'],
+      ['logo', 'ReactNode', '—', 'Brand mark or NFTR Core Icon']
+    ],
+    renderPreview: density => (
+      <div className="grid w-full max-w-[640px] grid-cols-1 gap-4 sm:grid-cols-2">
+        <AppIntegrationCard
+          density={density}
+          appName="Cloudflare Edge"
+          category="Compute"
+          description="Stream global worker latency traces in real time."
+          logo={<GlobeIcon size={18} />}
+          status="connected"
+        />
+        <AppIntegrationCard
+          density={density}
+          appName="Webhook Sink"
+          category="Alerts"
+          description="Dispatch P95 threshold alerts to Slack or PagerDuty."
+          logo={<WebhookIcon size={18} />}
+          status="available"
+        />
+      </div>
+    )
+  },
+  {
+    slug: 'info-member-tile',
+    title: 'Info & Member Tile',
+    category: 'Cards & Content',
+    variantsLabel: '4 variants · Member Tile & Key-Value Row',
+    description:
+      'Clean identity row for team rosters plus structured key-value rows for billing and cluster specs.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/info-member-tile',
+    codeSnippet: `import { InfoMemberTile } from '@/components/nftr/info-member-tile';
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-3">
+      <InfoMemberTile type="member-tile" initials="MY" title="M. Maulana" subtitle="ops@nftr.ui" value="Owner" />
+      <InfoMemberTile type="key-value-row" title="Active Region" value="us-west-2" />
+    </div>
+  );
+}`,
+    tokensSummary: `--nftr-border-subtle: #F0F0F0
+--nftr-border-avatar: #EEEEEE`,
+    aiPrompt: 'Use @nftr/info-member-tile with type="member-tile" for team lists or "key-value-row" for metadata panels.',
+    props: [
+      ['type', '"member-tile" | "key-value-row"', '"member-tile"', 'Avatar member card or flat metadata row'],
+      ['title / subtitle / value', 'string', '—', 'Primary text, optional caption, and trailing role/metric']
+    ],
+    renderPreview: density => (
+      <div className="flex w-full max-w-[420px] flex-col gap-3">
+        <InfoMemberTile density={density} type="member-tile" initials="MY" title="M. Maulana" subtitle="ops@nftr.ui" value="Owner" />
+        <div className="overflow-hidden rounded-[10px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)]">
+          <InfoMemberTile density={density} type="key-value-row" title="Primary Region" value="us-west-2" />
+          <InfoMemberTile density={density} type="key-value-row" title="Icon Stroke Token" value="1.25px" />
+        </div>
+      </div>
+    )
+  },
+  {
+    slug: 'accordion',
+    title: 'Accordion & Item',
+    category: 'Cards & Content',
+    variantsLabel: '6 variants · Single & Multiple Expandable',
+    description:
+      'Accessible collapsible Q&A stack built from composable AccordionItem primitives with smooth chevron rotation.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/accordion',
+    codeSnippet: `import { Accordion } from '@/components/nftr/accordion';
+
+export function Example() {
+  return (
+    <Accordion
+      items={[
+        { id: '1', question: 'Do I own the installed code?', answer: 'Yes. Every component is copied directly into your repo.' },
+        { id: '2', question: 'Does it support Relaxed Mode?', answer: 'Yes, via data-density="relaxed" and density props.' }
+      ]}
+    />
+  );
+}`,
+    tokensSummary: `--nftr-border-default: #E5E5E5
+--nftr-brand-primary: #7C39ED`,
+    aiPrompt: 'Use @nftr/accordion for FAQ blocks, pricing questions, and grouped settings.',
+    props: [
+      ['items', 'AccordionEntry[]', '[]', 'Array of { id, question, answer }'],
+      ['type', '"single" | "multiple"', '"single"', 'Allow one or multiple panels open simultaneously'],
+      ['density', '"tight" | "normal" | "relaxed"', '"relaxed"', 'Row vertical padding']
+    ],
+    renderPreview: density => (
+      <div className="w-full max-w-[520px]">
+        <Accordion
+          density={density}
+          items={[
+            {
+              id: 'own',
+              question: 'Do I own the component source code after installing?',
+              answer: 'Yes. Just like shadcn/ui, every NFTR component is copied straight into your project with zero opaque runtime lock-in.'
+            },
+            {
+              id: 'density',
+              question: 'How does Multi-Density Relaxed Mode work?',
+              answer: 'Set data-density="relaxed" on your root element to automatically scale padding, leading, and icon strokes to 1–1.25px.'
+            },
+            {
+              id: 'pro',
+              question: 'What is included in @nftr-pro?',
+              answer: '8 data-rich chart cards (including Step-Line Chart Card), advanced Data Table, 3 full PulseGrid screens, and the Figma Master file.'
+            }
+          ]}
+        />
+      </div>
+    )
+  },
+  {
+    slug: 'collapsible',
+    title: 'Collapsible',
+    category: 'Cards & Content',
+    variantsLabel: '4 variants · Open & Closed Disclosure',
+    description:
+      'Single expandable disclosure container for optional advanced settings, telemetry filters, or code previews.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/collapsible',
+    codeSnippet: `import { Collapsible } from '@/components/nftr/collapsible';
+
+export function Example() {
+  return (
+    <Collapsible heading="Advanced Routing Headers" badge="3 rules">
+      <p className="text-sm">x-nftr-region: us-west-2</p>
+    </Collapsible>
+  );
+}`,
+    tokensSummary: `--nftr-surface-flat: #FAFAFA
+--nftr-border-default: #E5E5E5`,
+    aiPrompt: 'Use @nftr/collapsible for progressive disclosure of secondary configuration panels.',
+    props: [
+      ['heading', 'string', '—', 'Clickable header label'],
+      ['badge', 'string', '—', 'Optional monospace count pill'],
+      ['defaultOpen', 'boolean', 'true', 'Initial expanded state']
+    ],
+    renderPreview: density => (
+      <div className="w-full max-w-[440px]">
+        <Collapsible density={density} heading="Cluster Routing Headers" badge="3 active" defaultOpen>
+          <div className="flex flex-col gap-1.5 font-mono text-[12px] text-[var(--nftr-text-secondary)]">
+            <span>x-pulsegrid-region: us-west-2</span>
+            <span>x-pulsegrid-tier: h100-burst</span>
+            <span>x-nftr-density: relaxed</span>
+          </div>
+        </Collapsible>
+      </div>
+    )
+  },
+  {
+    slug: 'empty',
+    title: 'Empty State',
+    category: 'Cards & Content',
+    variantsLabel: '4 variants · Default & Compact Onboarding',
+    description:
+      'Calm dashed empty placeholder for fresh workspaces, zero search results, and first-run onboarding flows.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/empty',
+    codeSnippet: `import { EmptyState } from '@/components/nftr/empty';
+import { Button } from '@/components/nftr/button';
+import { PlugIcon } from '@nftr/icons';
+
+export function Example() {
+  return (
+    <EmptyState
+      icon={<PlugIcon size={20} />}
+      title="No telemetry streams connected"
+      description="Connect your first inference cluster to start tracking spend and P95 latency."
+      actions={<Button variant="primary">Connect Cluster</Button>}
+    />
+  );
+}`,
+    tokensSummary: `--nftr-surface-flat: #FAFAFA
+--nftr-border-default: #E5E5E5`,
+    aiPrompt: 'Use @nftr/empty for zero-data screens with a clear primary CTA.',
+    props: [
+      ['title / description', 'string', '—', 'Zero-state heading and next-step guidance'],
+      ['icon / actions', 'ReactNode', '—', 'Framed 20px Core Icon and CTA button row'],
+      ['size', '"default" | "compact"', '"default"', 'Vertical breathing room']
+    ],
+    renderPreview: density => (
+      <div className="w-full max-w-[500px]">
+        <EmptyState
+          density={density}
+          size="compact"
+          icon={<PlugIcon size={20} />}
+          title="No telemetry streams connected"
+          description="Connect your first inference cluster to monitor spend, throughput, and P95 latency."
+          actions={
+            <>
+              <Button variant="primary" size="md" density={density}>
+                <SparklesIcon size={15} />
+                Connect Cluster
+              </Button>
+              <Button variant="secondary" size="md" density={density}>
+                Read Quickstart
+              </Button>
+            </>
+          }
+        />
+      </div>
+    )
+  },
+  {
+    slug: 'onboarding-auth-card',
+    title: 'Onboarding Auth Card',
+    category: 'Cards & Content',
+    variantsLabel: '8 variants · 4 Interactive Auth Steps',
+    description:
+      'Complete 4-step authentication and workspace onboarding flow (Login, Register, Verify OTP, Workspace Setup) with clickable progress indicator.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/onboarding-auth-card',
+    codeSnippet: `import { OnboardingAuthCard } from '@/components/nftr/onboarding-auth-card';
+
+export function Example() {
+  return <OnboardingAuthCard brandName="PulseGrid" defaultStep="login" />;
+}`,
+    tokensSummary: `--nftr-effect-card-elevated-soft
+--nftr-effect-button-primary-tactile`,
+    aiPrompt: 'Use @nftr/onboarding-auth-card for login, signup, OTP verification, and first-run setup screens.',
+    props: [
+      ['brandName', 'string', '"PulseGrid"', 'Displayed product brand name and monogram'],
+      ['step / defaultStep', '"login" | "register" | "verify-otp" | "workspace-setup"', '"login"', 'Active authentication step'],
+      ['showOAuth / showStepProgress / showSecurityBadges', 'boolean', 'true', 'Toggle OAuth buttons, step pills, and compliance footer']
+    ],
+    renderPreview: density => <OnboardingAuthCard density={density} brandName="PulseGrid" defaultStep="login" />
   }
 ];
 

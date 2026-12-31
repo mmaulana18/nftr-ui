@@ -418,6 +418,132 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Container supporting 3 official NFTR looks (flat, elevated, glass) plus header-divider and flush-table layouts.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/card.tsx",
+          "target": "src/components/nftr/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kpi-card",
+      "type": "registry:ui",
+      "title": "KPI Card",
+      "description": "Executive metric card supporting with-icon, compact, sparkline, flat, and glass layouts.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/kpi-card.tsx",
+          "target": "src/components/nftr/kpi-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert Banner & Card",
+      "description": "Warning and critical notifications in alert-card, inline-banner, and compact-inline layouts.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/alert.tsx",
+          "target": "src/components/nftr/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "app-integration-card",
+      "type": "registry:ui",
+      "title": "App Integration Card",
+      "description": "Third-party connector card with live connected/available status pill and tactile action footer.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/app-integration-card.tsx",
+          "target": "src/components/nftr/app-integration-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "info-member-tile",
+      "type": "registry:ui",
+      "title": "Info & Member Tile",
+      "description": "Team member identity tile and clean key-value metadata row.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/info-member-tile.tsx",
+          "target": "src/components/nftr/info-member-tile.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion & Item",
+      "description": "Single or multi-expandable Q&A accordion container and standalone AccordionItem.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/accordion.tsx",
+          "target": "src/components/nftr/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "Expandable single-section disclosure panel with subtle header tray and optional count badge.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/collapsible.tsx",
+          "target": "src/components/nftr/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty State",
+      "description": "Calm dashed placeholder for empty dashboards, search zero-results, and onboarding workspaces.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/empty.tsx",
+          "target": "src/components/nftr/empty.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "onboarding-auth-card",
+      "type": "registry:ui",
+      "title": "Onboarding Auth Card",
+      "description": "Interactive 4-step authentication & workspace setup card (login, register, verify-otp, workspace-setup).",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/onboarding-auth-card.tsx",
+          "target": "src/components/nftr/onboarding-auth-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

@@ -90,6 +90,20 @@ const SIDEBAR_GROUPS: { title: string; items: SidebarItem[] }[] = [
     ]
   },
   {
+    title: 'CARDS & CONTENT (9)',
+    items: [
+      { label: 'Card', href: '/docs/components/card', icon: LayoutGridIcon, badge: '12' },
+      { label: 'KPI Card', href: '/docs/components/kpi-card', icon: BarChart2Icon, badge: '12' },
+      { label: 'Alert', href: '/docs/components/alert', icon: ActivityIcon, badge: '12' },
+      { label: 'Integration Card', href: '/docs/components/app-integration-card', icon: GlobeIcon, badge: '4' },
+      { label: 'Info & Member Tile', href: '/docs/components/info-member-tile', icon: UserIcon, badge: '4' },
+      { label: 'Accordion', href: '/docs/components/accordion', icon: CommandIcon, badge: '6' },
+      { label: 'Collapsible', href: '/docs/components/collapsible', icon: MinusIcon, badge: '4' },
+      { label: 'Empty State', href: '/docs/components/empty', icon: SparklesIcon, badge: '4' },
+      { label: 'Onboarding Auth', href: '/docs/components/onboarding-auth-card', icon: KeyIcon, badge: '8' }
+    ]
+  },
+  {
     title: 'PRO BLOCKS (@nftr-pro)',
     items: [
       { label: 'Step-Line Chart', href: '/#showcase', icon: BarChart2Icon, badge: 'Pro' },
