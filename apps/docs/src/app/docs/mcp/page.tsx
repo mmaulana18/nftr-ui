@@ -100,7 +100,7 @@ export default function McpAndAgentDocsPage() {
           </h2>
           <p className="text-[14px] text-[var(--nftr-text-secondary)]">
             Install <code>skills/nftr-ui/SKILL.md</code> so AI agents enforce NFTR Relaxed Mode
-            (`1–1.25px` stroke), 3 Surface Looks, and zero hardcoded hex colors automatically:
+            (<code>1–1.25px</code> stroke), 3 Surface Looks, and zero hardcoded hex colors automatically:
           </p>
           <div className="flex items-center justify-between rounded-[10px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-flat)] px-4 py-3">
             <code className="font-mono text-[13px] font-medium text-[var(--nftr-text-strong)]">

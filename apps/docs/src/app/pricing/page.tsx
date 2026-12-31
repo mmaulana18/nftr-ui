@@ -95,7 +95,7 @@ export default function PricingPage() {
       </header>
 
       {/* 3 Pricing Cards */}
-      <section className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <section className="grid grid-cols-1 gap-6 md:grid-cols-3">
         {TIERS.map(tier => (
           <div
             key={tier.name}
