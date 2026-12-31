@@ -116,6 +116,19 @@ const SIDEBAR_GROUPS: { title: string; items: SidebarItem[] }[] = [
     ]
   },
   {
+    title: 'MENUS, PICKERS & CHAT (8)',
+    items: [
+      { label: 'Dropdown Menu', href: '/docs/components/dropdown-menu', icon: LayoutGridIcon, badge: '14' },
+      { label: 'Context Menu', href: '/docs/components/context-menu', icon: CommandIcon, badge: '4' },
+      { label: 'Command', href: '/docs/components/command', icon: SearchIcon, badge: '4' },
+      { label: 'Combobox', href: '/docs/components/combobox', icon: FilterIcon, badge: '4' },
+      { label: 'Calendar', href: '/docs/components/calendar', icon: BarChart2Icon, badge: '4' },
+      { label: 'Date Picker', href: '/docs/components/date-picker', icon: CheckIcon, badge: '4' },
+      { label: 'Chat Thread Row', href: '/docs/components/chat-thread-row', icon: UserIcon, badge: '6' },
+      { label: 'Chat Bubble', href: '/docs/components/chat-bubble', icon: SparklesIcon, badge: '4' }
+    ]
+  },
+  {
     title: 'PRO BLOCKS (@nftr-pro)',
     items: [
       { label: 'Step-Line Chart', href: '/#showcase', icon: BarChart2Icon, badge: 'Pro' },

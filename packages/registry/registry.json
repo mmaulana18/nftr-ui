@@ -642,6 +642,118 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu & Item",
+      "description": "Floating action menu and DropdownMenuItem supporting icons, shortcuts, separators, and destructive states.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/dropdown-menu.tsx",
+          "target": "src/components/nftr/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "Right-click triggered floating action menu for table rows and workspace canvases.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/context-menu.tsx",
+          "target": "src/components/nftr/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "Searchable command palette with grouped actions, keyboard shortcuts, and empty zero-result state.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/command.tsx",
+          "target": "src/components/nftr/command.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Searchable dropdown selector with live filtering and active checkmark indicator.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/combobox.tsx",
+          "target": "src/components/nftr/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "Interactive monthly date grid supporting single date and range selection with month navigation.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/calendar.tsx",
+          "target": "src/components/nftr/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "description": "Tactile date input trigger paired with a floating NFTR Calendar in single or range mode.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme", "@nftr/calendar"],
+      "files": [
+        {
+          "path": "free/ui/date-picker.tsx",
+          "target": "src/components/nftr/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chat-thread-row",
+      "type": "registry:ui",
+      "title": "Chat Thread Row",
+      "description": "Messaging and AI conversation sidebar row with default, active, and unread indicator states.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/chat-thread-row.tsx",
+          "target": "src/components/nftr/chat-thread-row.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chat-bubble",
+      "type": "registry:ui",
+      "title": "Chat Bubble",
+      "description": "Incoming elevated and outgoing brand-primary message bubbles for team chat and AI agent threads.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/chat-bubble.tsx",
+          "target": "src/components/nftr/chat-bubble.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

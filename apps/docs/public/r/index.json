@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "nftr",
   "homepage": "https://nftr.ui",
-  "count": 45,
+  "count": 53,
   "items": [
     {
       "name": "theme",
@@ -502,6 +502,95 @@
       "type": "registry:ui",
       "title": "Tooltip",
       "description": "Compact dark or light tooltip with optional keyboard shortcut cap.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu & Item",
+      "description": "Floating action menu and DropdownMenuItem supporting icons, shortcuts, separators, and destructive states.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "Right-click triggered floating action menu for table rows and workspace canvases.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "Searchable command palette with grouped actions, keyboard shortcuts, and empty zero-result state.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Searchable dropdown selector with live filtering and active checkmark indicator.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "Interactive monthly date grid supporting single date and range selection with month navigation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "description": "Tactile date input trigger paired with a floating NFTR Calendar in single or range mode.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme",
+        "@nftr/calendar"
+      ]
+    },
+    {
+      "name": "chat-thread-row",
+      "type": "registry:ui",
+      "title": "Chat Thread Row",
+      "description": "Messaging and AI conversation sidebar row with default, active, and unread indicator states.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "chat-bubble",
+      "type": "registry:ui",
+      "title": "Chat Bubble",
+      "description": "Incoming elevated and outgoing brand-primary message bubbles for team chat and AI agent threads.",
       "dependencies": [],
       "registryDependencies": [
         "@nftr/utils",

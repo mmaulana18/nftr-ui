@@ -32,11 +32,19 @@ import {
   Breadcrumb,
   Button,
   ButtonGroup,
+  Calendar,
   Card,
+  ChatBubble,
+  ChatThreadRow,
   Checkbox,
   Collapsible,
+  Combobox,
+  Command,
+  ContextMenu,
+  DatePicker,
   Dialog,
   Drawer,
+  DropdownMenu,
   EmptyState,
   Field,
   HoverCard,
@@ -74,7 +82,7 @@ import type { NftrDensity } from '@/components/nftr-provider';
 export interface ComponentDocSpec {
   slug: string;
   title: string;
-  category: 'Pure Atoms' | 'Core Controls' | 'Forms' | 'Navigation' | 'Cards & Content' | 'Overlays & Feedback';
+  category: 'Pure Atoms' | 'Core Controls' | 'Forms' | 'Navigation' | 'Cards & Content' | 'Overlays & Feedback' | 'Menus, Pickers & Chat';
   variantsLabel: string;
   description: string;
   tier: 'free' | 'pro';
@@ -2048,6 +2056,315 @@ export function Example() {
         <Tooltip density={density} label="Toggle density" shortcut="⇧D" tone="light" side="bottom">
           <Button variant="subtle" density={density}>Hover Light Tooltip</Button>
         </Tooltip>
+      </div>
+    )
+  },
+  {
+    slug: 'dropdown-menu',
+    title: 'Dropdown Menu & Item',
+    category: 'Menus, Pickers & Chat',
+    variantsLabel: '14 variants · Actions, Selection & Destructive Items',
+    description:
+      'Click-triggered floating action menu composed from DropdownMenuItem primitives with icons, shortcuts, separators, and destructive states.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/dropdown-menu',
+    codeSnippet: `import { DropdownMenu } from '@/components/nftr/dropdown-menu';
+import { Button } from '@/components/nftr/button';
+
+export function Example() {
+  return (
+    <DropdownMenu
+      heading="CLUSTER ACTIONS"
+      trigger={<Button variant="secondary">Actions ▾</Button>}
+      items={[
+        { id: 'edit', label: 'Edit Scaling Policy', shortcut: '⌘E' },
+        { id: 'copy', label: 'Copy Endpoint URL', shortcut: '⌘C' },
+        { id: 'del', label: 'Drain Cluster', destructive: true, separatorBefore: true }
+      ]}
+    />
+  );
+}`,
+    tokensSummary: `--nftr-effect-shadow-lg
+--nftr-status-critical: #EF3061`,
+    aiPrompt: 'Use @nftr/dropdown-menu for action menus with shortcuts and destructive confirmation items.',
+    props: [
+      ['trigger', 'ReactNode', '—', 'Element that opens/closes the menu'],
+      ['items', 'DropdownMenuItemSpec[]', '[]', 'Menu entries supporting icon, shortcut, selected, and destructive'],
+      ['heading / align', 'string / "start" | "end"', '—', 'Optional top section label and alignment']
+    ],
+    renderPreview: density => (
+      <DropdownMenu
+        density={density}
+        heading="CLUSTER ACTIONS"
+        trigger={<Button variant="secondary" density={density}>Cluster Actions ▾</Button>}
+        items={[
+          { id: 'edit', label: 'Edit Scaling Policy', icon: <Edit2Icon size={14} />, shortcut: '⌘E' },
+          { id: 'copy', label: 'Copy Endpoint URL', icon: <CopyIcon size={14} />, shortcut: '⌘C', selected: true },
+          { id: 'export', label: 'Export Telemetry CSV', icon: <DownloadIcon size={14} /> },
+          { id: 'drain', label: 'Drain Cluster', destructive: true, separatorBefore: true, shortcut: '⌘⌫' }
+        ]}
+      />
+    )
+  },
+  {
+    slug: 'context-menu',
+    title: 'Context Menu',
+    category: 'Menus, Pickers & Chat',
+    variantsLabel: '4 variants · Table Row & Submenu Actions',
+    description:
+      'Right-click triggered contextual menu for data tables, cards, and interactive canvases.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/context-menu',
+    codeSnippet: `import { ContextMenu } from '@/components/nftr/context-menu';
+
+export function Example() {
+  return (
+    <ContextMenu items={[{ id: 'copy', label: 'Copy ID', shortcut: '⌘C' }]}>
+      <div className="rounded-lg border p-6">Right-click this area</div>
+    </ContextMenu>
+  );
+}`,
+    tokensSummary: `--nftr-effect-shadow-lg
+--nftr-border-default: #E5E5E5`,
+    aiPrompt: 'Wrap table rows or canvas tiles with @nftr/context-menu for right-click power actions.',
+    props: [
+      ['items', 'ContextMenuItem[]', '[]', 'Menu actions shown at cursor coordinates on right-click'],
+      ['density', '"tight" | "normal" | "relaxed"', '"relaxed"', 'Menu row height']
+    ],
+    renderPreview: density => (
+      <ContextMenu
+        density={density}
+        items={[
+          { id: 'inspect', label: 'Inspect Cluster', shortcut: '⌘I' },
+          { id: 'copy', label: 'Copy Cluster ID', shortcut: '⌘C' },
+          { id: 'restart', label: 'Restart Workers', separatorBefore: true },
+          { id: 'remove', label: 'Terminate Node', destructive: true }
+        ]}
+      >
+        <div className="flex h-28 w-[320px] items-center justify-center rounded-[12px] border border-dashed border-[var(--nftr-border-default)] bg-[var(--nftr-surface-flat)] text-[13px] text-[var(--nftr-text-secondary)]">
+          Right-click anywhere inside this box
+        </div>
+      </ContextMenu>
+    )
+  },
+  {
+    slug: 'command',
+    title: 'Command',
+    category: 'Menus, Pickers & Chat',
+    variantsLabel: '4 variants · Searchable Palette & Empty State',
+    description:
+      'Fast keyboard-friendly command palette with live filtering, grouped sections, shortcuts, and empty state.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/command',
+    codeSnippet: `import { Command } from '@/components/nftr/command';
+
+export function Example() {
+  return (
+    <Command
+      items={[
+        { id: 'deploy', group: 'ACTIONS', label: 'Deploy Cluster', shortcut: '⌘D' },
+        { id: 'tokens', group: 'DOCS', label: 'Copy NFTR Theme CLI', shortcut: '⌘T' }
+      ]}
+    />
+  );
+}`,
+    tokensSummary: `--nftr-effect-shadow-lg
+--nftr-border-subtle: #F0F0F0`,
+    aiPrompt: 'Use @nftr/command inside a ⌘K modal dialog for global quick navigation.',
+    props: [
+      ['items', 'CommandEntry[]', '[]', 'Grouped command items with optional icon & shortcut'],
+      ['placeholder / emptyText', 'string', '—', 'Search input placeholder and zero-match message']
+    ],
+    renderPreview: density => (
+      <Command
+        density={density}
+        items={[
+          { id: 'deploy', group: 'QUICK ACTIONS', label: 'Deploy H100 Burst Pool', icon: <ZapIcon size={14} />, shortcut: '⌘D' },
+          { id: 'install', group: 'QUICK ACTIONS', label: 'Copy @nftr/theme CLI', icon: <CopyIcon size={14} />, shortcut: '⌘T' },
+          { id: 'regions', group: 'NAVIGATION', label: 'Open Global Regions', icon: <GlobeIcon size={14} />, shortcut: 'G R' },
+          { id: 'settings', group: 'NAVIGATION', label: 'Workspace Density Settings', icon: <SettingsIcon size={14} />, shortcut: 'G S' }
+        ]}
+      />
+    )
+  },
+  {
+    slug: 'combobox',
+    title: 'Combobox',
+    category: 'Menus, Pickers & Chat',
+    variantsLabel: '4 variants · Closed & Open Searchable Selector',
+    description:
+      'Searchable dropdown selector ideal for long lists like cloud regions, model names, and team members.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/combobox',
+    codeSnippet: `import { Combobox } from '@/components/nftr/combobox';
+
+export function Example() {
+  return (
+    <Combobox
+      defaultValue="us-west"
+      options={[
+        { value: 'us-west', label: 'US-West (Oregon)' },
+        { value: 'eu-central', label: 'EU-Central (Frankfurt)' },
+        { value: 'ap-east', label: 'AP-East (Singapore)' }
+      ]}
+    />
+  );
+}`,
+    tokensSummary: `--nftr-border-focus: #7C39ED
+--nftr-effect-shadow-lg`,
+    aiPrompt: 'Use @nftr/combobox instead of Select whenever option lists exceed 6 items and benefit from search.',
+    props: [
+      ['options', 'ComboboxOption[]', '[]', 'Array of { value, label, hint? }'],
+      ['value / defaultValue', 'string', '""', 'Controlled or initial selected value'],
+      ['placeholder / searchPlaceholder', 'string', '—', 'Trigger label and inline filter placeholder']
+    ],
+    renderPreview: density => (
+      <Combobox
+        density={density}
+        defaultValue="us-west"
+        options={[
+          { value: 'us-west', label: 'US-West (Oregon · H100)' },
+          { value: 'us-east', label: 'US-East (Virginia · H100)' },
+          { value: 'eu-central', label: 'EU-Central (Frankfurt · L40S)' },
+          { value: 'ap-east', label: 'AP-East (Singapore · Edge)' },
+          { value: 'ap-south', label: 'AP-South (Jakarta · Edge)' }
+        ]}
+      />
+    )
+  },
+  {
+    slug: 'calendar',
+    title: 'Calendar',
+    category: 'Menus, Pickers & Chat',
+    variantsLabel: '4 variants · Single & Range Selection',
+    description:
+      'Interactive monthly date grid with tactile month navigation, brand purple active days, and soft purple range fill.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/calendar',
+    codeSnippet: `import { Calendar } from '@/components/nftr/calendar';
+
+export function Example() {
+  return <Calendar mode="range" selectedDay={12} rangeEndDay={18} />;
+}`,
+    tokensSummary: `--nftr-brand-primary: #7C39ED
+--nftr-primitives-color-purple-light-2: #EDE3FE`,
+    aiPrompt: 'Use @nftr/calendar standalone or composed inside @nftr/date-picker.',
+    props: [
+      ['mode', '"single" | "range"', '"single"', 'Single day or multi-day span highlighting'],
+      ['selectedDay / rangeEndDay', 'number', '12 / 18', 'Active day number(s) within displayed month'],
+      ['onSelectDay', '(day, month, year) => void', '—', 'Selection callback']
+    ],
+    renderPreview: density => <Calendar density={density} mode="range" selectedDay={12} rangeEndDay={18} />
+  },
+  {
+    slug: 'date-picker',
+    title: 'Date Picker',
+    category: 'Menus, Pickers & Chat',
+    variantsLabel: '4 variants · Single & Range Popover',
+    description:
+      'Tactile date button paired with a floating NFTR Calendar for telemetry windows and billing periods.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/date-picker',
+    codeSnippet: `import { DatePicker } from '@/components/nftr/date-picker';
+
+export function Example() {
+  return (
+    <div className="flex gap-3">
+      <DatePicker type="single" />
+      <DatePicker type="range" />
+    </div>
+  );
+}`,
+    tokensSummary: `--nftr-effect-button-secondary-tactile
+--nftr-brand-primary: #7C39ED`,
+    aiPrompt: 'Use @nftr/date-picker in dashboard toolbars to filter analytics time ranges.',
+    props: [
+      ['type', '"single" | "range"', '"single"', 'Single date or 7-day range selection'],
+      ['density', '"tight" | "normal" | "relaxed"', '"relaxed"', 'Trigger and popover padding']
+    ],
+    renderPreview: density => (
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <DatePicker density={density} type="single" />
+        <DatePicker density={density} type="range" />
+      </div>
+    )
+  },
+  {
+    slug: 'chat-thread-row',
+    title: 'Chat Thread Row',
+    category: 'Menus, Pickers & Chat',
+    variantsLabel: '6 variants · Default, Active & Unread',
+    description:
+      'Sidebar conversation list item for team messaging and AI agent sessions with unread brand indicator.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/chat-thread-row',
+    codeSnippet: `import { ChatThreadRow } from '@/components/nftr/chat-thread-row';
+
+export function Example() {
+  return (
+    <div className="flex w-72 flex-col gap-1">
+      <ChatThreadRow name="PulseGrid Copilot" preview="P95 latency stabilized at 38ms" time="2m" state="active" />
+      <ChatThreadRow name="Infra Alerts" preview="US-West quota crossed 84%" time="14m" state="unread" />
+    </div>
+  );
+}`,
+    tokensSummary: `--nftr-sidebar-item-active: #F2F2F2
+--nftr-brand-primary: #7C39ED`,
+    aiPrompt: 'Use @nftr/chat-thread-row in AI chat and support inbox sidebars.',
+    props: [
+      ['state', '"default" | "active" | "unread"', '"default"', 'Visual emphasis and purple unread dot'],
+      ['name / preview / time', 'string', '—', 'Thread title, message snippet, and timestamp']
+    ],
+    renderPreview: density => (
+      <div className="flex w-full max-w-[320px] flex-col gap-1 rounded-[12px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] p-2">
+        <ChatThreadRow density={density} name="PulseGrid Copilot" initials="AI" preview="P95 latency stabilized at 38ms across 14 regions." time="2m" state="active" />
+        <ChatThreadRow density={density} name="Infra Alerts" initials="IA" preview="US-West H100 quota crossed 84% threshold." time="14m" state="unread" />
+        <ChatThreadRow density={density} name="Design Ops" initials="DO" preview="541 tokens exported cleanly to nftr-tokens.css." time="1h" state="default" />
+      </div>
+    )
+  },
+  {
+    slug: 'chat-bubble',
+    title: 'Chat Bubble',
+    category: 'Menus, Pickers & Chat',
+    variantsLabel: '4 variants · Incoming & Outgoing Messages',
+    description:
+      'Calibrated incoming elevated and outgoing brand-primary bubbles for human support and AI agent streams.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/chat-bubble',
+    codeSnippet: `import { ChatBubble } from '@/components/nftr/chat-bubble';
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-3">
+      <ChatBubble direction="outgoing" sender="You" time="14:02" message="Why did us-west P95 spike?" />
+      <ChatBubble direction="incoming" sender="PulseGrid AI" time="14:02" message="Batch traffic surged 34%. Auto-scaling added 4 H100 nodes." />
+    </div>
+  );
+}`,
+    tokensSummary: `--nftr-brand-primary: #7C39ED
+--nftr-surface-elevated: #FFFFFF`,
+    aiPrompt: 'Use @nftr/chat-bubble with direction="incoming" for AI responses and "outgoing" for user prompts.',
+    props: [
+      ['direction', '"incoming" | "outgoing"', '"incoming"', 'Left-aligned elevated or right-aligned brand purple bubble'],
+      ['message / sender / time', 'string', '—', 'Message copy, optional author label, and timestamp']
+    ],
+    renderPreview: density => (
+      <div className="flex w-full max-w-[440px] flex-col gap-3">
+        <ChatBubble
+          density={density}
+          direction="outgoing"
+          sender="You"
+          time="14:02"
+          message="Summarize inference spend for this week and flag any cluster over 80% quota."
+        />
+        <ChatBubble
+          density={density}
+          direction="incoming"
+          sender="PulseGrid Copilot"
+          time="14:02"
+          message="Weekly spend is $12,480 (+9.4%). Only US-West H100 is above threshold at 84%; 4 burst nodes are queued."
+        />
       </div>
     )
   }

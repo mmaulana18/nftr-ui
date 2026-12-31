@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-thread-row",
+  "type": "registry:ui",
+  "title": "Chat Thread Row",
+  "description": "Messaging and AI conversation sidebar row with default, active, and unread indicator states.",
+  "registryDependencies": [
+    "@nftr/utils",
+    "@nftr/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/nftr/chat-thread-row.tsx",
+      "type": "registry:ui",
+      "target": "src/components/nftr/chat-thread-row.tsx",
+      "content": "import * as React from 'react';\nimport { cn } from '@/lib/utils';\n\nexport interface ChatThreadRowProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {\n  name: string;\n  preview: string;\n  time: string;\n  initials?: string;\n  state?: 'default' | 'active' | 'unread';\n  density?: 'tight' | 'normal' | 'relaxed';\n}\n\nexport function ChatThreadRow({\n  name,\n  preview,\n  time,\n  initials,\n  state = 'default',\n  density = 'relaxed',\n  className,\n  ...props\n}: ChatThreadRowProps) {\n  const pad = density === 'tight' ? 'px-3 py-2' : density === 'normal' ? 'px-3.5 py-2.5' : 'px-4 py-3';\n  const monogram = initials ?? name.slice(0, 2).toUpperCase();\n\n  return (\n    <button\n      type={props.type ?? 'button'}\n      data-nftr-component=\"chat-thread-row\"\n      data-state={state}\n      data-density={density}\n      className={cn(\n        'flex w-full cursor-pointer items-center gap-3 rounded-[10px] text-left transition-colors',\n        pad,\n        state === 'active'\n          ? 'bg-[var(--nftr-sidebar-item-active)]'\n          : 'hover:bg-[var(--nftr-surface-flat)]',\n        className\n      )}\n      {...props}\n    >\n      <span className=\"flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--nftr-border-avatar)] bg-[var(--nftr-primitives-color-purple-light-2)] text-[12px] font-semibold text-[var(--nftr-primitives-color-token-ink-purple)]\">\n        {monogram}\n      </span>\n      <div className=\"min-w-0 flex-1\">\n        <div className=\"flex items-center justify-between gap-2\">\n          <span\n            className={cn(\n              'truncate text-[13px] text-[var(--nftr-text-strong)]',\n              state === 'unread' || state === 'active' ? 'font-semibold' : 'font-medium'\n            )}\n          >\n            {name}\n          </span>\n          <span className=\"shrink-0 font-mono text-[11px] text-[var(--nftr-text-muted)]\">\n            {time}\n          </span>\n        </div>\n        <div className=\"mt-0.5 flex items-center justify-between gap-2\">\n          <span\n            className={cn(\n              'truncate text-[12px]',\n              state === 'unread'\n                ? 'font-medium text-[var(--nftr-text-primary)]'\n                : 'text-[var(--nftr-text-secondary)]'\n            )}\n          >\n            {preview}\n          </span>\n          {state === 'unread' && (\n            <span className=\"h-2 w-2 shrink-0 rounded-full bg-[var(--nftr-brand-primary)]\" />\n          )}\n        </div>\n      </div>\n    </button>\n  );\n}\n"
+    }
+  ]
+}

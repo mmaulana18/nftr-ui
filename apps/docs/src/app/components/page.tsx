@@ -29,8 +29,12 @@ import {
   Button,
   ButtonGroup,
   Card,
+  ChatBubble,
+  ChatThreadRow,
   Checkbox,
   Collapsible,
+  Combobox,
+  DatePicker,
   EmptyState,
   Field,
   IconButton,
@@ -101,6 +105,14 @@ const CATALOG_ITEMS = [
   { slug: 'popover', title: 'Popover', meta: '6 variants · Filter & Glass', tier: 'free' as const, href: '/docs/components/popover' },
   { slug: 'hover-card', title: 'Hover Card', meta: '4 variants · Profile & Entity', tier: 'free' as const, href: '/docs/components/hover-card' },
   { slug: 'tooltip', title: 'Tooltip', meta: '8 variants · Dark/Light + Kbd', tier: 'free' as const, href: '/docs/components/tooltip' },
+  { slug: 'dropdown-menu', title: 'Dropdown Menu & Item', meta: '14 variants · Shortcuts & Destructive', tier: 'free' as const, href: '/docs/components/dropdown-menu' },
+  { slug: 'context-menu', title: 'Context Menu', meta: '4 variants · Right-Click Actions', tier: 'free' as const, href: '/docs/components/context-menu' },
+  { slug: 'command', title: 'Command', meta: '4 variants · ⌘K Search Palette', tier: 'free' as const, href: '/docs/components/command' },
+  { slug: 'combobox', title: 'Combobox', meta: '4 variants · Searchable Select', tier: 'free' as const, href: '/docs/components/combobox' },
+  { slug: 'calendar', title: 'Calendar', meta: '4 variants · Single & Range Grid', tier: 'free' as const, href: '/docs/components/calendar' },
+  { slug: 'date-picker', title: 'Date Picker', meta: '4 variants · Floating Calendar', tier: 'free' as const, href: '/docs/components/date-picker' },
+  { slug: 'chat-thread-row', title: 'Chat Thread Row', meta: '6 variants · Active & Unread', tier: 'free' as const, href: '/docs/components/chat-thread-row' },
+  { slug: 'chat-bubble', title: 'Chat Bubble', meta: '4 variants · Incoming & Outgoing', tier: 'free' as const, href: '/docs/components/chat-bubble' },
   { slug: 'avatar', title: 'Avatar', meta: '13 variants · 5 Sizes · 4 Tones', tier: 'free' as const, href: '/docs/components/avatar' },
   { slug: 'kbd', title: 'Kbd', meta: '3 variants · Subtle, Outline, Dark', tier: 'free' as const, href: '/docs/components/kbd' },
   { slug: 'label', title: 'Label', meta: '4 variants · Required & Optional', tier: 'free' as const, href: '/docs/components/label' },
@@ -150,8 +162,8 @@ export default function ComponentsCatalogPage() {
             Components &amp; Core Icons
           </h1>
           <p className="mt-2 text-[14px] leading-[var(--nftr-leading-14)] text-[var(--nftr-text-secondary)]">
-            44 live NFTR components (43 registry packages + AccordionItem) and 57 stroke-only
-            icons—click any card to open its interactive docs.
+            53/53 Free @nftr components (100% Free tier complete!) and 57 stroke-only icons—click
+            any card to open its interactive docs.
           </p>
         </div>
 
@@ -172,7 +184,7 @@ export default function ComponentsCatalogPage() {
               {(
                 [
                   ['all', `All (${CATALOG_ITEMS.length})`],
-                  ['free', 'Free @nftr (43)'],
+                  ['free', 'Free @nftr (51)'],
                   ['pro', 'Pro Preview (1)']
                 ] as const
               ).map(([k, lbl]) => (
@@ -461,6 +473,51 @@ export default function ComponentsCatalogPage() {
                     Copy CLI ⌘C
                   </span>
                 </Tooltip>
+              )}
+              {item.slug === 'dropdown-menu' && (
+                <div className="w-[210px] rounded-[9px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] p-1.5 text-[12px] shadow-[var(--nftr-effect-shadow-sm)]">
+                  <div className="rounded-[6px] bg-[var(--nftr-sidebar-item-active)] px-2.5 py-1.5 font-medium text-[var(--nftr-text-strong)]">Copy Endpoint</div>
+                  <div className="px-2.5 py-1.5 text-[var(--nftr-status-critical)]">Drain Cluster</div>
+                </div>
+              )}
+              {item.slug === 'context-menu' && (
+                <div className="rounded-[8px] border border-dashed border-[var(--nftr-border-default)] px-4 py-3 text-[12px] text-[var(--nftr-text-secondary)]">
+                  Right-click actions ⌘I
+                </div>
+              )}
+              {item.slug === 'command' && (
+                <div className="flex w-[225px] items-center justify-between rounded-[8px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] px-3 py-2 text-[12px] text-[var(--nftr-text-muted)]">
+                  <span>Type a command...</span>
+                  <Kbd tone="outline">⌘K</Kbd>
+                </div>
+              )}
+              {item.slug === 'combobox' && (
+                <div className="w-[225px]" onClick={e => e.preventDefault()}>
+                  <Combobox density="tight" defaultValue="us-west" options={[{ value: 'us-west', label: 'US-West (Oregon)' }, { value: 'eu', label: 'EU-Central' }]} />
+                </div>
+              )}
+              {item.slug === 'calendar' && (
+                <div className="flex items-center gap-1.5 font-mono text-[12px]">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-[6px] bg-[var(--nftr-brand-primary)] text-[var(--nftr-text-inverse)]">12</span>
+                  <span className="flex h-7 w-7 items-center justify-center rounded-[6px] bg-[var(--nftr-primitives-color-purple-light-2)] text-[var(--nftr-brand-primary)]">13</span>
+                  <span className="flex h-7 w-7 items-center justify-center rounded-[6px] bg-[var(--nftr-primitives-color-purple-light-2)] text-[var(--nftr-brand-primary)]">14</span>
+                  <span className="flex h-7 w-7 items-center justify-center rounded-[6px] bg-[var(--nftr-brand-primary)] text-[var(--nftr-text-inverse)]">15</span>
+                </div>
+              )}
+              {item.slug === 'date-picker' && (
+                <div onClick={e => e.preventDefault()}>
+                  <DatePicker density="tight" type="range" />
+                </div>
+              )}
+              {item.slug === 'chat-thread-row' && (
+                <div className="w-[245px]" onClick={e => e.preventDefault()}>
+                  <ChatThreadRow density="tight" name="PulseGrid AI" initials="AI" preview="P95 stabilized at 38ms" time="2m" state="unread" />
+                </div>
+              )}
+              {item.slug === 'chat-bubble' && (
+                <div className="w-[235px]">
+                  <ChatBubble density="tight" direction="outgoing" message="Check US-West H100 quota" />
+                </div>
               )}
               {item.slug === 'avatar' && (
                 <div className="flex items-center gap-3">

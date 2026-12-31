@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-picker",
+  "type": "registry:ui",
+  "title": "Date Picker",
+  "description": "Tactile date input trigger paired with a floating NFTR Calendar in single or range mode.",
+  "registryDependencies": [
+    "@nftr/utils",
+    "@nftr/theme",
+    "@nftr/calendar"
+  ],
+  "files": [
+    {
+      "path": "src/components/nftr/date-picker.tsx",
+      "type": "registry:ui",
+      "target": "src/components/nftr/date-picker.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { Calendar } from './calendar';\nimport { cn } from '@/lib/utils';\n\nconst SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];\n\nexport interface DatePickerProps {\n  type?: 'single' | 'range';\n  density?: 'tight' | 'normal' | 'relaxed';\n  className?: string;\n}\n\nexport function DatePicker({\n  type = 'single',\n  density = 'relaxed',\n  className\n}: DatePickerProps) {\n  const [open, setOpen] = React.useState(false);\n  const [selected, setSelected] = React.useState({ day: 12, month: 0, year: 2027 });\n  const ref = React.useRef<HTMLDivElement>(null);\n\n  React.useEffect(() => {\n    if (!open) return;\n    const onDown = (e: MouseEvent) => {\n      if (!ref.current?.contains(e.target as Node)) setOpen(false);\n    };\n    document.addEventListener('mousedown', onDown);\n    return () => document.removeEventListener('mousedown', onDown);\n  }, [open]);\n\n  const formatted =\n    type === 'range'\n      ? `${SHORT_MONTHS[selected.month]} ${selected.day} – ${SHORT_MONTHS[selected.month]} ${Math.min(28, selected.day + 6)}, ${selected.year}`\n      : `${SHORT_MONTHS[selected.month]} ${selected.day}, ${selected.year}`;\n\n  return (\n    <div ref={ref} data-nftr-component=\"date-picker\" className={cn('relative inline-block', className)}>\n      <button\n        type=\"button\"\n        onClick={() => setOpen(o => !o)}\n        className={cn(\n          'inline-flex h-9 cursor-pointer items-center gap-2.5 rounded-[8px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] text-[13px] font-medium text-[var(--nftr-text-strong)] shadow-[var(--nftr-effect-button-secondary-tactile)] transition-all hover:bg-[var(--nftr-surface-subtle)]',\n          density === 'tight' ? 'px-3' : 'px-3.5'\n        )}\n      >\n        <svg\n          width=\"15\"\n          height=\"15\"\n          viewBox=\"0 0 20 20\"\n          fill=\"none\"\n          stroke=\"currentColor\"\n          strokeWidth=\"var(--nftr-icon-stroke, 1.25)\"\n          strokeLinecap=\"round\"\n          strokeLinejoin=\"round\"\n          className=\"text-[var(--nftr-text-muted)]\"\n        >\n          <rect x=\"2.5\" y=\"3.5\" width=\"15\" height=\"14\" rx=\"2\" />\n          <path d=\"M6.5 2 V5 M13.5 2 V5 M2.5 8 H17.5\" />\n        </svg>\n        <span>{formatted}</span>\n      </button>\n\n      {open && (\n        <div className=\"absolute top-full left-0 z-40 mt-2\">\n          <Calendar\n            mode={type}\n            density={density}\n            year={selected.year}\n            month={selected.month}\n            selectedDay={selected.day}\n            rangeEndDay={Math.min(28, selected.day + 6)}\n            onSelectDay={(day, month, year) => {\n              setSelected({ day, month, year });\n              if (type === 'single') setOpen(false);\n            }}\n          />\n        </div>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

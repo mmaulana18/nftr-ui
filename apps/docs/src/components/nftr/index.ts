@@ -34,6 +34,14 @@ export { Toast, type ToastProps } from '../../../../../packages/registry/free/ui
 export { Popover, type PopoverProps } from '../../../../../packages/registry/free/ui/popover';
 export { HoverCard, type HoverCardProps } from '../../../../../packages/registry/free/ui/hover-card';
 export { Tooltip, type TooltipProps } from '../../../../../packages/registry/free/ui/tooltip';
+export { DropdownMenu, DropdownMenuItem, type DropdownMenuProps, type DropdownMenuItemSpec } from '../../../../../packages/registry/free/ui/dropdown-menu';
+export { ContextMenu, type ContextMenuProps, type ContextMenuItem } from '../../../../../packages/registry/free/ui/context-menu';
+export { Command, type CommandProps, type CommandEntry } from '../../../../../packages/registry/free/ui/command';
+export { Combobox, type ComboboxProps, type ComboboxOption } from '../../../../../packages/registry/free/ui/combobox';
+export { Calendar, type CalendarProps } from '../../../../../packages/registry/free/ui/calendar';
+export { DatePicker, type DatePickerProps } from '../../../../../packages/registry/free/ui/date-picker';
+export { ChatThreadRow, type ChatThreadRowProps } from '../../../../../packages/registry/free/ui/chat-thread-row';
+export { ChatBubble, type ChatBubbleProps } from '../../../../../packages/registry/free/ui/chat-bubble';
 export { Avatar, type AvatarProps } from '../../../../../packages/registry/free/ui/avatar';
 export { Kbd, type KbdProps } from '../../../../../packages/registry/free/ui/kbd';
 export { Label, type LabelProps } from '../../../../../packages/registry/free/ui/label';
