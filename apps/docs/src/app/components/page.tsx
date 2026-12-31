@@ -47,6 +47,7 @@ import {
   Label,
   Pagination,
   PillBadge,
+  ProgressMeters,
   RadioGroup,
   Select,
   Separator,
@@ -120,7 +121,16 @@ const CATALOG_ITEMS = [
   { slug: 'skeleton', title: 'Skeleton', meta: '4 variants · Line, Avatar, Card, Row', tier: 'free' as const, href: '/docs/components/skeleton' },
   { slug: 'slider', title: 'Slider', meta: '4 variants · macOS & iOS', tier: 'free' as const, href: '/docs/components/slider' },
   { slug: 'spinner', title: 'Spinner', meta: '6 variants · Bound to Icon Stroke', tier: 'free' as const, href: '/docs/components/spinner' },
-  { slug: 'step-line-chart', title: 'Step-Line Chart Card', meta: '8 variants · 4 Horizons · Orthogonal 90°', tier: 'pro' as const, href: '/#showcase' }
+  { slug: 'data-table', title: 'Data Table, Toolbar & Row', meta: '12 variants · Filter, Sort & Select', tier: 'pro' as const, href: '/docs/components/data-table' },
+  { slug: 'progress-meters', title: 'Progress & Credit Meters', meta: '6 variants · Linear, Channel & Ticks', tier: 'pro' as const, href: '/docs/components/progress-meters' },
+  { slug: 'step-line-chart-card', title: 'Step-Line Chart Card', meta: '8 variants · 4 Horizons · Orthogonal 90°', tier: 'pro' as const, href: '/docs/components/step-line-chart-card' },
+  { slug: 'vertical-bar-chart-card', title: 'Vertical Bar Chart Card', meta: '4 variants · Non-Neon Palette', tier: 'pro' as const, href: '/docs/components/vertical-bar-chart-card' },
+  { slug: 'combo-bar-line-chart-card', title: 'Combo Bar + Line Chart', meta: '4 variants · Bars + SLA Trend', tier: 'pro' as const, href: '/docs/components/combo-bar-line-chart-card' },
+  { slug: 'area-chart-card', title: 'Area Chart Card', meta: '4 variants · Single & Multi Curves', tier: 'pro' as const, href: '/docs/components/area-chart-card' },
+  { slug: 'gauge-rings-card', title: 'Gauge & Concentric Rings', meta: '6 variants · Rings & Semi-Gauge', tier: 'pro' as const, href: '/docs/components/gauge-rings-card' },
+  { slug: 'heatmap-grid-card', title: 'Heatmap & Calendar Grid', meta: '6 variants · 5-Level Intensity', tier: 'pro' as const, href: '/docs/components/heatmap-grid-card' },
+  { slug: 'sankey-scatter-card', title: 'Sankey & Scatter Charts', meta: '4 variants · Flow & Clusters', tier: 'pro' as const, href: '/docs/components/sankey-scatter-card' },
+  { slug: 'acquisition-funnel-card', title: 'Acquisition Funnel Card', meta: '2 variants · 4-Stage Funnel', tier: 'pro' as const, href: '/docs/components/acquisition-funnel-card' }
 ];
 
 const FEATURED_ICONS = [
@@ -162,8 +172,8 @@ export default function ComponentsCatalogPage() {
             Components &amp; Core Icons
           </h1>
           <p className="mt-2 text-[14px] leading-[var(--nftr-leading-14)] text-[var(--nftr-text-secondary)]">
-            53/53 Free @nftr components (100% Free tier complete!) and 57 stroke-only icons—click
-            any card to open its interactive docs.
+            100% Figma parity — all 65/65 NFTR Master Components (51 @nftr Free + 10 @nftr-pro
+            packages) and 57 stroke-only icons live!
           </p>
         </div>
 
@@ -185,7 +195,7 @@ export default function ComponentsCatalogPage() {
                 [
                   ['all', `All (${CATALOG_ITEMS.length})`],
                   ['free', 'Free @nftr (51)'],
-                  ['pro', 'Pro Preview (1)']
+                  ['pro', 'Pro @nftr-pro (10)']
                 ] as const
               ).map(([k, lbl]) => (
                 <button
@@ -567,15 +577,82 @@ export default function ComponentsCatalogPage() {
                   <Spinner size="lg" tone="muted" />
                 </div>
               )}
-              {item.slug === 'step-line-chart' && (
+              {item.slug === 'data-table' && (
+                <div className="w-[245px] overflow-hidden rounded-[8px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] text-[11px]">
+                  <div className="flex justify-between border-b border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-flat)] px-3 py-1.5 font-medium text-[var(--nftr-text-muted)]">
+                    <span>CLUSTER</span><span>SPEND</span>
+                  </div>
+                  <div className="flex justify-between border-b border-[var(--nftr-border-subtle)] px-3 py-2 text-[var(--nftr-text-strong)]">
+                    <span>us-west-h100</span><span className="font-mono">$48,200</span>
+                  </div>
+                  <div className="flex justify-between px-3 py-2 text-[var(--nftr-text-strong)]">
+                    <span>eu-l40s</span><span className="font-mono">$24,910</span>
+                  </div>
+                </div>
+              )}
+              {item.slug === 'progress-meters' && (
+                <div className="w-[235px]">
+                  <ProgressMeters type="segmented-ticks" label="API Credits" value={72} tone="brand" />
+                </div>
+              )}
+              {item.slug === 'step-line-chart-card' && (
                 <div className="w-[240px] rounded-[10px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] p-3.5">
                   <div className="flex items-center justify-between text-[12px] text-[var(--nftr-text-secondary)]">
                     <span>Inference Spend</span>
-                    <PillBadge tone="purple">+18.4%</PillBadge>
+                    <PillBadge tone="purple">+9.4%</PillBadge>
                   </div>
-                  <div className="mt-1 text-[20px] font-semibold text-[var(--nftr-text-strong)]">
-                    $142,890
-                  </div>
+                  <div className="mt-1 text-[20px] font-semibold text-[var(--nftr-text-strong)]">$12,480</div>
+                </div>
+              )}
+              {item.slug === 'vertical-bar-chart-card' && (
+                <div className="flex h-20 items-end gap-2">
+                  {[42, 68, 54, 96, 78, 60].map((h, i) => (
+                    <span
+                      key={i}
+                      className="w-4 rounded-t-[4px]"
+                      style={{ height: `${h}%`, backgroundColor: i === 3 ? 'var(--nftr-chart-1)' : 'var(--nftr-chart-2)' }}
+                    />
+                  ))}
+                </div>
+              )}
+              {item.slug === 'combo-bar-line-chart-card' && (
+                <div className="flex flex-col items-center gap-1.5">
+                  <PillBadge tone="purple">99.94% SLA</PillBadge>
+                  <span className="text-[11px] text-[var(--nftr-text-muted)]">Bars + Trend Overlay</span>
+                </div>
+              )}
+              {item.slug === 'area-chart-card' && (
+                <svg viewBox="0 0 180 60" className="h-14 w-44">
+                  <path d="M 0 48 C 40 36, 80 18, 120 26 C 150 32, 165 12, 180 14" fill="none" stroke="var(--nftr-chart-1)" strokeWidth="2.2" />
+                  <path d="M 0 54 C 40 46, 80 34, 120 38 C 150 42, 165 26, 180 28" fill="none" stroke="var(--nftr-chart-4)" strokeWidth="1.6" />
+                </svg>
+              )}
+              {item.slug === 'gauge-rings-card' && (
+                <div className="flex items-center gap-3">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full border-4 border-[var(--nftr-chart-1)] font-mono text-[12px] font-semibold text-[var(--nftr-text-strong)]">
+                    78%
+                  </span>
+                  <span className="text-[12px] text-[var(--nftr-text-secondary)]">Concentric Rings</span>
+                </div>
+              )}
+              {item.slug === 'heatmap-grid-card' && (
+                <div className="grid grid-cols-6 gap-1.5">
+                  {[0.15, 0.4, 0.85, 0.6, 1, 0.3, 0.35, 0.7, 1, 0.8, 0.5, 0.2].map((op, i) => (
+                    <span key={i} className="h-4 w-4 rounded-[3px]" style={{ backgroundColor: 'var(--nftr-chart-1)', opacity: op }} />
+                  ))}
+                </div>
+              )}
+              {item.slug === 'sankey-scatter-card' && (
+                <svg viewBox="0 0 160 56" className="h-14 w-40">
+                  <path d="M 8 14 C 60 14, 100 12, 152 12" fill="none" stroke="var(--nftr-chart-1)" strokeWidth="10" strokeOpacity="0.28" />
+                  <path d="M 8 36 C 60 36, 100 42, 152 42" fill="none" stroke="var(--nftr-chart-4)" strokeWidth="8" strokeOpacity="0.32" />
+                </svg>
+              )}
+              {item.slug === 'acquisition-funnel-card' && (
+                <div className="flex w-[200px] flex-col gap-1.5">
+                  {[100, 72, 46, 24].map((w, i) => (
+                    <div key={i} className="h-2.5 rounded-[4px]" style={{ width: `${w}%`, backgroundColor: `var(--nftr-chart-${i + 1})` }} />
+                  ))}
                 </div>
               )}
             </div>

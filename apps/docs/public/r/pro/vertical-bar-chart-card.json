@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "vertical-bar-chart-card",
+  "type": "registry:ui",
+  "title": "Vertical Bar Chart Card",
+  "description": "Clean vertical bar chart card using NFTR non-neon semantic chart palette.",
+  "registryDependencies": [
+    "@nftr/utils",
+    "@nftr/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/nftr-pro/vertical-bar-chart-card.tsx",
+      "type": "registry:ui",
+      "target": "src/components/nftr-pro/vertical-bar-chart-card.tsx",
+      "content": "import * as React from 'react';\nimport { cn } from '@/lib/utils';\n\nexport interface BarDatum {\n  label: string;\n  value: number;\n}\n\nexport interface VerticalBarChartCardProps {\n  title?: string;\n  metricValue?: string;\n  data?: BarDatum[];\n  tone?: 'brand' | 'multi';\n  density?: 'tight' | 'normal' | 'relaxed';\n  className?: string;\n}\n\nconst DEFAULT_DATA: BarDatum[] = [\n  { label: 'Mon', value: 48 },\n  { label: 'Tue', value: 72 },\n  { label: 'Wed', value: 64 },\n  { label: 'Thu', value: 94 },\n  { label: 'Fri', value: 82 },\n  { label: 'Sat', value: 56 },\n  { label: 'Sun', value: 68 }\n];\n\nconst PALETTE = [\n  'var(--nftr-chart-1)',\n  'var(--nftr-chart-2)',\n  'var(--nftr-chart-3)',\n  'var(--nftr-chart-4)',\n  'var(--nftr-chart-5)'\n];\n\nexport function VerticalBarChartCard({\n  title = 'Daily Inference Requests',\n  metricValue = '482.4k',\n  data = DEFAULT_DATA,\n  tone = 'brand',\n  density = 'relaxed',\n  className\n}: VerticalBarChartCardProps) {\n  const max = Math.max(...data.map(d => d.value), 1);\n  const pad = density === 'tight' ? 'p-4' : density === 'normal' ? 'p-5' : 'p-6';\n\n  return (\n    <div\n      data-nftr-component=\"vertical-bar-chart-card\"\n      data-density={density}\n      className={cn('nftr-surface-elevated flex w-full flex-col gap-5 rounded-[12px]', pad, className)}\n    >\n      <div>\n        <p className=\"text-[13px] font-medium text-[var(--nftr-text-secondary)]\">{title}</p>\n        <p className=\"mt-1 text-[26px] font-semibold leading-8 tracking-[-0.02em] text-[var(--nftr-text-strong)]\">\n          {metricValue}\n        </p>\n      </div>\n\n      <div className=\"flex h-[156px] items-end justify-between gap-3 pt-2\">\n        {data.map((d, idx) => {\n          const pct = Math.round((d.value / max) * 100);\n          const fill = tone === 'multi' ? PALETTE[idx % PALETTE.length] : idx === 3 ? 'var(--nftr-chart-1)' : 'var(--nftr-chart-2)';\n          return (\n            <div key={d.label} className=\"flex h-full flex-1 flex-col items-center justify-end gap-2\">\n              <div className=\"flex w-full flex-1 items-end justify-center\">\n                <div\n                  title={`${d.label}: ${d.value}`}\n                  className=\"w-full max-w-[34px] rounded-t-[6px] transition-opacity hover:opacity-85\"\n                  style={{ height: `${pct}%`, backgroundColor: fill }}\n                />\n              </div>\n              <span className=\"text-[11px] text-[var(--nftr-text-muted)]\">{d.label}</span>\n            </div>\n          );\n        })}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

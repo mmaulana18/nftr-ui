@@ -2,5 +2,146 @@
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "nftr-pro",
   "homepage": "https://nftr.ui/pricing",
-  "items": []
+  "items": [
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data Table, Toolbar & Row",
+      "description": "Filterable, searchable, sortable Data Table with row selection, TableToolbar, and TableRow primitives.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "pro/ui/data-table.tsx",
+          "target": "src/components/nftr-pro/data-table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress-meters",
+      "type": "registry:ui",
+      "title": "Progress & Credit Meters",
+      "description": "Linear progress bars, channel allocation bars, and segmented tick meters.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "pro/ui/progress-meters.tsx",
+          "target": "src/components/nftr-pro/progress-meters.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "step-line-chart-card",
+      "type": "registry:ui",
+      "title": "Step-Line Chart Card",
+      "description": "4-horizon (Daily/Weekly/Monthly/Yearly) orthogonal 90-degree step-line chart with floating dark tooltip and harmonious chart palette.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "pro/ui/step-line-chart-card.tsx",
+          "target": "src/components/nftr-pro/step-line-chart-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "vertical-bar-chart-card",
+      "type": "registry:ui",
+      "title": "Vertical Bar Chart Card",
+      "description": "Clean vertical bar chart card using NFTR non-neon semantic chart palette.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "pro/ui/vertical-bar-chart-card.tsx",
+          "target": "src/components/nftr-pro/vertical-bar-chart-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combo-bar-line-chart-card",
+      "type": "registry:ui",
+      "title": "Combo Bar + Line Chart Card",
+      "description": "Dual-series volume bars paired with an overlaid SLA trend line.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "pro/ui/combo-bar-line-chart-card.tsx",
+          "target": "src/components/nftr-pro/combo-bar-line-chart-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "area-chart-card",
+      "type": "registry:ui",
+      "title": "Area Chart Card",
+      "description": "Single and multi-series smooth area chart with subtle violet/blue gradients.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "pro/ui/area-chart-card.tsx",
+          "target": "src/components/nftr-pro/area-chart-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "gauge-rings-card",
+      "type": "registry:ui",
+      "title": "Gauge & Concentric Rings Card",
+      "description": "Semi-gauge and concentric circular progress rings bound to NFTR chart tokens.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "pro/ui/gauge-rings-card.tsx",
+          "target": "src/components/nftr-pro/gauge-rings-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "heatmap-grid-card",
+      "type": "registry:ui",
+      "title": "Heatmap & Calendar Grid Card",
+      "description": "Intensity matrix heatmap for regional load and activity calendars.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "pro/ui/heatmap-grid-card.tsx",
+          "target": "src/components/nftr-pro/heatmap-grid-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sankey-scatter-card",
+      "type": "registry:ui",
+      "title": "Sankey & Scatter Chart Cards",
+      "description": "Flow ribbon Sankey diagram and latency-vs-throughput scatter plot.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "pro/ui/sankey-scatter-card.tsx",
+          "target": "src/components/nftr-pro/sankey-scatter-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "acquisition-funnel-card",
+      "type": "registry:ui",
+      "title": "Acquisition Funnel Card",
+      "description": "Stepped conversion funnel card with stage counts and drop-off percentages.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "pro/ui/acquisition-funnel-card.tsx",
+          "target": "src/components/nftr-pro/acquisition-funnel-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
 }

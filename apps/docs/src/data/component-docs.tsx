@@ -26,8 +26,10 @@ import {
 } from '@nftr/icons';
 import {
   Accordion,
+  AcquisitionFunnelCard,
   Alert,
   AppIntegrationCard,
+  AreaChartCard,
   Avatar,
   Breadcrumb,
   Button,
@@ -38,15 +40,19 @@ import {
   ChatThreadRow,
   Checkbox,
   Collapsible,
+  ComboBarLineChartCard,
   Combobox,
   Command,
   ContextMenu,
+  DataTable,
   DatePicker,
   Dialog,
   Drawer,
   DropdownMenu,
   EmptyState,
   Field,
+  GaugeRingsCard,
+  HeatmapGridCard,
   HoverCard,
   IconButton,
   InfoMemberTile,
@@ -60,7 +66,9 @@ import {
   Pagination,
   PillBadge,
   Popover,
+  ProgressMeters,
   RadioGroup,
+  SankeyScatterCard,
   Select,
   Separator,
   Sheet,
@@ -68,6 +76,7 @@ import {
   Skeleton,
   Slider,
   Spinner,
+  StepLineChartCard,
   Switch,
   Tabs,
   Textarea,
@@ -75,14 +84,23 @@ import {
   Toggle,
   ToggleGroup,
   Tooltip,
-  TopRailSwitcher
+  TopRailSwitcher,
+  VerticalBarChartCard
 } from '@/components/nftr';
 import type { NftrDensity } from '@/components/nftr-provider';
 
 export interface ComponentDocSpec {
   slug: string;
   title: string;
-  category: 'Pure Atoms' | 'Core Controls' | 'Forms' | 'Navigation' | 'Cards & Content' | 'Overlays & Feedback' | 'Menus, Pickers & Chat';
+  category:
+    | 'Pure Atoms'
+    | 'Core Controls'
+    | 'Forms'
+    | 'Navigation'
+    | 'Cards & Content'
+    | 'Overlays & Feedback'
+    | 'Menus, Pickers & Chat'
+    | 'Pro Tables & Charts';
   variantsLabel: string;
   description: string;
   tier: 'free' | 'pro';
@@ -2365,6 +2383,287 @@ export function Example() {
           time="14:02"
           message="Weekly spend is $12,480 (+9.4%). Only US-West H100 is above threshold at 84%; 4 burst nodes are queued."
         />
+      </div>
+    )
+  },
+  {
+    slug: 'data-table',
+    title: 'Data Table, Toolbar & Row',
+    category: 'Pro Tables & Charts',
+    variantsLabel: '12 variants · Search, Category Filter, Sort & Selection',
+    description:
+      'Complete operational Data Table composed from TableToolbar and TableRow primitives with live filtering, column sort, and multi-select.',
+    tier: 'pro',
+    installCmd: 'npx shadcn@latest add @nftr-pro/data-table',
+    codeSnippet: `import { DataTable } from '@/components/nftr-pro/data-table';
+
+export function Example() {
+  return (
+    <DataTable
+      rows={[
+        { id: '1', primary: 'us-west-h100', category: 'H100', status: 'Healthy', date: '2m ago', amount: '$48,200', numericValue: 48200 },
+        { id: '2', primary: 'eu-central-l40s', category: 'L40S', status: 'Warning', date: '5m ago', amount: '$24,910', numericValue: 24910 }
+      ]}
+    />
+  );
+}`,
+    tokensSummary: `--nftr-effect-card-elevated-soft
+--nftr-sidebar-item-active: #F2F2F2`,
+    aiPrompt: 'Use @nftr-pro/data-table for cluster, billing, and telemetry lists with live search and sorting.',
+    props: [
+      ['rows', 'DataTableRecord[]', '[]', 'Structured data rows with status, date, and sortable numericValue'],
+      ['showToolbar / showFooter', 'boolean', 'true', 'Toggles TableToolbar and selection summary bar']
+    ],
+    renderPreview: density => (
+      <DataTable
+        density={density}
+        rows={[
+          { id: '1', primary: 'us-west-h100-prod', category: 'H100', status: 'Healthy', date: 'Live', amount: '$48,200', numericValue: 48200 },
+          { id: '2', primary: 'eu-central-l40s-batch', category: 'L40S', status: 'Warning', date: '2m ago', amount: '$24,910', numericValue: 24910 },
+          { id: '3', primary: 'ap-east-edge-rerank', category: 'Edge', status: 'Healthy', date: '4m ago', amount: '$9,480', numericValue: 9480 },
+          { id: '4', primary: 'us-east-a10g-staging', category: 'A10G', status: 'Degraded', date: '9m ago', amount: '$4,120', numericValue: 4120 }
+        ]}
+      />
+    )
+  },
+  {
+    slug: 'progress-meters',
+    title: 'Progress & Credit Meters',
+    category: 'Pro Tables & Charts',
+    variantsLabel: '6 variants · Linear, Channel Bar & Segmented Ticks',
+    description:
+      'Quota and allocation meters in linear-progress, channel-bar, and segmented-ticks layouts (including 0% empty state).',
+    tier: 'pro',
+    installCmd: 'npx shadcn@latest add @nftr-pro/progress-meters',
+    codeSnippet: `import { ProgressMeters } from '@/components/nftr-pro/progress-meters';
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-4">
+      <ProgressMeters type="linear-progress" label="H100 Pool" value={78} tone="positive" />
+      <ProgressMeters type="segmented-ticks" label="API Credits" value={62} tone="brand" />
+    </div>
+  );
+}`,
+    tokensSummary: `--nftr-brand-primary: #7C39ED
+--nftr-status-positive: #20C933`,
+    aiPrompt: 'Use @nftr-pro/progress-meters for quota bars, credit ticks, and channel utilization rows.',
+    props: [
+      ['type', '"linear-progress" | "channel-bar" | "segmented-ticks"', '"linear-progress"', 'Visual meter style'],
+      ['value', 'number', '0', 'Percentage fill from 0 to 100'],
+      ['tone', '"brand" | "positive" | "warning" | "critical"', '"positive"', 'Semantic fill color']
+    ],
+    renderPreview: density => (
+      <div className="flex w-full max-w-[460px] flex-col gap-5">
+        <ProgressMeters density={density} type="linear-progress" label="H100 Inference Pool" value={78} tone="positive" />
+        <ProgressMeters density={density} type="channel-bar" label="Cloudflare Edge" icon={<GlobeIcon size={15} />} value={54} tone="brand" />
+        <ProgressMeters density={density} type="segmented-ticks" label="Monthly Token Credits" value={68} tone="brand" />
+        <ProgressMeters density={density} type="linear-progress" label="Empty Onboarding Quota" value={0} tone="brand" />
+      </div>
+    )
+  },
+  {
+    slug: 'step-line-chart-card',
+    title: 'Step-Line Chart Card',
+    category: 'Pro Tables & Charts',
+    variantsLabel: '8 variants · 4 Horizons · Orthogonal 90°',
+    description:
+      'Signature PulseGrid chart featuring Daily/Weekly/Monthly/Yearly switcher, 90-degree step lines, dark floating tooltip, and harmonious palette.',
+    tier: 'pro',
+    installCmd: 'npx shadcn@latest add @nftr-pro/step-line-chart-card',
+    codeSnippet: `import { StepLineChartCard } from '@/components/nftr-pro/step-line-chart-card';
+
+export function Example() {
+  return <StepLineChartCard defaultPeriod="weekly" showLegend showTooltip showFooter />;
+}`,
+    tokensSummary: `--nftr-chart-1: #7C39ED
+--nftr-chart-4: #60A5FA`,
+    aiPrompt: 'Use @nftr-pro/step-line-chart-card as the primary telemetry chart with 4 horizon tabs.',
+    props: [
+      ['period / defaultPeriod', '"daily" | "weekly" | "monthly" | "yearly"', '"weekly"', 'Active timeframe horizon'],
+      ['showLegend / showTooltip / showFooter', 'boolean', 'true', 'Matches Figma Component Properties']
+    ],
+    renderPreview: density => <StepLineChartCard density={density} defaultPeriod="weekly" />
+  },
+  {
+    slug: 'vertical-bar-chart-card',
+    title: 'Vertical Bar Chart Card',
+    category: 'Pro Tables & Charts',
+    variantsLabel: '4 variants · Brand & Multi-Series Palette',
+    description:
+      'Crisp vertical bar chart using NFTR non-neon semantic chart colors with peak emphasis.',
+    tier: 'pro',
+    installCmd: 'npx shadcn@latest add @nftr-pro/vertical-bar-chart-card',
+    codeSnippet: `import { VerticalBarChartCard } from '@/components/nftr-pro/vertical-bar-chart-card';
+
+export function Example() {
+  return <VerticalBarChartCard title="Daily Requests" metricValue="482.4k" tone="brand" />;
+}`,
+    tokensSummary: `--nftr-chart-1..5`,
+    aiPrompt: 'Use @nftr-pro/vertical-bar-chart-card for categorical volume comparisons.',
+    props: [
+      ['tone', '"brand" | "multi"', '"brand"', 'Single purple highlight or 5-color harmonious palette'],
+      ['title / metricValue', 'string', '—', 'Card heading and headline readout']
+    ],
+    renderPreview: density => (
+      <div className="w-full max-w-[460px]">
+        <VerticalBarChartCard density={density} tone="brand" />
+      </div>
+    )
+  },
+  {
+    slug: 'combo-bar-line-chart-card',
+    title: 'Combo Bar + Line Chart Card',
+    category: 'Pro Tables & Charts',
+    variantsLabel: '4 variants · Volume Bars + Trend Line',
+    description:
+      'Combines soft volume columns with an overlaid purple SLA trend line in one cohesive card.',
+    tier: 'pro',
+    installCmd: 'npx shadcn@latest add @nftr-pro/combo-bar-line-chart-card',
+    codeSnippet: `import { ComboBarLineChartCard } from '@/components/nftr-pro/combo-bar-line-chart-card';
+
+export function Example() {
+  return <ComboBarLineChartCard title="Throughput vs. SLA" metricValue="99.94%" />;
+}`,
+    tokensSummary: `--nftr-chart-1: #7C39ED
+--nftr-chart-2: #A78BFA`,
+    aiPrompt: 'Use @nftr-pro/combo-bar-line-chart-card to correlate volume against rate or SLA trends.',
+    props: [
+      ['title / metricValue', 'string', '—', 'Chart header and primary KPI figure']
+    ],
+    renderPreview: density => (
+      <div className="w-full max-w-[480px]">
+        <ComboBarLineChartCard density={density} />
+      </div>
+    )
+  },
+  {
+    slug: 'area-chart-card',
+    title: 'Area Chart Card',
+    category: 'Pro Tables & Charts',
+    variantsLabel: '4 variants · Single & Multi-Series Area',
+    description:
+      'Smooth multi-series area chart with translucent violet and blue gradient fills.',
+    tier: 'pro',
+    installCmd: 'npx shadcn@latest add @nftr-pro/area-chart-card',
+    codeSnippet: `import { AreaChartCard } from '@/components/nftr-pro/area-chart-card';
+
+export function Example() {
+  return <AreaChartCard series="multi" />;
+}`,
+    tokensSummary: `--nftr-chart-1: #7C39ED
+--nftr-chart-4: #60A5FA`,
+    aiPrompt: 'Use @nftr-pro/area-chart-card for continuous throughput and traffic curves.',
+    props: [
+      ['series', '"single" | "multi"', '"multi"', 'Single violet curve or dual violet/blue comparison']
+    ],
+    renderPreview: density => (
+      <div className="w-full max-w-[480px]">
+        <AreaChartCard density={density} series="multi" />
+      </div>
+    )
+  },
+  {
+    slug: 'gauge-rings-card',
+    title: 'Gauge & Concentric Rings Card',
+    category: 'Pro Tables & Charts',
+    variantsLabel: '6 variants · Semi-Gauge & Concentric Rings',
+    description:
+      'Circular utilization rings and semi-gauge dial bound cleanly to NFTR chart tokens.',
+    tier: 'pro',
+    installCmd: 'npx shadcn@latest add @nftr-pro/gauge-rings-card',
+    codeSnippet: `import { GaugeRingsCard } from '@/components/nftr-pro/gauge-rings-card';
+
+export function Example() {
+  return <GaugeRingsCard type="concentric-rings" headlineValue="78%" />;
+}`,
+    tokensSummary: `--nftr-chart-1: #7C39ED
+--nftr-chart-3: #6366F1
+--nftr-chart-4: #60A5FA`,
+    aiPrompt: 'Use @nftr-pro/gauge-rings-card for capacity, quota, and multi-tier health dials.',
+    props: [
+      ['type', '"concentric-rings" | "semi-gauge"', '"concentric-rings"', 'Multi-ring or half-circle gauge']
+    ],
+    renderPreview: density => (
+      <div className="grid w-full max-w-[660px] grid-cols-1 gap-4 sm:grid-cols-2">
+        <GaugeRingsCard density={density} type="concentric-rings" />
+        <GaugeRingsCard density={density} type="semi-gauge" title="SLO Budget" headlineValue="92%" />
+      </div>
+    )
+  },
+  {
+    slug: 'heatmap-grid-card',
+    title: 'Heatmap & Calendar Grid Card',
+    category: 'Pro Tables & Charts',
+    variantsLabel: '6 variants · Load Matrix & Activity Grid',
+    description:
+      '5-level intensity heatmap using brand violet opacity stops for regional load and commit grids.',
+    tier: 'pro',
+    installCmd: 'npx shadcn@latest add @nftr-pro/heatmap-grid-card',
+    codeSnippet: `import { HeatmapGridCard } from '@/components/nftr-pro/heatmap-grid-card';
+
+export function Example() {
+  return <HeatmapGridCard title="Regional Compute Load" metricValue="94.2% Peak" />;
+}`,
+    tokensSummary: `--nftr-chart-1: #7C39ED`,
+    aiPrompt: 'Use @nftr-pro/heatmap-grid-card for time-of-day load matrices and contribution calendars.',
+    props: [
+      ['title / metricValue', 'string', '—', 'Card heading and peak summary']
+    ],
+    renderPreview: density => (
+      <div className="w-full max-w-[480px]">
+        <HeatmapGridCard density={density} />
+      </div>
+    )
+  },
+  {
+    slug: 'sankey-scatter-card',
+    title: 'Sankey & Scatter Chart Cards',
+    category: 'Pro Tables & Charts',
+    variantsLabel: '4 variants · Flow Ribbons & Scatter Plot',
+    description:
+      'Visualizes multi-region traffic routing flows (Sankey) or latency-vs-throughput clusters (Scatter).',
+    tier: 'pro',
+    installCmd: 'npx shadcn@latest add @nftr-pro/sankey-scatter-card',
+    codeSnippet: `import { SankeyScatterCard } from '@/components/nftr-pro/sankey-scatter-card';
+
+export function Example() {
+  return <SankeyScatterCard type="sankey" />;
+}`,
+    tokensSummary: `--nftr-chart-1..5`,
+    aiPrompt: 'Use @nftr-pro/sankey-scatter-card with type="sankey" or type="scatter".',
+    props: [
+      ['type', '"sankey" | "scatter"', '"sankey"', 'Flow ribbon diagram or bubble scatter distribution']
+    ],
+    renderPreview: density => (
+      <div className="grid w-full max-w-[660px] grid-cols-1 gap-4 sm:grid-cols-2">
+        <SankeyScatterCard density={density} type="sankey" title="Ingress Flow" metricValue="14.2k req/s" />
+        <SankeyScatterCard density={density} type="scatter" title="Latency Clusters" metricValue="38 ms P95" />
+      </div>
+    )
+  },
+  {
+    slug: 'acquisition-funnel-card',
+    title: 'Acquisition Funnel Card',
+    category: 'Pro Tables & Charts',
+    variantsLabel: '2 variants · Multi-Stage Conversion Funnel',
+    description:
+      'Stepped conversion funnel showing stage counts and retention percentages across 4 harmonious chart stops.',
+    tier: 'pro',
+    installCmd: 'npx shadcn@latest add @nftr-pro/acquisition-funnel-card',
+    codeSnippet: `import { AcquisitionFunnelCard } from '@/components/nftr-pro/acquisition-funnel-card';
+
+export function Example() {
+  return <AcquisitionFunnelCard title="Developer Adoption Funnel" metricValue="19.2% Activation" />;
+}`,
+    tokensSummary: `--nftr-chart-1..4`,
+    aiPrompt: 'Use @nftr-pro/acquisition-funnel-card for signup, onboarding, and revenue conversion pipelines.',
+    props: [
+      ['steps', 'FunnelStep[]', 'DEFAULT_STEPS', 'Array of { label, count, pct } conversion stages']
+    ],
+    renderPreview: density => (
+      <div className="w-full max-w-[460px]">
+        <AcquisitionFunnelCard density={density} />
       </div>
     )
   }

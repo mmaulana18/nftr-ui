@@ -129,10 +129,18 @@ const SIDEBAR_GROUPS: { title: string; items: SidebarItem[] }[] = [
     ]
   },
   {
-    title: 'PRO BLOCKS (@nftr-pro)',
+    title: 'PRO TABLES & CHARTS (10)',
     items: [
-      { label: 'Step-Line Chart', href: '/#showcase', icon: BarChart2Icon, badge: 'Pro' },
-      { label: 'PulseGrid Templates', href: '/#showcase', icon: GlobeIcon, badge: 'Pro' }
+      { label: 'Data Table', href: '/docs/components/data-table', icon: LayoutGridIcon, badge: 'Pro' },
+      { label: 'Progress Meters', href: '/docs/components/progress-meters', icon: ActivityIcon, badge: 'Pro' },
+      { label: 'Step-Line Chart', href: '/docs/components/step-line-chart-card', icon: BarChart2Icon, badge: 'Pro' },
+      { label: 'Vertical Bar Chart', href: '/docs/components/vertical-bar-chart-card', icon: BarChart2Icon, badge: 'Pro' },
+      { label: 'Combo Bar + Line', href: '/docs/components/combo-bar-line-chart-card', icon: BarChart2Icon, badge: 'Pro' },
+      { label: 'Area Chart', href: '/docs/components/area-chart-card', icon: BarChart2Icon, badge: 'Pro' },
+      { label: 'Gauge & Rings', href: '/docs/components/gauge-rings-card', icon: BarChart2Icon, badge: 'Pro' },
+      { label: 'Heatmap Grid', href: '/docs/components/heatmap-grid-card', icon: BarChart2Icon, badge: 'Pro' },
+      { label: 'Sankey & Scatter', href: '/docs/components/sankey-scatter-card', icon: BarChart2Icon, badge: 'Pro' },
+      { label: 'Acquisition Funnel', href: '/docs/components/acquisition-funnel-card', icon: GlobeIcon, badge: 'Pro' }
     ]
   }
 ];

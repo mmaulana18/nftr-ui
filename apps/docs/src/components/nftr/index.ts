@@ -42,6 +42,16 @@ export { Calendar, type CalendarProps } from '../../../../../packages/registry/f
 export { DatePicker, type DatePickerProps } from '../../../../../packages/registry/free/ui/date-picker';
 export { ChatThreadRow, type ChatThreadRowProps } from '../../../../../packages/registry/free/ui/chat-thread-row';
 export { ChatBubble, type ChatBubbleProps } from '../../../../../packages/registry/free/ui/chat-bubble';
+export { DataTable, TableToolbar, TableRow, type DataTableProps, type DataTableRecord } from '../../../../../packages/registry/pro/ui/data-table';
+export { ProgressMeters, type ProgressMetersProps } from '../../../../../packages/registry/pro/ui/progress-meters';
+export { StepLineChartCard, type StepLineChartCardProps, type ChartHorizon } from '../../../../../packages/registry/pro/ui/step-line-chart-card';
+export { VerticalBarChartCard, type VerticalBarChartCardProps } from '../../../../../packages/registry/pro/ui/vertical-bar-chart-card';
+export { ComboBarLineChartCard, type ComboBarLineChartCardProps } from '../../../../../packages/registry/pro/ui/combo-bar-line-chart-card';
+export { AreaChartCard, type AreaChartCardProps } from '../../../../../packages/registry/pro/ui/area-chart-card';
+export { GaugeRingsCard, type GaugeRingsCardProps } from '../../../../../packages/registry/pro/ui/gauge-rings-card';
+export { HeatmapGridCard, type HeatmapGridCardProps } from '../../../../../packages/registry/pro/ui/heatmap-grid-card';
+export { SankeyScatterCard, type SankeyScatterCardProps } from '../../../../../packages/registry/pro/ui/sankey-scatter-card';
+export { AcquisitionFunnelCard, type AcquisitionFunnelCardProps } from '../../../../../packages/registry/pro/ui/acquisition-funnel-card';
 export { Avatar, type AvatarProps } from '../../../../../packages/registry/free/ui/avatar';
 export { Kbd, type KbdProps } from '../../../../../packages/registry/free/ui/kbd';
 export { Label, type LabelProps } from '../../../../../packages/registry/free/ui/label';

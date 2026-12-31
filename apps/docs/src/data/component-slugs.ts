@@ -49,7 +49,17 @@ export const COMPONENT_SLUGS = [
   'separator',
   'skeleton',
   'slider',
-  'spinner'
+  'spinner',
+  'data-table',
+  'progress-meters',
+  'step-line-chart-card',
+  'vertical-bar-chart-card',
+  'combo-bar-line-chart-card',
+  'area-chart-card',
+  'gauge-rings-card',
+  'heatmap-grid-card',
+  'sankey-scatter-card',
+  'acquisition-funnel-card'
 ] as const;
 
 export type ComponentSlug = (typeof COMPONENT_SLUGS)[number];

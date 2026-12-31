@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sankey-scatter-card",
+  "type": "registry:ui",
+  "title": "Sankey & Scatter Chart Cards",
+  "description": "Flow ribbon Sankey diagram and latency-vs-throughput scatter plot.",
+  "registryDependencies": [
+    "@nftr/utils",
+    "@nftr/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/nftr-pro/sankey-scatter-card.tsx",
+      "type": "registry:ui",
+      "target": "src/components/nftr-pro/sankey-scatter-card.tsx",
+      "content": "import * as React from 'react';\nimport { cn } from '@/lib/utils';\n\nexport interface SankeyScatterCardProps {\n  title?: string;\n  metricValue?: string;\n  type?: 'sankey' | 'scatter';\n  density?: 'tight' | 'normal' | 'relaxed';\n  className?: string;\n}\n\nconst SCATTER_PTS = [\n  { x: 42, y: 108, r: 5, c: 'var(--nftr-chart-4)' },\n  { x: 78, y: 92, r: 6, c: 'var(--nftr-chart-3)' },\n  { x: 118, y: 74, r: 7, c: 'var(--nftr-chart-1)' },\n  { x: 162, y: 84, r: 5, c: 'var(--nftr-chart-2)' },\n  { x: 210, y: 48, r: 8, c: 'var(--nftr-chart-1)' },\n  { x: 265, y: 58, r: 6, c: 'var(--nftr-chart-3)' },\n  { x: 318, y: 32, r: 7, c: 'var(--nftr-chart-1)' },\n  { x: 355, y: 42, r: 5, c: 'var(--nftr-chart-4)' }\n];\n\nexport function SankeyScatterCard({\n  title = 'Traffic Flow & Latency Distribution',\n  metricValue = '14.2k req/s',\n  type = 'sankey',\n  density = 'relaxed',\n  className\n}: SankeyScatterCardProps) {\n  const pad = density === 'tight' ? 'p-4' : density === 'normal' ? 'p-5' : 'p-6';\n\n  return (\n    <div\n      data-nftr-component=\"sankey-scatter-card\"\n      data-density={density}\n      className={cn('nftr-surface-elevated flex w-full flex-col gap-4 rounded-[12px]', pad, className)}\n    >\n      <div>\n        <p className=\"text-[13px] font-medium text-[var(--nftr-text-secondary)]\">{title}</p>\n        <p className=\"mt-1 text-[24px] font-semibold leading-7 text-[var(--nftr-text-strong)]\">\n          {metricValue}\n        </p>\n      </div>\n\n      {type === 'scatter' ? (\n        <svg viewBox=\"0 0 390 130\" className=\"h-[140px] w-full\">\n          {[25, 60, 95, 125].map(y => (\n            <line key={y} x1=\"0\" y1={y} x2=\"390\" y2={y} stroke=\"var(--nftr-border-subtle)\" strokeWidth=\"1\" />\n          ))}\n          {SCATTER_PTS.map((pt, i) => (\n            <circle key={i} cx={pt.x} cy={pt.y} r={pt.r} fill={pt.c} fillOpacity=\"0.82\" />\n          ))}\n        </svg>\n      ) : (\n        <svg viewBox=\"0 0 390 130\" className=\"h-[140px] w-full\">\n          <rect x=\"8\" y=\"14\" width=\"12\" height=\"58\" rx=\"4\" fill=\"var(--nftr-chart-1)\" />\n          <rect x=\"8\" y=\"80\" width=\"12\" height=\"36\" rx=\"4\" fill=\"var(--nftr-chart-4)\" />\n          <rect x=\"370\" y=\"10\" width=\"12\" height=\"44\" rx=\"4\" fill=\"var(--nftr-chart-1)\" />\n          <rect x=\"370\" y=\"60\" width=\"12\" height=\"32\" rx=\"4\" fill=\"var(--nftr-chart-3)\" />\n          <rect x=\"370\" y=\"98\" width=\"12\" height=\"22\" rx=\"4\" fill=\"var(--nftr-chart-5)\" />\n          <path d=\"M 20 34 C 150 34, 240 30, 370 30\" fill=\"none\" stroke=\"var(--nftr-chart-1)\" strokeWidth=\"26\" strokeOpacity=\"0.22\" />\n          <path d=\"M 20 58 C 150 58, 240 74, 370 74\" fill=\"none\" stroke=\"var(--nftr-chart-3)\" strokeWidth=\"18\" strokeOpacity=\"0.24\" />\n          <path d=\"M 20 98 C 150 98, 240 108, 370 108\" fill=\"none\" stroke=\"var(--nftr-chart-4)\" strokeWidth=\"16\" strokeOpacity=\"0.24\" />\n        </svg>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

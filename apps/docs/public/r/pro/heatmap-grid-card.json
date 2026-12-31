@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "heatmap-grid-card",
+  "type": "registry:ui",
+  "title": "Heatmap & Calendar Grid Card",
+  "description": "Intensity matrix heatmap for regional load and activity calendars.",
+  "registryDependencies": [
+    "@nftr/utils",
+    "@nftr/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/nftr-pro/heatmap-grid-card.tsx",
+      "type": "registry:ui",
+      "target": "src/components/nftr-pro/heatmap-grid-card.tsx",
+      "content": "import * as React from 'react';\nimport { cn } from '@/lib/utils';\n\nexport interface HeatmapGridCardProps {\n  title?: string;\n  metricValue?: string;\n  density?: 'tight' | 'normal' | 'relaxed';\n  className?: string;\n}\n\nconst MATRIX = [\n  [1, 2, 3, 2, 4, 3, 1, 2, 3, 4, 2, 1],\n  [2, 3, 4, 3, 4, 4, 2, 3, 4, 3, 3, 2],\n  [1, 2, 2, 4, 3, 2, 1, 2, 3, 4, 4, 3],\n  [0, 1, 2, 3, 2, 1, 0, 1, 2, 3, 2, 1]\n];\n\nconst LEVEL_OPACITY = [0.06, 0.22, 0.45, 0.72, 1];\n\nexport function HeatmapGridCard({\n  title = 'Regional Compute Load',\n  metricValue = '94.2% Peak',\n  density = 'relaxed',\n  className\n}: HeatmapGridCardProps) {\n  const pad = density === 'tight' ? 'p-4' : density === 'normal' ? 'p-5' : 'p-6';\n\n  return (\n    <div\n      data-nftr-component=\"heatmap-grid-card\"\n      data-density={density}\n      className={cn('nftr-surface-elevated flex w-full flex-col gap-4 rounded-[12px]', pad, className)}\n    >\n      <div className=\"flex items-start justify-between gap-2\">\n        <div>\n          <p className=\"text-[13px] font-medium text-[var(--nftr-text-secondary)]\">{title}</p>\n          <p className=\"mt-1 text-[24px] font-semibold leading-7 text-[var(--nftr-text-strong)]\">\n            {metricValue}\n          </p>\n        </div>\n        <div className=\"flex items-center gap-1 text-[11px] text-[var(--nftr-text-muted)]\">\n          <span>Low</span>\n          {LEVEL_OPACITY.map((op, i) => (\n            <span\n              key={i}\n              className=\"h-2.5 w-2.5 rounded-[3px]\"\n              style={{ backgroundColor: 'var(--nftr-chart-1)', opacity: op }}\n            />\n          ))}\n          <span>High</span>\n        </div>\n      </div>\n\n      <div className=\"flex flex-col gap-1.5\">\n        {MATRIX.map((row, rIdx) => (\n          <div key={rIdx} className=\"grid grid-cols-12 gap-1.5\">\n            {row.map((lvl, cIdx) => (\n              <div\n                key={cIdx}\n                title={`Slot ${rIdx + 1}-${cIdx + 1}: Level ${lvl}`}\n                className=\"aspect-square rounded-[4px]\"\n                style={{ backgroundColor: 'var(--nftr-chart-1)', opacity: LEVEL_OPACITY[lvl] }}\n              />\n            ))}\n          </div>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

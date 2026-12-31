@@ -2,6 +2,117 @@
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "nftr-pro",
   "homepage": "https://nftr.ui/pricing",
-  "count": 0,
-  "items": []
+  "count": 10,
+  "items": [
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data Table, Toolbar & Row",
+      "description": "Filterable, searchable, sortable Data Table with row selection, TableToolbar, and TableRow primitives.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "progress-meters",
+      "type": "registry:ui",
+      "title": "Progress & Credit Meters",
+      "description": "Linear progress bars, channel allocation bars, and segmented tick meters.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "step-line-chart-card",
+      "type": "registry:ui",
+      "title": "Step-Line Chart Card",
+      "description": "4-horizon (Daily/Weekly/Monthly/Yearly) orthogonal 90-degree step-line chart with floating dark tooltip and harmonious chart palette.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "vertical-bar-chart-card",
+      "type": "registry:ui",
+      "title": "Vertical Bar Chart Card",
+      "description": "Clean vertical bar chart card using NFTR non-neon semantic chart palette.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "combo-bar-line-chart-card",
+      "type": "registry:ui",
+      "title": "Combo Bar + Line Chart Card",
+      "description": "Dual-series volume bars paired with an overlaid SLA trend line.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "area-chart-card",
+      "type": "registry:ui",
+      "title": "Area Chart Card",
+      "description": "Single and multi-series smooth area chart with subtle violet/blue gradients.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "gauge-rings-card",
+      "type": "registry:ui",
+      "title": "Gauge & Concentric Rings Card",
+      "description": "Semi-gauge and concentric circular progress rings bound to NFTR chart tokens.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "heatmap-grid-card",
+      "type": "registry:ui",
+      "title": "Heatmap & Calendar Grid Card",
+      "description": "Intensity matrix heatmap for regional load and activity calendars.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "sankey-scatter-card",
+      "type": "registry:ui",
+      "title": "Sankey & Scatter Chart Cards",
+      "description": "Flow ribbon Sankey diagram and latency-vs-throughput scatter plot.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    },
+    {
+      "name": "acquisition-funnel-card",
+      "type": "registry:ui",
+      "title": "Acquisition Funnel Card",
+      "description": "Stepped conversion funnel card with stage counts and drop-off percentages.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nftr/utils",
+        "@nftr/theme"
+      ]
+    }
+  ]
 }
