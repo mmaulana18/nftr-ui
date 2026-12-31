@@ -4,37 +4,57 @@ import * as React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
+  ActivityIcon,
   BarChart2Icon,
   CheckIcon,
   CommandIcon,
   GlobeIcon,
   HomeIcon,
   LayoutGridIcon,
-  SearchIcon,
+  LoaderIcon,
+  MinusIcon,
   SettingsIcon,
   SparklesIcon,
+  UserIcon,
   ZapIcon
 } from '@nftr/icons';
 import { Button, PillBadge } from '@/components/nftr';
 import { cn } from '@/lib/utils';
 
-const SIDEBAR_GROUPS = [
+interface SidebarItem {
+  label: string;
+  href: string;
+  icon: React.ComponentType<{ size?: number; className?: string }>;
+  badge?: string;
+}
+
+const SIDEBAR_GROUPS: { title: string; items: SidebarItem[] }[] = [
   {
     title: 'GETTING STARTED',
     items: [
       { label: 'Introduction', href: '/', icon: HomeIcon },
       { label: 'Installation', href: '/docs/installation', icon: CommandIcon },
       { label: 'Core Icons (57)', href: '/icons', icon: SparklesIcon },
-      { label: 'Catalog (65)', href: '/components', icon: SettingsIcon }
+      { label: 'All Components', href: '/components', icon: LayoutGridIcon }
     ]
   },
   {
-    title: 'CORE CONTROLS (15)',
+    title: 'PURE ATOMS (7)',
+    items: [
+      { label: 'Avatar', href: '/docs/components/avatar', icon: UserIcon, badge: '13' },
+      { label: 'Kbd', href: '/docs/components/kbd', icon: CommandIcon, badge: '3' },
+      { label: 'Label', href: '/docs/components/label', icon: CheckIcon, badge: '4' },
+      { label: 'Separator', href: '/docs/components/separator', icon: MinusIcon, badge: '3' },
+      { label: 'Skeleton', href: '/docs/components/skeleton', icon: LayoutGridIcon, badge: '4' },
+      { label: 'Slider', href: '/docs/components/slider', icon: SettingsIcon, badge: '4' },
+      { label: 'Spinner', href: '/docs/components/spinner', icon: LoaderIcon, badge: '6' }
+    ]
+  },
+  {
+    title: 'CORE CONTROLS',
     items: [
       { label: 'Button', href: '/docs/components/button', icon: ZapIcon, badge: '75' },
-      { label: 'Icon Button', href: '/components', icon: LayoutGridIcon },
-      { label: 'Input Field', href: '/components', icon: SearchIcon },
-      { label: 'Pill Badge', href: '/components', icon: CheckIcon }
+      { label: 'Pill Badge', href: '/docs/components/pill-badge', icon: ActivityIcon, badge: '42' }
     ]
   },
   {
@@ -73,7 +93,7 @@ export function DocsShell({
                     key={item.label}
                     href={item.href}
                     className={cn(
-                      'flex h-10 items-center justify-between rounded-[8px] px-2.5 text-[14px] transition-colors no-underline',
+                      'flex h-9 items-center justify-between rounded-[8px] px-2.5 text-[14px] transition-colors no-underline',
                       active
                         ? 'bg-[var(--nftr-sidebar-item-active)] font-medium text-[var(--nftr-sidebar-item-active-text)]'
                         : 'text-[var(--nftr-sidebar-text)] hover:bg-[var(--nftr-sidebar-item-hover)]'

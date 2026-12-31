@@ -64,6 +64,106 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Circular user identity badge supporting initials, images, 5 sizes (xs–xl), 4 tones, online status dot, and add badge.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/avatar.tsx",
+          "target": "src/components/nftr/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Monospace keyboard shortcut cap in subtle, outline, and dark tones.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/kbd.tsx",
+          "target": "src/components/nftr/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Accessible form label supporting default, required, optional, and disabled states.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/label.tsx",
+          "target": "src/components/nftr/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Soft hairline divider in horizontal, vertical, and centered-label orientations.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/separator.tsx",
+          "target": "src/components/nftr/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Calm loading placeholders in line, avatar, card, and table-row presets with reduced-motion support.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/skeleton.tsx",
+          "target": "src/components/nftr/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Interactive range control calibrated for macOS and iOS Apple HIG thumb scales.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/slider.tsx",
+          "target": "src/components/nftr/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Minimal stroke-only loading indicator bound to --nftr-icon-stroke in sm, md, and lg sizes.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/spinner.tsx",
+          "target": "src/components/nftr/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "label",
+  "type": "registry:ui",
+  "title": "Label",
+  "description": "Accessible form label supporting default, required, optional, and disabled states.",
+  "registryDependencies": [
+    "@nftr/utils",
+    "@nftr/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/nftr/label.tsx",
+      "type": "registry:ui",
+      "target": "src/components/nftr/label.tsx",
+      "content": "import * as React from 'react';\nimport { cn } from '@/lib/utils';\n\nexport interface LabelProps extends React.LabelHTMLAttributes<HTMLLabelElement> {\n  state?: 'default' | 'required' | 'optional' | 'disabled';\n}\n\nexport const Label = React.forwardRef<HTMLLabelElement, LabelProps>(\n  ({ className, state = 'default', children, ...props }, ref) => {\n    return (\n      <label\n        ref={ref}\n        data-nftr-component=\"label\"\n        aria-disabled={state === 'disabled' ? true : undefined}\n        className={cn(\n          'inline-flex items-center gap-1 text-[13px] font-medium leading-4 text-[var(--nftr-text-strong)] select-none',\n          state === 'disabled' && 'cursor-not-allowed opacity-45',\n          className\n        )}\n        {...props}\n      >\n        <span>{children}</span>\n        {state === 'required' && (\n          <span aria-hidden=\"true\" className=\"text-[var(--nftr-status-critical)]\">\n            *\n          </span>\n        )}\n        {state === 'optional' && (\n          <span className=\"font-normal text-[var(--nftr-text-muted)]\">(Optional)</span>\n        )}\n      </label>\n    );\n  }\n);\n\nLabel.displayName = 'Label';\n"
+    }
+  ]
+}

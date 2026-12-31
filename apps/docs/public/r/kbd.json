@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd",
+  "type": "registry:ui",
+  "title": "Kbd",
+  "description": "Monospace keyboard shortcut cap in subtle, outline, and dark tones.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@nftr/utils",
+    "@nftr/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/nftr/kbd.tsx",
+      "type": "registry:ui",
+      "target": "src/components/nftr/kbd.tsx",
+      "content": "import * as React from 'react';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\n\nconst kbdVariants = cva(\n  'inline-flex h-5 min-w-[20px] items-center justify-center rounded-[4px] px-1.5 font-mono text-[11px] font-medium leading-none select-none',\n  {\n    variants: {\n      tone: {\n        subtle:\n          'border border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-control)] text-[var(--nftr-text-secondary)]',\n        outline:\n          'border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] text-[var(--nftr-text-strong)] shadow-[var(--nftr-effect-shadow-xs)]',\n        dark:\n          'border border-transparent bg-[var(--nftr-text-strong)] text-[var(--nftr-surface-canvas)]'\n      }\n    },\n    defaultVariants: {\n      tone: 'outline'\n    }\n  }\n);\n\nexport interface KbdProps\n  extends React.HTMLAttributes<HTMLElement>,\n    VariantProps<typeof kbdVariants> {}\n\nexport function Kbd({ className, tone, children, ...props }: KbdProps) {\n  return (\n    <kbd data-nftr-component=\"kbd\" className={cn(kbdVariants({ tone }), className)} {...props}>\n      {children}\n    </kbd>\n  );\n}\n"
+    }
+  ]
+}

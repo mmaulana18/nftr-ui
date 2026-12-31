@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner",
+  "type": "registry:ui",
+  "title": "Spinner",
+  "description": "Minimal stroke-only loading indicator bound to --nftr-icon-stroke in sm, md, and lg sizes.",
+  "registryDependencies": [
+    "@nftr/utils",
+    "@nftr/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/nftr/spinner.tsx",
+      "type": "registry:ui",
+      "target": "src/components/nftr/spinner.tsx",
+      "content": "import * as React from 'react';\nimport { cn } from '@/lib/utils';\n\nconst SIZE_MAP = {\n  sm: 16,\n  md: 20,\n  lg: 24\n} as const;\n\nexport interface SpinnerProps extends React.SVGProps<SVGSVGElement> {\n  size?: keyof typeof SIZE_MAP;\n  tone?: 'primary' | 'muted';\n  label?: string;\n}\n\nexport function Spinner({\n  size = 'md',\n  tone = 'primary',\n  label = 'Loading',\n  className,\n  ...props\n}: SpinnerProps) {\n  const px = SIZE_MAP[size];\n\n  return (\n    <svg\n      role=\"status\"\n      aria-label={label}\n      data-nftr-component=\"spinner\"\n      width={px}\n      height={px}\n      viewBox=\"0 0 20 20\"\n      fill=\"none\"\n      className={cn(\n        'animate-spin motion-reduce:animate-none',\n        tone === 'primary'\n          ? 'text-[var(--nftr-brand-primary)]'\n          : 'text-[var(--nftr-text-muted)]',\n        className\n      )}\n      {...props}\n    >\n      <circle\n        cx=\"10\"\n        cy=\"10\"\n        r=\"7.5\"\n        stroke=\"currentColor\"\n        strokeOpacity=\"0.2\"\n        strokeWidth=\"var(--nftr-icon-stroke, 1.5)\"\n      />\n      <path\n        d=\"M17.5 10a7.5 7.5 0 0 0-7.5-7.5\"\n        stroke=\"currentColor\"\n        strokeWidth=\"var(--nftr-icon-stroke, 1.5)\"\n        strokeLinecap=\"round\"\n      />\n    </svg>\n  );\n}\n"
+    }
+  ]
+}

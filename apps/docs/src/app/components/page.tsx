@@ -3,7 +3,6 @@
 import * as React from 'react';
 import Link from 'next/link';
 import {
-  AlertCircleIcon,
   BarChart2Icon,
   BellIcon,
   CalendarIcon,
@@ -21,70 +20,33 @@ import {
   TrendingUpIcon,
   ZapIcon
 } from '@nftr/icons';
-import { Button, PillBadge } from '@/components/nftr';
+import {
+  Avatar,
+  Button,
+  Kbd,
+  Label,
+  PillBadge,
+  Separator,
+  Skeleton,
+  Slider,
+  Spinner
+} from '@/components/nftr';
 import { useNftr } from '@/components/nftr-provider';
 import { cn } from '@/lib/utils';
 
 type TierFilter = 'all' | 'free' | 'pro';
 
-interface CatalogItem {
-  slug: string;
-  title: string;
-  meta: string;
-  tier: 'free' | 'pro';
-  href: string;
-  status: 'live' | 'wave-1' | 'wave-2' | 'wave-4';
-}
-
-const CATALOG_ITEMS: CatalogItem[] = [
-  {
-    slug: 'button',
-    title: 'Button',
-    meta: '75 variants · macOS & iOS',
-    tier: 'free',
-    href: '/docs/components/button',
-    status: 'live'
-  },
-  {
-    slug: 'pill-badge',
-    title: 'Pill Badge',
-    meta: '42 variants · Outline + Status Dot',
-    tier: 'free',
-    href: '/docs/installation',
-    status: 'live'
-  },
-  {
-    slug: 'input-field',
-    title: 'Input Field',
-    meta: '54 variants · Search & Composer',
-    tier: 'free',
-    href: '/docs/installation',
-    status: 'wave-1'
-  },
-  {
-    slug: 'kpi-card',
-    title: 'KPI Card',
-    meta: '12 variants · 3 Surface Looks',
-    tier: 'free',
-    href: '/#showcase',
-    status: 'wave-2'
-  },
-  {
-    slug: 'alert',
-    title: 'Alert Banner & Card',
-    meta: '12 variants · Warning & Critical',
-    tier: 'free',
-    href: '/#showcase',
-    status: 'wave-2'
-  },
-  {
-    slug: 'step-line-chart',
-    title: 'Step-Line Chart Card',
-    meta: '8 variants · 4 Horizons · Orthogonal 90°',
-    tier: 'pro',
-    href: '/#showcase',
-    status: 'wave-4'
-  }
+const CATALOG_ITEMS = [
+  { slug: 'button', title: 'Button', meta: '75 variants · macOS & iOS', tier: 'free' as const, href: '/docs/components/button' },
+  { slug: 'pill-badge', title: 'Pill Badge', meta: '42 variants · Outline + Status Dot', tier: 'free' as const, href: '/docs/components/pill-badge' },
+  { slug: 'avatar', title: 'Avatar', meta: '13 variants · 5 Sizes · 4 Tones', tier: 'free' as const, href: '/docs/components/avatar' },
+  { slug: 'kbd', title: 'Kbd', meta: '3 variants · Subtle, Outline, Dark', tier: 'free' as const, href: '/docs/components/kbd' },
+  { slug: 'label', title: 'Label', meta: '4 variants · Required & Optional', tier: 'free' as const, href: '/docs/components/label' },
+  { slug: 'separator', title: 'Separator', meta: '3 variants · Hairline & Labeled', tier: 'free' as const, href: '/docs/components/separator' },
+  { slug: 'skeleton', title: 'Skeleton', meta: '4 variants · Line, Avatar, Card, Row', tier: 'free' as const, href: '/docs/components/skeleton' },
+  { slug: 'slider', title: 'Slider', meta: '4 variants · macOS & iOS', tier: 'free' as const, href: '/docs/components/slider' },
+  { slug: 'spinner', title: 'Spinner', meta: '6 variants · Bound to Icon Stroke', tier: 'free' as const, href: '/docs/components/spinner' },
+  { slug: 'step-line-chart', title: 'Step-Line Chart Card', meta: '8 variants · 4 Horizons · Orthogonal 90°', tier: 'pro' as const, href: '/#showcase' }
 ];
 
 const FEATURED_ICONS = [
@@ -120,15 +82,14 @@ export default function ComponentsCatalogPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-[1280px] flex-col gap-8 px-6 py-10 lg:px-10">
-      {/* Header + Filter Bar */}
       <header className="flex flex-col gap-5">
         <div>
           <h1 className="text-[28px] font-semibold leading-8 tracking-[-0.02em] text-[var(--nftr-text-strong)]">
             Components &amp; Core Icons
           </h1>
           <p className="mt-2 text-[14px] leading-[var(--nftr-leading-14)] text-[var(--nftr-text-secondary)]">
-            65 multi-density masters and 57 stroke-only icons—browse, inspect, and install via
-            @nftr.
+            9 live NFTR registry components (Wave 1 in progress) and 57 stroke-only icons—click any
+            card to open its interactive docs.
           </p>
         </div>
 
@@ -148,9 +109,9 @@ export default function ComponentsCatalogPage() {
             <div className="inline-flex rounded-[8px] border border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-control)] p-1">
               {(
                 [
-                  ['all', 'All (65)'],
-                  ['free', 'Free @nftr (53)'],
-                  ['pro', 'Pro (12)']
+                  ['all', `All (${CATALOG_ITEMS.length})`],
+                  ['free', 'Free @nftr (9)'],
+                  ['pro', 'Pro Preview (1)']
                 ] as const
               ).map(([k, lbl]) => (
                 <button
@@ -176,7 +137,7 @@ export default function ComponentsCatalogPage() {
         </div>
       </header>
 
-      {/* Featured 3x2 Components Grid */}
+      {/* Components Grid */}
       <section className="grid grid-cols-1 gap-[var(--nftr-grid-gutter)] md:grid-cols-2 lg:grid-cols-3">
         {visibleItems.map(item => (
           <Link
@@ -184,7 +145,7 @@ export default function ComponentsCatalogPage() {
             href={item.href}
             className="group flex flex-col gap-4 rounded-[12px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] p-5 shadow-[var(--nftr-effect-card-elevated-soft)] transition-all hover:border-[var(--nftr-border-focus)] no-underline"
           >
-            <div className="flex h-[176px] items-center justify-center rounded-[8px] border border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-subtle)] p-4">
+            <div className="flex h-[160px] items-center justify-center rounded-[8px] border border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-subtle)] p-4">
               {item.slug === 'button' && (
                 <div className="flex items-center gap-2.5">
                   <Button variant="primary" size="md" density={density}>
@@ -198,69 +159,67 @@ export default function ComponentsCatalogPage() {
               )}
               {item.slug === 'pill-badge' && (
                 <div className="flex flex-wrap items-center justify-center gap-2">
-                  <PillBadge tone="green" showDot>
-                    Healthy
-                  </PillBadge>
-                  <PillBadge tone="purple" showDot>
-                    @nftr-pro
-                  </PillBadge>
-                  <PillBadge tone="yellow" showDot>
-                    84% Quota
-                  </PillBadge>
+                  <PillBadge tone="green">Healthy</PillBadge>
+                  <PillBadge tone="purple">@nftr-pro</PillBadge>
+                  <PillBadge tone="yellow">84%</PillBadge>
                 </div>
               )}
-              {item.slug === 'input-field' && (
-                <div className="flex h-9 w-[240px] items-center gap-2 rounded-[8px] border border-[var(--nftr-border-focus)] bg-[var(--nftr-surface-canvas)] px-3 text-[13px] text-[var(--nftr-text-muted)] shadow-[var(--nftr-effect-macos-focus-ring)]">
-                  <SearchIcon size={14} />
-                  <span>Filter clusters...</span>
+              {item.slug === 'avatar' && (
+                <div className="flex items-center gap-3">
+                  <Avatar size="sm" tone="green" initials="JD" />
+                  <Avatar size="md" tone="purple" initials="NF" showOnlineDot />
+                  <Avatar size="lg" tone="blue" initials="PG" showAddBadge />
                 </div>
               )}
-              {item.slug === 'kpi-card' && (
-                <div className="w-[230px] rounded-[10px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] p-4">
-                  <span className="text-[12px] text-[var(--nftr-text-secondary)]">P95 Latency</span>
-                  <div className="mt-1.5 text-[22px] font-semibold text-[var(--nftr-text-strong)]">
-                    38 ms
-                  </div>
-                  <div className="mt-2">
-                    <PillBadge tone="green" showDot>
-                      +8.4%
-                    </PillBadge>
+              {item.slug === 'kbd' && (
+                <div className="flex items-center gap-2">
+                  <Kbd tone="outline">⌘</Kbd>
+                  <Kbd tone="outline">K</Kbd>
+                  <Kbd tone="subtle">⇧P</Kbd>
+                  <Kbd tone="dark">ESC</Kbd>
+                </div>
+              )}
+              {item.slug === 'label' && (
+                <div className="flex flex-col gap-2">
+                  <Label state="required">Cluster Name</Label>
+                  <Label state="optional">Webhook URL</Label>
+                </div>
+              )}
+              {item.slug === 'separator' && (
+                <div className="flex w-full max-w-[240px] flex-col gap-3">
+                  <Separator orientation="horizontal" />
+                  <Separator orientation="with-label" label="OR" />
+                </div>
+              )}
+              {item.slug === 'skeleton' && (
+                <div className="flex items-center gap-3">
+                  <Skeleton shape="avatar" />
+                  <div className="flex flex-col gap-2">
+                    <Skeleton shape="line" className="w-36" />
+                    <Skeleton shape="line" className="h-3 w-24" />
                   </div>
                 </div>
               )}
-              {item.slug === 'alert' && (
-                <div className="flex w-[260px] items-center gap-3 rounded-[10px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] p-3.5">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[7px] bg-[var(--nftr-status-warning-subtle)] text-[var(--nftr-status-warning)]">
-                    <AlertCircleIcon size={15} />
-                  </span>
-                  <div className="min-w-0">
-                    <div className="text-[13px] font-semibold text-[var(--nftr-text-strong)]">
-                      Quota at 84%
-                    </div>
-                    <div className="text-[12px] text-[var(--nftr-text-secondary)]">
-                      4 burst nodes queued
-                    </div>
-                  </div>
+              {item.slug === 'slider' && (
+                <div className="w-full max-w-[240px]" onClick={e => e.preventDefault()}>
+                  <Slider label="Quota Limit" defaultValue={72} />
+                </div>
+              )}
+              {item.slug === 'spinner' && (
+                <div className="flex items-center gap-5">
+                  <Spinner size="sm" tone="primary" />
+                  <Spinner size="md" tone="primary" />
+                  <Spinner size="lg" tone="muted" />
                 </div>
               )}
               {item.slug === 'step-line-chart' && (
-                <div className="w-[260px] rounded-[10px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] p-3.5">
+                <div className="w-[240px] rounded-[10px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] p-3.5">
                   <div className="flex items-center justify-between text-[12px] text-[var(--nftr-text-secondary)]">
                     <span>Inference Spend</span>
-                    <PillBadge tone="purple" showDot>
-                      +18.4%
-                    </PillBadge>
+                    <PillBadge tone="purple">+18.4%</PillBadge>
                   </div>
                   <div className="mt-1 text-[20px] font-semibold text-[var(--nftr-text-strong)]">
                     $142,890
-                  </div>
-                  <div className="mt-2.5 flex items-center gap-2">
-                    <div className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--nftr-surface-control)]">
-                      <div className="h-full w-[74%] rounded-full bg-[var(--nftr-status-positive)]" />
-                    </div>
-                    <span className="font-mono text-[11px] font-medium text-[var(--nftr-text-strong)]">
-                      74%
-                    </span>
                   </div>
                 </div>
               )}
@@ -281,7 +240,7 @@ export default function ComponentsCatalogPage() {
         ))}
       </section>
 
-      {/* 57 Core Icons Showcase Strip */}
+      {/* 57 Core Icons Strip */}
       <section className="flex flex-col gap-5 rounded-[14px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] p-6 shadow-[var(--nftr-effect-card-elevated-soft)]">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>

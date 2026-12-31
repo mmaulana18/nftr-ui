@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar",
+  "type": "registry:ui",
+  "title": "Avatar",
+  "description": "Circular user identity badge supporting initials, images, 5 sizes (xs–xl), 4 tones, online status dot, and add badge.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@nftr/utils",
+    "@nftr/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/nftr/avatar.tsx",
+      "type": "registry:ui",
+      "target": "src/components/nftr/avatar.tsx",
+      "content": "import * as React from 'react';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\n\nconst avatarVariants = cva(\n  'relative inline-flex shrink-0 items-center justify-center rounded-full border border-[var(--nftr-border-avatar)] font-medium select-none',\n  {\n    variants: {\n      size: {\n        xs: 'h-6 w-6 text-[10px]',\n        sm: 'h-8 w-8 text-[11px]',\n        md: 'h-10 w-10 text-[13px]',\n        lg: 'h-12 w-12 text-[15px]',\n        xl: 'h-16 w-16 text-[18px]'\n      },\n      tone: {\n        neutral: 'bg-[var(--nftr-surface-control)] text-[var(--nftr-text-strong)]',\n        purple: 'bg-[var(--nftr-primitives-color-purple-light-2)] text-[var(--nftr-primitives-color-token-ink-purple)] dark:bg-[var(--nftr-brand-primary)]/20 dark:text-[var(--nftr-brand-accent)]',\n        blue: 'bg-[var(--nftr-primitives-color-blue-light-2)] text-[var(--nftr-primitives-color-token-ink-blue)] dark:bg-[var(--nftr-action-primary)]/20 dark:text-[var(--nftr-action-primary)]',\n        green: 'bg-[var(--nftr-primitives-color-green-light-2)] text-[var(--nftr-primitives-color-token-ink-green)] dark:bg-[var(--nftr-status-positive)]/20 dark:text-[var(--nftr-status-positive)]'\n      }\n    },\n    defaultVariants: {\n      size: 'md',\n      tone: 'neutral'\n    }\n  }\n);\n\nexport interface AvatarProps\n  extends React.HTMLAttributes<HTMLSpanElement>,\n    VariantProps<typeof avatarVariants> {\n  src?: string;\n  alt?: string;\n  initials?: string;\n  showOnlineDot?: boolean;\n  showAddBadge?: boolean;\n}\n\nexport function Avatar({\n  className,\n  size = 'md',\n  tone = 'neutral',\n  src,\n  alt = '',\n  initials = 'NF',\n  showOnlineDot = false,\n  showAddBadge = false,\n  ...props\n}: AvatarProps) {\n  return (\n    <span\n      data-nftr-component=\"avatar\"\n      className={cn(avatarVariants({ size, tone }), className)}\n      {...props}\n    >\n      {src ? (\n        // eslint-disable-next-line @next/next/no-img-element\n        <img\n          src={src}\n          alt={alt}\n          className=\"h-full w-full rounded-full object-cover\"\n        />\n      ) : (\n        <span>{initials}</span>\n      )}\n\n      {showOnlineDot && (\n        <span\n          aria-label=\"Online\"\n          className=\"absolute right-0 bottom-0 h-2.5 w-2.5 rounded-full border-2 border-[var(--nftr-surface-canvas)] bg-[var(--nftr-status-positive)]\"\n        />\n      )}\n\n      {showAddBadge && (\n        <span\n          aria-hidden=\"true\"\n          className=\"absolute -right-0.5 -bottom-0.5 flex h-4 w-4 items-center justify-center rounded-full border border-[var(--nftr-surface-canvas)] bg-[var(--nftr-brand-primary)] text-[10px] font-semibold leading-none text-[var(--nftr-text-inverse)]\"\n        >\n          +\n        </span>\n      )}\n    </span>\n  );\n}\n"
+    }
+  ]
+}
