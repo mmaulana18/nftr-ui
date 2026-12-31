@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "type": "registry:ui",
+  "title": "Switch",
+  "description": "Dual-platform toggle switch calibrated for macOS (40x24) and iOS (48x28) ergonomics.",
+  "registryDependencies": [
+    "@nftr/utils",
+    "@nftr/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/nftr/switch.tsx",
+      "type": "registry:ui",
+      "target": "src/components/nftr/switch.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { cn } from '@/lib/utils';\n\nexport interface SwitchProps {\n  checked?: boolean;\n  defaultChecked?: boolean;\n  onCheckedChange?: (checked: boolean) => void;\n  label?: string;\n  platform?: 'macos' | 'ios';\n  density?: 'tight' | 'normal' | 'relaxed';\n  disabled?: boolean;\n  className?: string;\n}\n\nexport function Switch({\n  checked: controlledChecked,\n  defaultChecked = false,\n  onCheckedChange,\n  label,\n  platform = 'macos',\n  density = 'relaxed',\n  disabled = false,\n  className\n}: SwitchProps) {\n  const [internal, setInternal] = React.useState(defaultChecked);\n  const isChecked = controlledChecked ?? internal;\n\n  const toggle = () => {\n    if (disabled) return;\n    const next = !isChecked;\n    if (controlledChecked === undefined) setInternal(next);\n    onCheckedChange?.(next);\n  };\n\n  const isIos = platform === 'ios';\n\n  return (\n    <label\n      data-nftr-component=\"switch\"\n      data-density={density}\n      className={cn(\n        'inline-flex cursor-pointer items-center gap-2.5 select-none',\n        disabled && 'cursor-not-allowed opacity-45',\n        className\n      )}\n    >\n      <button\n        type=\"button\"\n        role=\"switch\"\n        aria-checked={isChecked}\n        disabled={disabled}\n        onClick={toggle}\n        className={cn(\n          'relative inline-flex shrink-0 cursor-pointer items-center rounded-full p-0.5 transition-colors outline-none',\n          'focus-visible:shadow-[var(--nftr-effect-macos-focus-ring)]',\n          isIos ? 'h-7 w-12' : 'h-6 w-10',\n          isChecked ? 'bg-[var(--nftr-brand-primary)]' : 'bg-[var(--nftr-border-default)]'\n        )}\n      >\n        <span\n          className={cn(\n            'block rounded-full bg-[var(--nftr-text-inverse)] shadow-sm transition-transform',\n            isIos ? 'h-6 w-6' : 'h-5 w-5',\n            isChecked ? (isIos ? 'translate-x-5' : 'translate-x-4') : 'translate-x-0'\n          )}\n        />\n      </button>\n      {label && <span className=\"text-[13px] font-medium text-[var(--nftr-text-strong)]\">{label}</span>}\n    </label>\n  );\n}\n"
+    }
+  ]
+}

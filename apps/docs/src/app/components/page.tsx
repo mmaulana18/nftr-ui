@@ -24,14 +24,23 @@ import {
   Avatar,
   Button,
   ButtonGroup,
+  Checkbox,
+  Field,
   IconButton,
+  InputField,
+  InputGroup,
+  InputOTP,
   Kbd,
   Label,
   PillBadge,
+  RadioGroup,
+  Select,
   Separator,
   Skeleton,
   Slider,
   Spinner,
+  Switch,
+  Textarea,
   Toggle,
   ToggleGroup
 } from '@/components/nftr';
@@ -47,6 +56,15 @@ const CATALOG_ITEMS = [
   { slug: 'toggle-group', title: 'Toggle Group', meta: '4 variants · Single & Multi', tier: 'free' as const, href: '/docs/components/toggle-group' },
   { slug: 'button-group', title: 'Button Group', meta: '4 variants · Actions & Split CTA', tier: 'free' as const, href: '/docs/components/button-group' },
   { slug: 'pill-badge', title: 'Pill Badge', meta: '42 variants · Outline + Status Dot', tier: 'free' as const, href: '/docs/components/pill-badge' },
+  { slug: 'input-field', title: 'Input Field', meta: '54 variants · Search & Composer', tier: 'free' as const, href: '/docs/components/input-field' },
+  { slug: 'select', title: 'Select & Filter Pill', meta: '15 variants · Dropdown & Pills', tier: 'free' as const, href: '/docs/components/select' },
+  { slug: 'textarea', title: 'Textarea', meta: '21 variants · Counter & Validation', tier: 'free' as const, href: '/docs/components/textarea' },
+  { slug: 'checkbox', title: 'Checkbox', meta: '15 variants · Indeterminate Ready', tier: 'free' as const, href: '/docs/components/checkbox' },
+  { slug: 'switch', title: 'Switch', meta: '18 variants · macOS & iOS', tier: 'free' as const, href: '/docs/components/switch' },
+  { slug: 'radio', title: 'Radio', meta: '36 variants · Standard & Cards', tier: 'free' as const, href: '/docs/components/radio' },
+  { slug: 'field', title: 'Field', meta: '6 variants · Label + Error Wrapper', tier: 'free' as const, href: '/docs/components/field' },
+  { slug: 'input-group', title: 'Input Group', meta: '6 variants · Prefix, Suffix, Action', tier: 'free' as const, href: '/docs/components/input-group' },
+  { slug: 'input-otp', title: 'Input OTP', meta: '8 variants · 6-Digit Auto-Advance', tier: 'free' as const, href: '/docs/components/input-otp' },
   { slug: 'avatar', title: 'Avatar', meta: '13 variants · 5 Sizes · 4 Tones', tier: 'free' as const, href: '/docs/components/avatar' },
   { slug: 'kbd', title: 'Kbd', meta: '3 variants · Subtle, Outline, Dark', tier: 'free' as const, href: '/docs/components/kbd' },
   { slug: 'label', title: 'Label', meta: '4 variants · Required & Optional', tier: 'free' as const, href: '/docs/components/label' },
@@ -96,8 +114,8 @@ export default function ComponentsCatalogPage() {
             Components &amp; Core Icons
           </h1>
           <p className="mt-2 text-[14px] leading-[var(--nftr-leading-14)] text-[var(--nftr-text-secondary)]">
-            13 live NFTR registry components (Wave 1 in progress) and 57 stroke-only icons—click any
-            card to open its interactive docs.
+            22 live Wave 1 NFTR registry components and 57 stroke-only icons—click any card to open
+            its interactive docs.
           </p>
         </div>
 
@@ -118,7 +136,7 @@ export default function ComponentsCatalogPage() {
               {(
                 [
                   ['all', `All (${CATALOG_ITEMS.length})`],
-                  ['free', 'Free @nftr (13)'],
+                  ['free', 'Free @nftr (22)'],
                   ['pro', 'Pro Preview (1)']
                 ] as const
               ).map(([k, lbl]) => (
@@ -217,6 +235,76 @@ export default function ComponentsCatalogPage() {
                   <PillBadge tone="green">Healthy</PillBadge>
                   <PillBadge tone="purple">@nftr-pro</PillBadge>
                   <PillBadge tone="yellow">84%</PillBadge>
+                </div>
+              )}
+              {item.slug === 'input-field' && (
+                <div className="w-full max-w-[250px]" onClick={e => e.preventDefault()}>
+                  <InputField
+                    variant="search"
+                    density="normal"
+                    placeholder="Filter clusters..."
+                    leftIcon={<SearchIcon size={14} />}
+                    shortcut="⌘K"
+                  />
+                </div>
+              )}
+              {item.slug === 'select' && (
+                <div onClick={e => e.preventDefault()}>
+                  <Select
+                    variant="inline-status"
+                    showDot
+                    density="normal"
+                    options={[
+                      { value: 'healthy', label: 'All Healthy' },
+                      { value: 'warn', label: 'Quota 84%' }
+                    ]}
+                  />
+                </div>
+              )}
+              {item.slug === 'textarea' && (
+                <div className="w-full max-w-[240px]" onClick={e => e.preventDefault()}>
+                  <Textarea size="sm" density="tight" placeholder="Incident notes..." />
+                </div>
+              )}
+              {item.slug === 'checkbox' && (
+                <div className="flex flex-col gap-2" onClick={e => e.preventDefault()}>
+                  <Checkbox defaultChecked label="Auto-scale" />
+                  <Checkbox defaultChecked="indeterminate" label="Partial" />
+                </div>
+              )}
+              {item.slug === 'switch' && (
+                <div className="flex flex-col gap-2.5" onClick={e => e.preventDefault()}>
+                  <Switch defaultChecked label="Live Stream" />
+                </div>
+              )}
+              {item.slug === 'radio' && (
+                <div onClick={e => e.preventDefault()}>
+                  <RadioGroup
+                    name="Tier"
+                    density="tight"
+                    defaultValue="pro"
+                    options={[
+                      { value: 'free', label: '@nftr Free' },
+                      { value: 'pro', label: '@nftr-pro' }
+                    ]}
+                  />
+                </div>
+              )}
+              {item.slug === 'field' && (
+                <div className="w-full max-w-[230px]" onClick={e => e.preventDefault()}>
+                  <Field label="Endpoint" required density="tight">
+                    <InputField density="tight" placeholder="https://api..." />
+                  </Field>
+                </div>
+              )}
+              {item.slug === 'input-group' && (
+                <div className="w-full max-w-[250px]" onClick={e => e.preventDefault()}>
+                  <InputGroup density="tight" prefix="https://" defaultValue="nftr.ui" />
+                </div>
+              )}
+              {item.slug === 'input-otp' && (
+                <div onClick={e => e.preventDefault()}>
+                  <InputOTP length={4} density="tight" defaultValue="482" />
                 </div>
               )}
               {item.slug === 'avatar' && (

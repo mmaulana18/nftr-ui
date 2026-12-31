@@ -3,6 +3,7 @@
 import * as React from 'react';
 import {
   BellIcon,
+  CalendarIcon,
   CopyIcon,
   DownloadIcon,
   Edit2Icon,
@@ -10,6 +11,8 @@ import {
   GlobeIcon,
   PinIcon,
   PlusIcon,
+  SearchIcon,
+  SendIcon,
   SettingsIcon,
   SparklesIcon,
   ZapIcon
@@ -18,14 +21,23 @@ import {
   Avatar,
   Button,
   ButtonGroup,
+  Checkbox,
+  Field,
   IconButton,
+  InputField,
+  InputGroup,
+  InputOTP,
   Kbd,
   Label,
   PillBadge,
+  RadioGroup,
+  Select,
   Separator,
   Skeleton,
   Slider,
   Spinner,
+  Switch,
+  Textarea,
   Toggle,
   ToggleGroup
 } from '@/components/nftr';
@@ -34,7 +46,7 @@ import type { NftrDensity } from '@/components/nftr-provider';
 export interface ComponentDocSpec {
   slug: string;
   title: string;
-  category: 'Pure Atoms' | 'Core Controls';
+  category: 'Pure Atoms' | 'Core Controls' | 'Forms';
   variantsLabel: string;
   description: string;
   tier: 'free' | 'pro';
@@ -668,6 +680,396 @@ export function Example() {
           primaryIcon={<SparklesIcon size={15} />}
         />
       </div>
+    )
+  },
+  {
+    slug: 'input-field',
+    title: 'Input Field',
+    category: 'Forms',
+    variantsLabel: '54 variants · Default, Search & Composer',
+    description:
+      'Calibrated single-line input, search bar with keyboard shortcut cap, and AI prompt composer supporting error and disabled states.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/input-field',
+    codeSnippet: `import { InputField } from '@/components/nftr/input-field';
+import { SearchIcon } from '@nftr/icons';
+
+export function Example() {
+  return (
+    <InputField
+      variant="search"
+      placeholder="Search clusters..."
+      leftIcon={<SearchIcon size={15} />}
+      shortcut="⌘K"
+    />
+  );
+}`,
+    tokensSummary: `--nftr-border-default: #E5E5E5
+--nftr-border-focus: #7C39ED
+--nftr-effect-macos-focus-ring`,
+    aiPrompt: 'Use @nftr/input-field with variant="default" | "search" | "composer" and optional shortcut badge.',
+    props: [
+      ['variant', '"default" | "search" | "composer"', '"default"', 'Corner radius and container elevation style'],
+      ['size', '"md" | "lg"', '"md"', 'Height scale: 36px or 40px'],
+      ['shortcut', 'string', '—', 'Optional trailing keyboard hint (e.g. "⌘K")'],
+      ['error', 'boolean', 'false', 'Applies critical border and destructive focus ring']
+    ],
+    renderPreview: density => (
+      <div className="flex w-full max-w-[360px] flex-col gap-3">
+        <InputField density={density} placeholder="Workspace name..." />
+        <InputField
+          density={density}
+          variant="search"
+          placeholder="Search clusters..."
+          leftIcon={<SearchIcon size={15} />}
+          shortcut="⌘K"
+        />
+        <InputField
+          density={density}
+          variant="composer"
+          size="lg"
+          placeholder="Ask PulseGrid AI about P95 spikes..."
+          rightIcon={<SendIcon size={15} />}
+        />
+      </div>
+    )
+  },
+  {
+    slug: 'select',
+    title: 'Select & Filter Pill',
+    category: 'Forms',
+    variantsLabel: '15 variants · Form Select & Inline Filter Pills',
+    description:
+      'Accessible dropdown select and compact inline filter pills with optional status dot or leading icon.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/select',
+    codeSnippet: `import { Select } from '@/components/nftr/select';
+
+export function Example() {
+  return (
+    <Select
+      variant="inline-status"
+      showDot
+      options={[
+        { value: 'all', label: 'All Clusters' },
+        { value: 'us-west', label: 'US-West H100' },
+        { value: 'eu-central', label: 'EU-Central L40S' }
+      ]}
+    />
+  );
+}`,
+    tokensSummary: `--nftr-surface-elevated: #FFFFFF
+--nftr-border-default: #E5E5E5
+--nftr-effect-button-secondary-tactile`,
+    aiPrompt: 'Use @nftr/select with variant="form-select" or inline filter pill variants with showDot/leadingIcon.',
+    props: [
+      ['variant', '"form-select" | "dropdown" | "inline-icon" | "inline-status" | "date-nav"', '"form-select"', 'Height and pill geometry'],
+      ['options', 'SelectOption[]', '[]', 'List of { value, label } items'],
+      ['showDot / leadingIcon', 'boolean / ReactNode', 'false', 'Optional status dot or icon prefix']
+    ],
+    renderPreview: density => (
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <Select
+          density={density}
+          variant="form-select"
+          options={[
+            { value: 'us-west', label: 'US-West (Oregon)' },
+            { value: 'eu-central', label: 'EU-Central (Frankfurt)' },
+            { value: 'ap-east', label: 'AP-East (Singapore)' }
+          ]}
+        />
+        <Select
+          density={density}
+          variant="inline-status"
+          showDot
+          options={[
+            { value: 'healthy', label: 'Healthy' },
+            { value: 'degraded', label: 'Degraded' }
+          ]}
+        />
+        <Select
+          density={density}
+          variant="inline-icon"
+          leadingIcon={<CalendarIcon size={14} />}
+          options={[
+            { value: '7d', label: 'Last 7 days' },
+            { value: '30d', label: 'Last 30 days' }
+          ]}
+        />
+      </div>
+    )
+  },
+  {
+    slug: 'textarea',
+    title: 'Textarea',
+    category: 'Forms',
+    variantsLabel: '21 variants · sm/md/lg · Live Counter & Error',
+    description:
+      'Multi-line input field with optional label, helper or critical error text, and live character counter.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/textarea',
+    codeSnippet: `import { Textarea } from '@/components/nftr/textarea';
+
+export function Example() {
+  return (
+    <Textarea
+      label="Incident Summary"
+      placeholder="Describe latency anomaly..."
+      helperText="Shared automatically with on-call responders."
+      showCounter
+      maxLength={240}
+    />
+  );
+}`,
+    tokensSummary: `--nftr-border-default: #E5E5E5
+--nftr-leading-13 (relaxed): 22px`,
+    aiPrompt: 'Use @nftr/textarea with label, helperText, and showCounter for multi-line inputs.',
+    props: [
+      ['size', '"sm" | "md" | "lg"', '"md"', 'Minimum vertical height'],
+      ['showCounter / maxLength', 'boolean / number', 'false', 'Displays live character count'],
+      ['helperText / errorText', 'string', '—', 'Subtle guidance or critical validation text']
+    ],
+    renderPreview: density => (
+      <div className="w-full max-w-[380px]">
+        <Textarea
+          density={density}
+          label="Incident Summary"
+          placeholder="Describe inference latency anomaly across regions..."
+          helperText="Shared automatically with on-call responders."
+          showCounter
+          maxLength={240}
+        />
+      </div>
+    )
+  },
+  {
+    slug: 'checkbox',
+    title: 'Checkbox',
+    category: 'Forms',
+    variantsLabel: '15 variants · Unchecked, Checked & Indeterminate',
+    description:
+      'Crisp 16px checkbox supporting checked, unchecked, indeterminate, and disabled states with brand purple fill.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/checkbox',
+    codeSnippet: `import { Checkbox } from '@/components/nftr/checkbox';
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-3">
+      <Checkbox defaultChecked label="Enable auto-scaling" />
+      <Checkbox defaultChecked="indeterminate" label="Select partial clusters" />
+    </div>
+  );
+}`,
+    tokensSummary: `--nftr-brand-primary: #7C39ED
+--nftr-border-default: #E5E5E5`,
+    aiPrompt: 'Use @nftr/checkbox with boolean or "indeterminate" state.',
+    props: [
+      ['checked / defaultChecked', 'boolean | "indeterminate"', 'false', 'Current selection state'],
+      ['label', 'string', '—', 'Optional clickable text label'],
+      ['disabled', 'boolean', 'false', 'Disables interaction']
+    ],
+    renderPreview: density => (
+      <div className="flex flex-col gap-3">
+        <Checkbox density={density} defaultChecked label="Enable H100 burst auto-scaling" />
+        <Checkbox density={density} defaultChecked="indeterminate" label="Select 3 of 5 inference clusters" />
+        <Checkbox density={density} label="Send weekly CSV telemetry digest" />
+        <Checkbox density={density} disabled label="Legacy TLS 1.1 (deprecated)" />
+      </div>
+    )
+  },
+  {
+    slug: 'switch',
+    title: 'Switch',
+    category: 'Forms',
+    variantsLabel: '18 variants · macOS & iOS Ergonomics',
+    description:
+      'Tactile binary toggle switch calibrated for macOS desktop (40x24) and iOS touch (48x28) scales.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/switch',
+    codeSnippet: `import { Switch } from '@/components/nftr/switch';
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-3">
+      <Switch defaultChecked label="Live Telemetry Stream" platform="macos" />
+      <Switch defaultChecked label="Push Alerts (iOS)" platform="ios" />
+    </div>
+  );
+}`,
+    tokensSummary: `--nftr-brand-primary: #7C39ED
+--nftr-border-default: #E5E5E5`,
+    aiPrompt: 'Use @nftr/switch for instant on/off preferences with platform="macos" or "ios".',
+    props: [
+      ['checked / defaultChecked', 'boolean', 'false', 'On/off boolean state'],
+      ['platform', '"macos" | "ios"', '"macos"', 'Desktop compact or iOS touch track size'],
+      ['label', 'string', '—', 'Adjacent setting label']
+    ],
+    renderPreview: density => (
+      <div className="flex flex-col gap-4">
+        <Switch density={density} defaultChecked label="Live Telemetry Stream (macOS)" platform="macos" />
+        <Switch density={density} label="Strict Rate Limiter" platform="macos" />
+        <Switch density={density} defaultChecked label="Mobile Push Alerts (iOS)" platform="ios" />
+        <Switch density={density} disabled label="Maintenance Lock" />
+      </div>
+    )
+  },
+  {
+    slug: 'radio',
+    title: 'Radio',
+    category: 'Forms',
+    variantsLabel: '36 variants · Standard & Selectable Cards',
+    description:
+      'Accessible radio group supporting compact inline options and elevated selectable description cards.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/radio',
+    codeSnippet: `import { RadioGroup } from '@/components/nftr/radio';
+
+export function Example() {
+  return (
+    <RadioGroup
+      name="Tier"
+      type="card"
+      defaultValue="pro"
+      options={[
+        { value: 'free', label: '@nftr Free (MIT)', description: '53 core components + 57 icons' },
+        { value: 'pro', label: '@nftr-pro', description: '8 chart cards + PulseGrid templates' }
+      ]}
+    />
+  );
+}`,
+    tokensSummary: `--nftr-brand-primary: #7C39ED
+--nftr-border-default: #E5E5E5`,
+    aiPrompt: 'Use @nftr/radio (RadioGroup) with type="standard" or type="card" for exclusive choices.',
+    props: [
+      ['type', '"standard" | "card"', '"standard"', 'Inline list or bordered selectable cards'],
+      ['options', 'RadioOption[]', '[]', 'Array of { value, label, description?, disabled? }'],
+      ['density', '"tight" | "normal" | "relaxed"', '"relaxed"', 'Card padding and vertical gap']
+    ],
+    renderPreview: density => (
+      <div className="w-full max-w-[360px]">
+        <RadioGroup
+          name="Plan"
+          type="card"
+          density={density}
+          defaultValue="pro"
+          options={[
+            { value: 'free', label: '@nftr · Free MIT', description: '53 core components, 541 tokens & 57 icons.' },
+            { value: 'pro', label: '@nftr-pro · Lifetime', description: '8 chart cards, Data Table & 3 PulseGrid screens.' }
+          ]}
+        />
+      </div>
+    )
+  },
+  {
+    slug: 'field',
+    title: 'Field',
+    category: 'Forms',
+    variantsLabel: '6 variants · Default, Error & Disabled',
+    description:
+      'Composable form field wrapper pairing Label, any NFTR input control, and helper or error feedback.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/field',
+    codeSnippet: `import { Field } from '@/components/nftr/field';
+import { InputField } from '@/components/nftr/input-field';
+
+export function Example() {
+  return (
+    <Field label="API Endpoint" required helperText="Must use HTTPS.">
+      <InputField placeholder="https://api.pulsegrid.dev/v1" />
+    </Field>
+  );
+}`,
+    tokensSummary: `--nftr-text-strong: #0F0F0F
+--nftr-status-critical: #EF3061`,
+    aiPrompt: 'Wrap NFTR form inputs with @nftr/field to keep consistent label spacing and validation errors.',
+    props: [
+      ['label', 'string', '—', 'Field heading text'],
+      ['required / optional', 'boolean', 'false', 'Appends red asterisk or (Optional) tag'],
+      ['helperText / errorText', 'string', '—', 'Bottom caption or validation error message']
+    ],
+    renderPreview: density => (
+      <div className="flex w-full max-w-[360px] flex-col gap-4">
+        <Field density={density} label="Inference Endpoint" required helperText="Used by Edge workers for telemetry ingestion.">
+          <InputField density={density} placeholder="https://api.pulsegrid.dev/v1" />
+        </Field>
+        <Field density={density} label="License Key" state="error" errorText="Invalid key format. Expected nftr_pro_...">
+          <InputField density={density} error defaultValue="nftr_invalid_key" />
+        </Field>
+      </div>
+    )
+  },
+  {
+    slug: 'input-group',
+    title: 'Input Group',
+    category: 'Forms',
+    variantsLabel: '6 variants · Prefix, Suffix & Inline Action',
+    description:
+      'Joins static prefix/suffix labels or an inline action button directly onto an input inside one unified hairline border.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/input-group',
+    codeSnippet: `import { InputGroup } from '@/components/nftr/input-group';
+
+export function Example() {
+  return (
+    <InputGroup
+      prefix="https://"
+      suffix=".nftr.ui"
+      defaultValue="pulsegrid"
+    />
+  );
+}`,
+    tokensSummary: `--nftr-surface-flat: #FAFAFA
+--nftr-border-default: #E5E5E5
+--nftr-effect-macos-focus-ring`,
+    aiPrompt: 'Use @nftr/input-group for URLs, domains, currency inputs, or copyable token fields.',
+    props: [
+      ['prefix / suffix', 'ReactNode', '—', 'Joined monospace addon text before or after input'],
+      ['actionLabel / onActionClick', 'string / fn', '—', 'Joined trailing button (e.g. "Copy" or "Apply")'],
+      ['density', '"tight" | "normal" | "relaxed"', '"relaxed"', 'Horizontal padding of addons and input']
+    ],
+    renderPreview: density => (
+      <div className="flex w-full max-w-[380px] flex-col gap-3">
+        <InputGroup density={density} prefix="https://" suffix=".nftr.ui" defaultValue="pulsegrid" />
+        <InputGroup density={density} prefix="@nftr/" defaultValue="button" actionLabel="Copy CLI" />
+      </div>
+    )
+  },
+  {
+    slug: 'input-otp',
+    title: 'Input OTP',
+    category: 'Forms',
+    variantsLabel: '8 variants · 6-Digit Auto-Advance & Error State',
+    description:
+      'Multi-slot verification passcode input with automatic focus advance, backspace support, and clipboard paste handling.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/input-otp',
+    codeSnippet: `import { InputOTP } from '@/components/nftr/input-otp';
+
+export function Example() {
+  return (
+    <InputOTP
+      length={6}
+      defaultValue="4829"
+      helperText="Enter the 6-digit code sent to your email."
+    />
+  );
+}`,
+    tokensSummary: `--nftr-font-mono: "JetBrains Mono"
+--nftr-border-focus: #7C39ED`,
+    aiPrompt: 'Use @nftr/input-otp for 2FA and email verification flows inside Onboarding Auth Card.',
+    props: [
+      ['length', 'number', '6', 'Number of character slots'],
+      ['value / defaultValue', 'string', '""', 'Controlled or initial OTP string'],
+      ['helperText / errorText', 'string', '—', 'Guidance or invalid code message']
+    ],
+    renderPreview: density => (
+      <InputOTP
+        density={density}
+        length={6}
+        defaultValue="4829"
+        helperText="Enter the 6-digit verification code sent to ops@pulsegrid.dev."
+      />
     )
   }
 ];

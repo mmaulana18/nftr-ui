@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio",
+  "type": "registry:ui",
+  "title": "Radio",
+  "description": "Radio group supporting standard inline options and selectable description cards.",
+  "registryDependencies": [
+    "@nftr/utils",
+    "@nftr/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/nftr/radio.tsx",
+      "type": "registry:ui",
+      "target": "src/components/nftr/radio.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { cn } from '@/lib/utils';\n\nexport interface RadioOption {\n  value: string;\n  label: string;\n  description?: string;\n  disabled?: boolean;\n}\n\nexport interface RadioGroupProps {\n  name: string;\n  options: RadioOption[];\n  value?: string;\n  defaultValue?: string;\n  onValueChange?: (value: string) => void;\n  type?: 'standard' | 'card';\n  density?: 'tight' | 'normal' | 'relaxed';\n  className?: string;\n}\n\nexport function RadioGroup({\n  name,\n  options,\n  value: controlledValue,\n  defaultValue,\n  onValueChange,\n  type = 'standard',\n  density = 'relaxed',\n  className\n}: RadioGroupProps) {\n  const [internal, setInternal] = React.useState(defaultValue ?? options[0]?.value ?? '');\n  const selected = controlledValue ?? internal;\n\n  const select = (val: string) => {\n    if (controlledValue === undefined) setInternal(val);\n    onValueChange?.(val);\n  };\n\n  return (\n    <div\n      role=\"radiogroup\"\n      aria-label={name}\n      data-nftr-component=\"radio\"\n      data-density={density}\n      className={cn('flex flex-col', density === 'tight' ? 'gap-2' : 'gap-3', className)}\n    >\n      {options.map(opt => {\n        const active = selected === opt.value;\n        return (\n          <button\n            key={opt.value}\n            type=\"button\"\n            role=\"radio\"\n            aria-checked={active}\n            disabled={opt.disabled}\n            onClick={() => select(opt.value)}\n            className={cn(\n              'flex cursor-pointer items-start gap-3 text-left transition-all outline-none',\n              'focus-visible:shadow-[var(--nftr-effect-macos-focus-ring)]',\n              'disabled:cursor-not-allowed disabled:opacity-45',\n              type === 'card' &&\n                cn(\n                  'rounded-[10px] border',\n                  density === 'tight' ? 'p-3' : density === 'normal' ? 'p-3.5' : 'p-4',\n                  active\n                    ? 'border-[var(--nftr-brand-primary)] bg-[var(--nftr-surface-elevated)] shadow-[var(--nftr-effect-shadow-xs)]'\n                    : 'border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] hover:bg-[var(--nftr-surface-subtle)]'\n                )\n            )}\n          >\n            <span\n              className={cn(\n                'mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-colors',\n                active\n                  ? 'border-[var(--nftr-brand-primary)] bg-[var(--nftr-brand-primary)]'\n                  : 'border-[var(--nftr-border-default)] bg-[var(--nftr-surface-canvas)]'\n              )}\n            >\n              {active && <span className=\"h-1.5 w-1.5 rounded-full bg-[var(--nftr-text-inverse)]\" />}\n            </span>\n            <span className=\"flex flex-col gap-0.5\">\n              <span className=\"text-[13px] font-medium leading-4 text-[var(--nftr-text-strong)]\">\n                {opt.label}\n              </span>\n              {opt.description && (\n                <span className=\"text-[12px] leading-[18px] text-[var(--nftr-text-secondary)]\">\n                  {opt.description}\n                </span>\n              )}\n            </span>\n          </button>\n        );\n      })}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

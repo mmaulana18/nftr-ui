@@ -222,6 +222,132 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "input-field",
+      "type": "registry:ui",
+      "title": "Input Field",
+      "description": "Single-line text, search, and composer input with shortcut badge, leading/trailing icons, and macOS focus halo.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/input-field.tsx",
+          "target": "src/components/nftr/input-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select & Filter Pill",
+      "description": "Accessible dropdown and compact inline filter pill supporting status dots and leading icons.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/select.tsx",
+          "target": "src/components/nftr/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Multi-line text input with label, helper/error message, and live character counter.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/textarea.tsx",
+          "target": "src/components/nftr/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Accessible checkbox supporting unchecked, checked, and indeterminate states with brand focus ring.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/checkbox.tsx",
+          "target": "src/components/nftr/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Dual-platform toggle switch calibrated for macOS (40x24) and iOS (48x28) ergonomics.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/switch.tsx",
+          "target": "src/components/nftr/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio",
+      "type": "registry:ui",
+      "title": "Radio",
+      "description": "Radio group supporting standard inline options and selectable description cards.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/radio.tsx",
+          "target": "src/components/nftr/radio.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Form field layout wrapper combining Label, control slot, and helper/error feedback.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/field.tsx",
+          "target": "src/components/nftr/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "Input joined with prefix, suffix, or inline action button inside a unified focus container.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/input-group.tsx",
+          "target": "src/components/nftr/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Input OTP",
+      "description": "Multi-slot one-time passcode input with auto-advance, backspace navigation, and paste handling.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/input-otp.tsx",
+          "target": "src/components/nftr/input-otp.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

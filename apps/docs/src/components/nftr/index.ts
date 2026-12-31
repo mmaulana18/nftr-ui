@@ -4,6 +4,15 @@ export { Toggle, toggleVariants, type ToggleProps } from '../../../../../package
 export { ToggleGroup, type ToggleGroupProps, type ToggleGroupItemSpec } from '../../../../../packages/registry/free/ui/toggle-group';
 export { ButtonGroup, type ButtonGroupProps, type ButtonGroupAction } from '../../../../../packages/registry/free/ui/button-group';
 export { PillBadge, type PillBadgeProps } from '../../../../../packages/registry/free/ui/pill-badge';
+export { InputField, type InputFieldProps } from '../../../../../packages/registry/free/ui/input-field';
+export { Select, type SelectProps, type SelectOption } from '../../../../../packages/registry/free/ui/select';
+export { Textarea, type TextareaProps } from '../../../../../packages/registry/free/ui/textarea';
+export { Checkbox, type CheckboxProps, type CheckedState } from '../../../../../packages/registry/free/ui/checkbox';
+export { Switch, type SwitchProps } from '../../../../../packages/registry/free/ui/switch';
+export { RadioGroup, type RadioGroupProps, type RadioOption } from '../../../../../packages/registry/free/ui/radio';
+export { Field, type FieldProps } from '../../../../../packages/registry/free/ui/field';
+export { InputGroup, type InputGroupProps } from '../../../../../packages/registry/free/ui/input-group';
+export { InputOTP, type InputOTPProps } from '../../../../../packages/registry/free/ui/input-otp';
 export { Avatar, type AvatarProps } from '../../../../../packages/registry/free/ui/avatar';
 export { Kbd, type KbdProps } from '../../../../../packages/registry/free/ui/kbd';
 export { Label, type LabelProps } from '../../../../../packages/registry/free/ui/label';

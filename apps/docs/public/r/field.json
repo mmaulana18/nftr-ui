@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field",
+  "type": "registry:ui",
+  "title": "Field",
+  "description": "Form field layout wrapper combining Label, control slot, and helper/error feedback.",
+  "registryDependencies": [
+    "@nftr/utils",
+    "@nftr/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/nftr/field.tsx",
+      "type": "registry:ui",
+      "target": "src/components/nftr/field.tsx",
+      "content": "import * as React from 'react';\nimport { cn } from '@/lib/utils';\n\nexport interface FieldProps extends React.HTMLAttributes<HTMLDivElement> {\n  label: string;\n  htmlFor?: string;\n  required?: boolean;\n  optional?: boolean;\n  helperText?: string;\n  errorText?: string;\n  state?: 'default' | 'error' | 'disabled';\n  density?: 'tight' | 'normal' | 'relaxed';\n}\n\nexport function Field({\n  label,\n  htmlFor,\n  required,\n  optional,\n  helperText,\n  errorText,\n  state = 'default',\n  density = 'relaxed',\n  className,\n  children,\n  ...props\n}: FieldProps) {\n  const isError = state === 'error' || Boolean(errorText);\n  const isDisabled = state === 'disabled';\n\n  return (\n    <div\n      data-nftr-component=\"field\"\n      data-density={density}\n      className={cn(\n        'flex w-full flex-col',\n        density === 'tight' ? 'gap-1' : 'gap-1.5',\n        isDisabled && 'opacity-55',\n        className\n      )}\n      {...props}\n    >\n      <label\n        htmlFor={htmlFor}\n        className=\"inline-flex items-center gap-1 text-[13px] font-medium leading-4 text-[var(--nftr-text-strong)]\"\n      >\n        <span>{label}</span>\n        {required && <span className=\"text-[var(--nftr-status-critical)]\">*</span>}\n        {optional && <span className=\"font-normal text-[var(--nftr-text-muted)]\">(Optional)</span>}\n      </label>\n      {children}\n      {(errorText || helperText) && (\n        <span\n          className={cn(\n            'text-[12px] leading-4',\n            isError ? 'text-[var(--nftr-status-critical)]' : 'text-[var(--nftr-text-muted)]'\n          )}\n        >\n          {errorText ?? helperText}\n        </span>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

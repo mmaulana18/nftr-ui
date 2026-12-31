@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea",
+  "type": "registry:ui",
+  "title": "Textarea",
+  "description": "Multi-line text input with label, helper/error message, and live character counter.",
+  "registryDependencies": [
+    "@nftr/utils",
+    "@nftr/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/nftr/textarea.tsx",
+      "type": "registry:ui",
+      "target": "src/components/nftr/textarea.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { cn } from '@/lib/utils';\n\nexport interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {\n  label?: string;\n  helperText?: string;\n  errorText?: string;\n  showCounter?: boolean;\n  size?: 'sm' | 'md' | 'lg';\n  density?: 'tight' | 'normal' | 'relaxed';\n}\n\nexport const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(\n  (\n    {\n      className,\n      label,\n      helperText,\n      errorText,\n      showCounter = false,\n      maxLength,\n      size = 'md',\n      density = 'relaxed',\n      value,\n      defaultValue,\n      onChange,\n      disabled,\n      id,\n      ...props\n    },\n    ref\n  ) => {\n    const [len, setLen] = React.useState(\n      typeof value === 'string'\n        ? value.length\n        : typeof defaultValue === 'string'\n          ? defaultValue.length\n          : 0\n    );\n\n    const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {\n      setLen(e.target.value.length);\n      onChange?.(e);\n    };\n\n    const minH = size === 'sm' ? 'min-h-[72px]' : size === 'lg' ? 'min-h-[136px]' : 'min-h-[100px]';\n    const pad = density === 'tight' ? 'p-2.5' : density === 'normal' ? 'p-3' : 'p-3.5';\n    const hasError = Boolean(errorText);\n\n    return (\n      <div\n        data-nftr-component=\"textarea\"\n        data-density={density}\n        className={cn('flex w-full flex-col gap-1.5', disabled && 'opacity-55', className)}\n      >\n        {label && (\n          <label\n            htmlFor={id}\n            className=\"text-[13px] font-medium leading-4 text-[var(--nftr-text-strong)]\"\n          >\n            {label}\n          </label>\n        )}\n        <textarea\n          ref={ref}\n          id={id}\n          maxLength={maxLength}\n          value={value}\n          defaultValue={defaultValue}\n          disabled={disabled}\n          onChange={handleChange}\n          aria-invalid={hasError ? true : undefined}\n          className={cn(\n            'w-full resize-y rounded-[8px] border bg-[var(--nftr-surface-elevated)] text-[13px] leading-[var(--nftr-leading-13)] text-[var(--nftr-text-strong)] outline-none transition-all placeholder:text-[var(--nftr-text-muted)] disabled:cursor-not-allowed disabled:bg-[var(--nftr-surface-subtle)]',\n            minH,\n            pad,\n            hasError\n              ? 'border-[var(--nftr-status-critical)] focus:shadow-[var(--nftr-effect-macos-focus-ring-destructive)]'\n              : 'border-[var(--nftr-border-default)] focus:border-[var(--nftr-border-focus)] focus:shadow-[var(--nftr-effect-macos-focus-ring)]'\n          )}\n          {...props}\n        />\n        {(helperText || errorText || showCounter) && (\n          <div className=\"flex items-center justify-between gap-2 text-[12px]\">\n            <span\n              className={\n                hasError ? 'text-[var(--nftr-status-critical)]' : 'text-[var(--nftr-text-muted)]'\n              }\n            >\n              {errorText ?? helperText ?? ''}\n            </span>\n            {showCounter && (\n              <span className=\"font-mono text-[11px] text-[var(--nftr-text-muted)]\">\n                {typeof value === 'string' ? value.length : len}\n                {maxLength ? `/${maxLength}` : ''}\n              </span>\n            )}\n          </div>\n        )}\n      </div>\n    );\n  }\n);\n\nTextarea.displayName = 'Textarea';\n"
+    }
+  ]
+}

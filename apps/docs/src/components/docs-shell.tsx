@@ -8,11 +8,15 @@ import {
   BarChart2Icon,
   CheckIcon,
   CommandIcon,
+  Edit2Icon,
+  FilterIcon,
   GlobeIcon,
   HomeIcon,
+  KeyIcon,
   LayoutGridIcon,
   LoaderIcon,
   MinusIcon,
+  SearchIcon,
   SettingsIcon,
   SparklesIcon,
   UserIcon,
@@ -59,6 +63,20 @@ const SIDEBAR_GROUPS: { title: string; items: SidebarItem[] }[] = [
       { label: 'Toggle Group', href: '/docs/components/toggle-group', icon: LayoutGridIcon, badge: '4' },
       { label: 'Button Group', href: '/docs/components/button-group', icon: CommandIcon, badge: '4' },
       { label: 'Pill Badge', href: '/docs/components/pill-badge', icon: ActivityIcon, badge: '42' }
+    ]
+  },
+  {
+    title: 'FORMS (9)',
+    items: [
+      { label: 'Input Field', href: '/docs/components/input-field', icon: SearchIcon, badge: '54' },
+      { label: 'Select', href: '/docs/components/select', icon: FilterIcon, badge: '15' },
+      { label: 'Textarea', href: '/docs/components/textarea', icon: Edit2Icon, badge: '21' },
+      { label: 'Checkbox', href: '/docs/components/checkbox', icon: CheckIcon, badge: '15' },
+      { label: 'Switch', href: '/docs/components/switch', icon: SettingsIcon, badge: '18' },
+      { label: 'Radio', href: '/docs/components/radio', icon: ActivityIcon, badge: '36' },
+      { label: 'Field', href: '/docs/components/field', icon: LayoutGridIcon, badge: '6' },
+      { label: 'Input Group', href: '/docs/components/input-group', icon: CommandIcon, badge: '6' },
+      { label: 'Input OTP', href: '/docs/components/input-otp', icon: KeyIcon, badge: '8' }
     ]
   },
   {

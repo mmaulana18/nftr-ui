@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-group",
+  "type": "registry:ui",
+  "title": "Input Group",
+  "description": "Input joined with prefix, suffix, or inline action button inside a unified focus container.",
+  "registryDependencies": [
+    "@nftr/utils",
+    "@nftr/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/nftr/input-group.tsx",
+      "type": "registry:ui",
+      "target": "src/components/nftr/input-group.tsx",
+      "content": "import * as React from 'react';\nimport { cn } from '@/lib/utils';\n\nexport interface InputGroupProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'prefix'> {\n  prefix?: React.ReactNode;\n  suffix?: React.ReactNode;\n  actionLabel?: string;\n  onActionClick?: () => void;\n  density?: 'tight' | 'normal' | 'relaxed';\n}\n\nexport const InputGroup = React.forwardRef<HTMLInputElement, InputGroupProps>(\n  (\n    {\n      className,\n      prefix,\n      suffix,\n      actionLabel,\n      onActionClick,\n      density = 'relaxed',\n      disabled,\n      ...props\n    },\n    ref\n  ) => {\n    const padX = density === 'tight' ? 'px-2.5' : density === 'normal' ? 'px-3' : 'px-3.5';\n\n    return (\n      <div\n        data-nftr-component=\"input-group\"\n        data-density={density}\n        className={cn(\n          'flex h-9 w-full items-stretch overflow-hidden rounded-[8px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] transition-all',\n          'focus-within:border-[var(--nftr-border-focus)] focus-within:shadow-[var(--nftr-effect-macos-focus-ring)]',\n          disabled && 'opacity-55',\n          className\n        )}\n      >\n        {prefix && (\n          <span\n            className={cn(\n              'inline-flex shrink-0 items-center border-r border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-flat)] font-mono text-[12px] text-[var(--nftr-text-muted)]',\n              padX\n            )}\n          >\n            {prefix}\n          </span>\n        )}\n        <input\n          ref={ref}\n          disabled={disabled}\n          className={cn(\n            'min-w-0 flex-1 border-0 bg-transparent text-[13px] text-[var(--nftr-text-strong)] outline-none placeholder:text-[var(--nftr-text-muted)]',\n            padX\n          )}\n          {...props}\n        />\n        {suffix && (\n          <span\n            className={cn(\n              'inline-flex shrink-0 items-center border-l border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-flat)] font-mono text-[12px] text-[var(--nftr-text-muted)]',\n              padX\n            )}\n          >\n            {suffix}\n          </span>\n        )}\n        {actionLabel && (\n          <button\n            type=\"button\"\n            disabled={disabled}\n            onClick={onActionClick}\n            className={cn(\n              'inline-flex shrink-0 cursor-pointer items-center border-l border-[var(--nftr-border-default)] bg-[var(--nftr-surface-subtle)] text-[13px] font-medium text-[var(--nftr-text-strong)] transition-colors hover:bg-[var(--nftr-surface-control)]',\n              padX\n            )}\n          >\n            {actionLabel}\n          </button>\n        )}\n      </div>\n    );\n  }\n);\n\nInputGroup.displayName = 'InputGroup';\n"
+    }
+  ]
+}

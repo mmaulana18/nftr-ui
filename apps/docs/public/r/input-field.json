@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-field",
+  "type": "registry:ui",
+  "title": "Input Field",
+  "description": "Single-line text, search, and composer input with shortcut badge, leading/trailing icons, and macOS focus halo.",
+  "registryDependencies": [
+    "@nftr/utils",
+    "@nftr/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/nftr/input-field.tsx",
+      "type": "registry:ui",
+      "target": "src/components/nftr/input-field.tsx",
+      "content": "import * as React from 'react';\nimport { cn } from '@/lib/utils';\n\nexport interface InputFieldProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> {\n  variant?: 'default' | 'search' | 'composer';\n  size?: 'md' | 'lg';\n  density?: 'tight' | 'normal' | 'relaxed';\n  leftIcon?: React.ReactNode;\n  rightIcon?: React.ReactNode;\n  shortcut?: string;\n  error?: boolean;\n}\n\nexport const InputField = React.forwardRef<HTMLInputElement, InputFieldProps>(\n  (\n    {\n      className,\n      variant = 'default',\n      size = 'md',\n      density = 'relaxed',\n      leftIcon,\n      rightIcon,\n      shortcut,\n      error = false,\n      disabled,\n      ...props\n    },\n    ref\n  ) => {\n    const heightClass = size === 'lg' ? 'h-10' : 'h-9';\n    const padClass = density === 'tight' ? 'px-2.5' : density === 'normal' ? 'px-3' : 'px-3.5';\n\n    return (\n      <div\n        data-nftr-component=\"input-field\"\n        data-density={density}\n        className={cn(\n          'flex w-full items-center gap-2 rounded-[8px] border bg-[var(--nftr-surface-elevated)] text-[var(--nftr-text-strong)] transition-all',\n          heightClass,\n          padClass,\n          variant === 'composer' && 'rounded-[12px] shadow-[var(--nftr-effect-shadow-xs)]',\n          error\n            ? 'border-[var(--nftr-status-critical)] focus-within:shadow-[var(--nftr-effect-macos-focus-ring-destructive)]'\n            : 'border-[var(--nftr-border-default)] focus-within:border-[var(--nftr-border-focus)] focus-within:shadow-[var(--nftr-effect-macos-focus-ring)]',\n          disabled && 'cursor-not-allowed bg-[var(--nftr-surface-subtle)] opacity-55',\n          className\n        )}\n      >\n        {leftIcon && <span className=\"shrink-0 text-[var(--nftr-text-muted)]\">{leftIcon}</span>}\n        <input\n          ref={ref}\n          disabled={disabled}\n          className=\"h-full min-w-0 flex-1 border-0 bg-transparent text-[13px] text-[var(--nftr-text-strong)] outline-none placeholder:text-[var(--nftr-text-muted)] disabled:cursor-not-allowed\"\n          {...props}\n        />\n        {shortcut && (\n          <kbd className=\"shrink-0 rounded-[4px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-subtle)] px-1.5 py-0.5 font-mono text-[11px] leading-none text-[var(--nftr-text-secondary)]\">\n            {shortcut}\n          </kbd>\n        )}\n        {rightIcon && <span className=\"shrink-0 text-[var(--nftr-text-muted)]\">{rightIcon}</span>}\n      </div>\n    );\n  }\n);\n\nInputField.displayName = 'InputField';\n"
+    }
+  ]
+}

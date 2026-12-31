@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select",
+  "type": "registry:ui",
+  "title": "Select & Filter Pill",
+  "description": "Accessible dropdown and compact inline filter pill supporting status dots and leading icons.",
+  "registryDependencies": [
+    "@nftr/utils",
+    "@nftr/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/nftr/select.tsx",
+      "type": "registry:ui",
+      "target": "src/components/nftr/select.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { cn } from '@/lib/utils';\n\nexport interface SelectOption {\n  value: string;\n  label: string;\n}\n\nexport interface SelectProps {\n  variant?: 'form-select' | 'dropdown' | 'inline-icon' | 'inline-status' | 'date-nav';\n  options: SelectOption[];\n  value?: string;\n  defaultValue?: string;\n  onValueChange?: (value: string) => void;\n  leadingIcon?: React.ReactNode;\n  showDot?: boolean;\n  density?: 'tight' | 'normal' | 'relaxed';\n  disabled?: boolean;\n  className?: string;\n  'aria-label'?: string;\n}\n\nexport function Select({\n  variant = 'form-select',\n  options,\n  value: controlledValue,\n  defaultValue,\n  onValueChange,\n  leadingIcon,\n  showDot = false,\n  density = 'relaxed',\n  disabled = false,\n  className,\n  'aria-label': ariaLabel = 'Select option'\n}: SelectProps) {\n  const [internal, setInternal] = React.useState(defaultValue ?? options[0]?.value ?? '');\n  const current = controlledValue ?? internal;\n\n  const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {\n    const next = e.target.value;\n    if (controlledValue === undefined) setInternal(next);\n    onValueChange?.(next);\n  };\n\n  const isInline = variant === 'inline-icon' || variant === 'inline-status';\n  const heightClass = isInline ? 'h-8 rounded-[6px]' : 'h-9 rounded-[8px]';\n  const padClass = density === 'tight' ? 'pl-2.5 pr-7' : density === 'normal' ? 'pl-3 pr-8' : 'pl-3.5 pr-8';\n\n  return (\n    <div\n      data-nftr-component=\"select\"\n      data-density={density}\n      className={cn(\n        'relative inline-flex items-center border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] text-[var(--nftr-text-strong)] shadow-[var(--nftr-effect-button-secondary-tactile)] transition-all',\n        'focus-within:border-[var(--nftr-border-focus)] focus-within:shadow-[var(--nftr-effect-macos-focus-ring)]',\n        heightClass,\n        disabled && 'cursor-not-allowed opacity-50',\n        className\n      )}\n    >\n      {showDot && (\n        <span className=\"pointer-events-none ml-3 h-2 w-2 shrink-0 rounded-full bg-[var(--nftr-status-positive)]\" />\n      )}\n      {leadingIcon && (\n        <span className=\"pointer-events-none ml-2.5 shrink-0 text-[var(--nftr-text-secondary)]\">\n          {leadingIcon}\n        </span>\n      )}\n      <select\n        aria-label={ariaLabel}\n        value={current}\n        disabled={disabled}\n        onChange={handleChange}\n        className={cn(\n          'h-full w-full cursor-pointer appearance-none border-0 bg-transparent text-[13px] font-medium text-[var(--nftr-text-strong)] outline-none disabled:cursor-not-allowed',\n          showDot || leadingIcon ? 'pl-2 pr-8' : padClass\n        )}\n      >\n        {options.map(opt => (\n          <option key={opt.value} value={opt.value}>\n            {opt.label}\n          </option>\n        ))}\n      </select>\n      <svg\n        aria-hidden=\"true\"\n        width=\"14\"\n        height=\"14\"\n        viewBox=\"0 0 20 20\"\n        fill=\"none\"\n        stroke=\"currentColor\"\n        strokeWidth=\"var(--nftr-icon-stroke-thin, 1.25)\"\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        className=\"pointer-events-none absolute right-2.5 text-[var(--nftr-text-muted)]\"\n      >\n        <path d=\"M5 7.5 L10 12.5 L15 7.5\" />\n      </svg>\n    </div>\n  );\n}\n"
+    }
+  ]
+}
