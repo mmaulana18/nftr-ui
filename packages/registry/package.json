@@ -1,0 +1,10 @@
+{
+  "name": "@nftr/registry",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "shadcn-compatible component registry for @nftr (Free) and @nftr-pro (Pro)",
+  "scripts": {
+    "build": "echo 'Tahap 3: Registry JSON build will be configured here'"
+  }
+}

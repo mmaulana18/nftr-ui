@@ -1,0 +1,10 @@
+{
+  "name": "@nftr/docs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Official NFTR UI documentation, interactive density preview, and PulseGrid showcase",
+  "scripts": {
+    "dev": "echo 'Tahap 3: Next.js + Fumadocs dev server will be configured here'",
+    "build": "echo 'Tahap 3: Next.js + Fumadocs production build will be configured here'"
+  }
+}

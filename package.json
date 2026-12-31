@@ -1,0 +1,20 @@
+{
+  "name": "nftr-ui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NFTR Design System — Open-Code UI Components, Tokens, Icons, Docs & Registry",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "tokens:build": "npm --workspace=@nftr/tokens run build",
+    "icons:build": "npm --workspace=@nftr/icons run build",
+    "registry:build": "npm --workspace=@nftr/registry run build",
+    "docs:dev": "npm --workspace=@nftr/docs run dev",
+    "docs:build": "npm --workspace=@nftr/docs run build"
+  }
+}
