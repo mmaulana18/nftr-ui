@@ -1,5 +1,6 @@
 {
   "name": "nftr-ui",
+  "main": "./src/worker.ts",
   "compatibility_date": "2026-12-31",
   "workers_dev": true,
   "observability": {
@@ -8,8 +9,13 @@
       "enabled": true
     }
   },
+  "vars": {
+    "POLAR_ORGANIZATION_ID": "34b4df9c-6037-4c01-af38-1fcdcb5b051d"
+  },
   "assets": {
     "directory": "./apps/docs/out",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/r/pro/*"]
   }
 }
