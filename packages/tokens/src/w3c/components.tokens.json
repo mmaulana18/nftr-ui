@@ -1,0 +1,488 @@
+{
+  "components": {
+    "ios": {
+      "button": {
+        "gap": {
+          "$type": "dimension",
+          "$value": "8px"
+        },
+        "height-lg": {
+          "$type": "dimension",
+          "$value": "50px"
+        },
+        "height-md": {
+          "$type": "dimension",
+          "$value": "44px"
+        },
+        "height-sm": {
+          "$type": "dimension",
+          "$value": "32px"
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "20px"
+        },
+        "padding-x": {
+          "$type": "dimension",
+          "$value": "16px"
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "12px"
+        },
+        "text": {
+          "$type": "dimension",
+          "$value": "17px"
+        },
+        "touch-target": {
+          "$type": "dimension",
+          "$value": "44px"
+        }
+      },
+      "card": {
+        "gap": {
+          "$type": "dimension",
+          "$value": "12px"
+        },
+        "padding": {
+          "$type": "dimension",
+          "$value": "16px"
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "16px"
+        }
+      },
+      "code-block": {
+        "line-height": {
+          "$type": "dimension",
+          "$value": "18px"
+        },
+        "padding": {
+          "$type": "dimension",
+          "$value": "16px"
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "8px"
+        },
+        "text": {
+          "$type": "dimension",
+          "$value": "13px"
+        }
+      },
+      "dialog": {
+        "button-height": {
+          "$type": "dimension",
+          "$value": "44px"
+        },
+        "padding": {
+          "$type": "dimension",
+          "$value": "16px"
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "22px"
+        },
+        "width": {
+          "$type": "dimension",
+          "$value": "270px"
+        }
+      },
+      "input": {
+        "height": {
+          "$type": "dimension",
+          "$value": "44px"
+        },
+        "helper-gap": {
+          "$type": "dimension",
+          "$value": "4px"
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "20px"
+        },
+        "label-gap": {
+          "$type": "dimension",
+          "$value": "8px"
+        },
+        "padding-x": {
+          "$type": "dimension",
+          "$value": "12px"
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "12px"
+        },
+        "text": {
+          "$type": "dimension",
+          "$value": "17px"
+        }
+      },
+      "list-row": {
+        "gap": {
+          "$type": "dimension",
+          "$value": "12px"
+        },
+        "height-two-line": {
+          "$type": "dimension",
+          "$value": "60px"
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "24px"
+        },
+        "min-height": {
+          "$type": "dimension",
+          "$value": "44px"
+        },
+        "padding-x": {
+          "$type": "dimension",
+          "$value": "16px"
+        },
+        "padding-y": {
+          "$type": "dimension",
+          "$value": "12px"
+        }
+      },
+      "metric-card": {
+        "gap": {
+          "$type": "dimension",
+          "$value": "4px"
+        },
+        "label": {
+          "$type": "dimension",
+          "$value": "13px"
+        },
+        "padding": {
+          "$type": "dimension",
+          "$value": "16px"
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "16px"
+        },
+        "value": {
+          "$type": "dimension",
+          "$value": "34px"
+        }
+      },
+      "nav-bar": {
+        "height": {
+          "$type": "dimension",
+          "$value": "44px"
+        },
+        "large-title-height": {
+          "$type": "dimension",
+          "$value": "52px"
+        },
+        "padding-x": {
+          "$type": "dimension",
+          "$value": "16px"
+        }
+      },
+      "segmented": {
+        "height": {
+          "$type": "dimension",
+          "$value": "32px"
+        },
+        "padding": {
+          "$type": "dimension",
+          "$value": "2px"
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "9px"
+        },
+        "touch-target": {
+          "$type": "dimension",
+          "$value": "44px"
+        }
+      },
+      "sheet": {
+        "grabber-height": {
+          "$type": "dimension",
+          "$value": "5px"
+        },
+        "grabber-width": {
+          "$type": "dimension",
+          "$value": "36px"
+        },
+        "padding": {
+          "$type": "dimension",
+          "$value": "20px"
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "28px"
+        }
+      },
+      "tab-bar": {
+        "gap": {
+          "$type": "dimension",
+          "$value": "2px"
+        },
+        "height": {
+          "$type": "dimension",
+          "$value": "49px"
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "24px"
+        },
+        "label": {
+          "$type": "dimension",
+          "$value": "11px"
+        }
+      },
+      "toast": {
+        "min-height": {
+          "$type": "dimension",
+          "$value": "44px"
+        },
+        "padding": {
+          "$type": "dimension",
+          "$value": "12px"
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "16px"
+        }
+      },
+      "toggle": {
+        "height": {
+          "$type": "dimension",
+          "$value": "31px"
+        },
+        "thumb": {
+          "$type": "dimension",
+          "$value": "27px"
+        },
+        "width": {
+          "$type": "dimension",
+          "$value": "51px"
+        }
+      }
+    },
+    "macos": {
+      "button": {
+        "gap": {
+          "$type": "dimension",
+          "$value": "6px"
+        },
+        "height-lg": {
+          "$type": "dimension",
+          "$value": "40px"
+        },
+        "height-md": {
+          "$type": "dimension",
+          "$value": "36px"
+        },
+        "height-sm": {
+          "$type": "dimension",
+          "$value": "32px"
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "16px"
+        },
+        "padding-x": {
+          "$type": "dimension",
+          "$value": "16px"
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "8px"
+        },
+        "text": {
+          "$type": "dimension",
+          "$value": "14px"
+        }
+      },
+      "card": {
+        "chart-header-gap": {
+          "$type": "dimension",
+          "$value": "24px"
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "16px"
+        },
+        "padding": {
+          "$type": "dimension",
+          "$value": "16px"
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "12px"
+        }
+      },
+      "checkbox": {
+        "radius": {
+          "$type": "dimension",
+          "$value": "4px"
+        },
+        "size": {
+          "$type": "dimension",
+          "$value": "16px"
+        }
+      },
+      "dialog": {
+        "padding": {
+          "$type": "dimension",
+          "$value": "20px"
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "16px"
+        }
+      },
+      "input": {
+        "height-lg": {
+          "$type": "dimension",
+          "$value": "40px"
+        },
+        "height-md": {
+          "$type": "dimension",
+          "$value": "36px"
+        },
+        "helper-gap": {
+          "$type": "dimension",
+          "$value": "4px"
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "16px"
+        },
+        "label-gap": {
+          "$type": "dimension",
+          "$value": "4px"
+        },
+        "padding-x": {
+          "$type": "dimension",
+          "$value": "12px"
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "8px"
+        },
+        "text": {
+          "$type": "dimension",
+          "$value": "14px"
+        }
+      },
+      "list-row": {
+        "gap": {
+          "$type": "dimension",
+          "$value": "12px"
+        },
+        "min-height": {
+          "$type": "dimension",
+          "$value": "40px"
+        },
+        "padding-x": {
+          "$type": "dimension",
+          "$value": "12px"
+        },
+        "padding-y": {
+          "$type": "dimension",
+          "$value": "10px"
+        }
+      },
+      "nav-item": {
+        "height": {
+          "$type": "dimension",
+          "$value": "36px"
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "8px"
+        }
+      },
+      "segmented": {
+        "height": {
+          "$type": "dimension",
+          "$value": "32px"
+        },
+        "padding": {
+          "$type": "dimension",
+          "$value": "2px"
+        }
+      },
+      "toast": {
+        "min-height": {
+          "$type": "dimension",
+          "$value": "56px"
+        },
+        "padding": {
+          "$type": "dimension",
+          "$value": "16px"
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "12px"
+        }
+      },
+      "toggle": {
+        "height": {
+          "$type": "dimension",
+          "$value": "24px"
+        },
+        "thumb": {
+          "$type": "dimension",
+          "$value": "18px"
+        },
+        "width": {
+          "$type": "dimension",
+          "$value": "40px"
+        }
+      }
+    },
+    "shared": {
+      "badge": {
+        "height": {
+          "$type": "dimension",
+          "$value": "24px"
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "12px"
+        },
+        "padding-x": {
+          "$type": "dimension",
+          "$value": "8px"
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "9999px"
+        },
+        "text": {
+          "$type": "dimension",
+          "$value": "12px"
+        }
+      },
+      "chart": {
+        "bar-radius": {
+          "$type": "dimension",
+          "$value": "4px"
+        },
+        "grid-width": {
+          "$type": "dimension",
+          "$value": "1px"
+        },
+        "height": {
+          "$type": "dimension",
+          "$value": "200px"
+        },
+        "line-width": {
+          "$type": "dimension",
+          "$value": "2px"
+        },
+        "point": {
+          "$type": "dimension",
+          "$value": "8px"
+        }
+      }
+    }
+  }
+}

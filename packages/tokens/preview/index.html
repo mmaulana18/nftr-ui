@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" data-density="relaxed" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NFTR UI — Token Visual QA Preview (v3.3)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../dist/nftr-tokens.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--nftr-font-sans);
+      background: var(--nftr-surface-canvas);
+      color: var(--nftr-text-primary);
+      padding: var(--nftr-page-margin);
+      line-height: var(--nftr-leading-14);
+      transition: background 180ms ease, color 180ms ease;
+    }
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--nftr-section-gap);
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: var(--nftr-card-padding);
+      border-radius: 14px;
+    }
+    .title-block h1 { color: var(--nftr-text-strong); }
+    .title-block p { color: var(--nftr-text-secondary); margin-top: 4px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .seg {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 10px;
+      background: var(--nftr-surface-control);
+      border: 1px solid var(--nftr-border-subtle);
+      gap: 2px;
+    }
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--nftr-text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .seg button.active {
+      background: var(--nftr-surface-elevated);
+      color: var(--nftr-text-strong);
+      box-shadow: var(--nftr-effect-button-secondary-tactile);
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .section-head h2 { color: var(--nftr-text-strong); }
+    .section-head span { color: var(--nftr-text-muted); font-size: 12px; font-family: var(--nftr-font-mono); }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--nftr-grid-gutter); }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--nftr-grid-gutter); }
+    .card {
+      padding: var(--nftr-card-padding);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--nftr-card-gap);
+    }
+    .glass-stage {
+      position: relative;
+      border-radius: 16px;
+      padding: var(--nftr-card-padding);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, var(--nftr-chart-1), transparent 45%),
+        radial-gradient(circle at 85% 75%, var(--nftr-chart-4), transparent 48%),
+        var(--nftr-surface-subtle);
+      border: 1px solid var(--nftr-border-subtle);
+    }
+    .swatch {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--nftr-border-default);
+      background: var(--nftr-surface-elevated);
+    }
+    .swatch-fill { height: 56px; border-bottom: 1px solid var(--nftr-border-subtle); }
+    .swatch-meta { padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+    .swatch-meta strong { font-size: 13px; color: var(--nftr-text-strong); }
+    .swatch-meta code { font-size: 11px; font-family: var(--nftr-font-mono); color: var(--nftr-text-muted); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 var(--nftr-control-padding-x);
+      height: 36px;
+      border-radius: 8px;
+      border: 0;
+      background: var(--nftr-brand-primary);
+      color: var(--nftr-text-inverse);
+      box-shadow: var(--nftr-effect-button-primary-tactile);
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 var(--nftr-control-padding-x);
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--nftr-border-default);
+      background: var(--nftr-surface-elevated);
+      color: var(--nftr-text-strong);
+      box-shadow: var(--nftr-effect-button-secondary-tactile);
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .nftr-icon {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: var(--nftr-icon-stroke);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .metric-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--nftr-font-mono);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--nftr-border-default);
+      background: var(--nftr-surface-subtle);
+      color: var(--nftr-text-secondary);
+    }
+    .dot { width: 7px; height: 7px; border-radius: 999px; background: var(--nftr-status-positive); }
+    .typo-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--nftr-border-subtle);
+    }
+    .typo-row:last-child { border-bottom: 0; }
+    .typo-meta { font-family: var(--nftr-font-mono); font-size: 12px; color: var(--nftr-text-muted); white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar nftr-surface-elevated">
+      <div class="title-block">
+        <h1 class="nftr-text-macos-title-1-relaxed">NFTR Design Tokens — Visual QA (v3.3)</h1>
+        <p class="nftr-text-macos-body-relaxed">541 Figma Variables · 34 Text Styles · 14 Effect Styles · 0 Hardcoded Hex</p>
+      </div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Density">
+          <button type="button" data-set-density="tight">Tight</button>
+          <button type="button" data-set-density="normal">Normal</button>
+          <button type="button" data-set-density="relaxed" class="active">Relaxed</button>
+        </div>
+        <div class="seg" role="group" aria-label="Theme">
+          <button type="button" data-set-theme="light" class="active">Light</button>
+          <button type="button" data-set-theme="dark">Dark</button>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <div class="section-head">
+        <h2 class="nftr-text-macos-title-2-relaxed">Live Multi-Density & Tactile Controls</h2>
+        <span id="density-readout">card-padding: 24px · gap: 20px · icon-stroke: 1.25</span>
+      </div>
+      <div class="grid-3">
+        <article class="card nftr-surface-flat">
+          <span class="metric-pill"><span class="dot"></span>Look 1 · flat</span>
+          <h3 class="nftr-text-macos-title-3" style="color:var(--nftr-text-strong)">Flat Surface Card</h3>
+          <p class="nftr-text-macos-body-relaxed" style="color:var(--nftr-text-secondary)">Subtle background with soft hairline border for quiet containers and sidebars.</p>
+          <div class="btn-row">
+            <button class="btn-primary">
+              <svg class="nftr-icon" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              Primary Tactile
+            </button>
+          </div>
+        </article>
+
+        <article class="card nftr-surface-elevated">
+          <span class="metric-pill"><span class="dot" style="background:var(--nftr-brand-primary)"></span>Look 2 · elevated</span>
+          <h3 class="nftr-text-macos-title-3" style="color:var(--nftr-text-strong)">Elevated Soft Card</h3>
+          <p class="nftr-text-macos-body-relaxed" style="color:var(--nftr-text-secondary)">Primary card elevation using <code>card/elevated-soft</code> and <code>border/default</code>.</p>
+          <div class="btn-row">
+            <button class="btn-secondary">
+              <svg class="nftr-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+              Secondary Tactile
+            </button>
+          </div>
+        </article>
+
+        <div class="glass-stage">
+          <article class="card nftr-surface-glass" style="height:100%">
+            <span class="metric-pill"><span class="dot" style="background:var(--nftr-chart-4)"></span>Look 3 · glass</span>
+            <h3 class="nftr-text-macos-title-3" style="color:var(--nftr-text-strong)">Glass Surface</h3>
+            <p class="nftr-text-macos-body-relaxed" style="color:var(--nftr-text-primary)">Translucent backdrop blur (16px) with inner edge highlight.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2 class="nftr-text-macos-title-2-relaxed">Brand, Status & Harmonious Chart Palette</h2>
+        <span>semantic/*</span>
+      </div>
+      <div class="grid-5">
+        <div class="swatch"><div class="swatch-fill" style="background:var(--nftr-brand-primary)"></div><div class="swatch-meta"><strong>Brand Primary</strong><code>--nftr-brand-primary</code></div></div>
+        <div class="swatch"><div class="swatch-fill" style="background:var(--nftr-chart-2)"></div><div class="swatch-meta"><strong>Chart 2</strong><code>--nftr-chart-2</code></div></div>
+        <div class="swatch"><div class="swatch-fill" style="background:var(--nftr-chart-3)"></div><div class="swatch-meta"><strong>Chart 3</strong><code>--nftr-chart-3</code></div></div>
+        <div class="swatch"><div class="swatch-fill" style="background:var(--nftr-chart-4)"></div><div class="swatch-meta"><strong>Chart 4</strong><code>--nftr-chart-4</code></div></div>
+        <div class="swatch"><div class="swatch-fill" style="background:var(--nftr-chart-5)"></div><div class="swatch-meta"><strong>Chart 5</strong><code>--nftr-chart-5</code></div></div>
+        <div class="swatch"><div class="swatch-fill" style="background:var(--nftr-status-positive)"></div><div class="swatch-meta"><strong>Positive</strong><code>--nftr-status-positive</code></div></div>
+        <div class="swatch"><div class="swatch-fill" style="background:var(--nftr-status-warning)"></div><div class="swatch-meta"><strong>Warning</strong><code>--nftr-status-warning</code></div></div>
+        <div class="swatch"><div class="swatch-fill" style="background:var(--nftr-status-critical)"></div><div class="swatch-meta"><strong>Critical</strong><code>--nftr-status-critical</code></div></div>
+        <div class="swatch"><div class="swatch-fill" style="background:var(--nftr-sidebar-item-active)"></div><div class="swatch-meta"><strong>Sidebar Active</strong><code>--nftr-sidebar-item-active</code></div></div>
+        <div class="swatch"><div class="swatch-fill" style="background:var(--nftr-border-default)"></div><div class="swatch-meta"><strong>Border Default</strong><code>--nftr-border-default</code></div></div>
+      </div>
+    </section>
+
+    <section class="card nftr-surface-elevated">
+      <div class="section-head" style="margin-bottom:0">
+        <h2 class="nftr-text-macos-title-2-relaxed">macOS Typography Scale (4px Grid + Relaxed)</h2>
+        <span>34 Text Styles</span>
+      </div>
+      <div>
+        <div class="typo-row"><span class="nftr-text-macos-metric-lg" style="color:var(--nftr-text-strong)">$142,890.00</span><span class="typo-meta">macos/metric-lg · 32/36</span></div>
+        <div class="typo-row"><span class="nftr-text-macos-title-1-relaxed" style="color:var(--nftr-text-strong)">PulseGrid Telemetry Overview</span><span class="typo-meta">macos/title-1-relaxed · 20/30</span></div>
+        <div class="typo-row"><span class="nftr-text-macos-title-2-relaxed" style="color:var(--nftr-text-strong)">Active Cluster Throughput</span><span class="typo-meta">macos/title-2-relaxed · 18/28</span></div>
+        <div class="typo-row"><span class="nftr-text-macos-body-relaxed" style="color:var(--nftr-text-primary)">Live inference spend, throughput, and P95 latency across 14 regions.</span><span class="typo-meta">macos/body-relaxed · 14/24</span></div>
+        <div class="typo-row"><span class="nftr-text-macos-code" style="color:var(--nftr-brand-primary)">npx shadcn add @nftr/theme</span><span class="typo-meta">macos/code · 12/16</span></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const html = document.documentElement;
+    const readout = document.getElementById('density-readout');
+    function updateReadout() {
+      const s = getComputedStyle(html);
+      readout.textContent =
+        `card-padding: ${s.getPropertyValue('--nftr-card-padding').trim()} · ` +
+        `gap: ${s.getPropertyValue('--nftr-card-gap').trim()} · ` +
+        `icon-stroke: ${s.getPropertyValue('--nftr-icon-stroke').trim()}`;
+    }
+    document.querySelectorAll('[data-set-density]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        html.setAttribute('data-density', btn.dataset.setDensity);
+        document.querySelectorAll('[data-set-density]').forEach(b => b.classList.toggle('active', b === btn));
+        updateReadout();
+      });
+    });
+    document.querySelectorAll('[data-set-theme]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const t = btn.dataset.setTheme;
+        html.setAttribute('data-theme', t);
+        html.classList.toggle('dark', t === 'dark');
+        document.querySelectorAll('[data-set-theme]').forEach(b => b.classList.toggle('active', b === btn));
+      });
+    });
+    updateReadout();
+  </script>
+</body>
+</html>

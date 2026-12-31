@@ -3,12 +3,13 @@
   "version": "0.1.0",
   "private": false,
   "type": "module",
-  "description": "NFTR Design System tokens exported from Figma NFTR COMPONENT (541 variables + Light/Dark CSS)",
+  "description": "NFTR Design System tokens exported from Figma NFTR COMPONENT (541 variables, 34 text styles, 14 effect styles + Light/Dark CSS)",
   "exports": {
     "./css": "./dist/nftr-tokens.css",
-    "./json": "./src/w3c/nftr-tokens.json"
+    "./tailwind": "./dist/nftr-tailwind.css",
+    "./json": "./src/w3c/nftr-all.tokens.json"
   },
   "scripts": {
-    "build": "echo 'Step 1.2: Token generator will be configured here'"
+    "build": "node scripts/build-tokens.mjs"
   }
 }

@@ -1,0 +1,252 @@
+{
+  "effects": {
+    "ios": {
+      "edge-highlight": {
+        "y": {
+          "$type": "dimension",
+          "$value": "1px"
+        }
+      },
+      "focus": {
+        "offset": {
+          "$type": "dimension",
+          "$value": "2px"
+        },
+        "width": {
+          "$type": "dimension",
+          "$value": "2px"
+        }
+      },
+      "material": {
+        "glass-control": {
+          "blur": {
+            "$type": "dimension",
+            "$value": "20px"
+          }
+        },
+        "regular": {
+          "blur": {
+            "$type": "dimension",
+            "$value": "24px"
+          }
+        },
+        "thick": {
+          "blur": {
+            "$type": "dimension",
+            "$value": "40px"
+          }
+        },
+        "thin": {
+          "blur": {
+            "$type": "dimension",
+            "$value": "16px"
+          }
+        },
+        "ultra-thin": {
+          "blur": {
+            "$type": "dimension",
+            "$value": "8px"
+          }
+        }
+      }
+    },
+    "macos": {
+      "focus": {
+        "spread": {
+          "$type": "dimension",
+          "$value": "3px"
+        }
+      }
+    },
+    "shared": {
+      "blur": {
+        "glass": {
+          "$type": "dimension",
+          "$value": "16px"
+        },
+        "sm": {
+          "$type": "dimension",
+          "$value": "8px"
+        }
+      },
+      "motion": {
+        "duration": {
+          "base-ms": {
+            "$type": "number",
+            "$value": 250
+          },
+          "fast-ms": {
+            "$type": "number",
+            "$value": 180
+          },
+          "instant-ms": {
+            "$type": "number",
+            "$value": 100
+          },
+          "slow-ms": {
+            "$type": "number",
+            "$value": 400
+          }
+        },
+        "easing": {
+          "exit": {
+            "$type": "string",
+            "$value": "cubic-bezier(0.4, 0, 1, 1)"
+          },
+          "standard": {
+            "$type": "string",
+            "$value": "cubic-bezier(0.2, 0, 0, 1)"
+          }
+        },
+        "press-scale": {
+          "$type": "number",
+          "$value": 0.97
+        },
+        "reduced": {
+          "duration-ms": {
+            "$type": "number",
+            "$value": 0
+          }
+        },
+        "spring": {
+          "damping": {
+            "$type": "dimension",
+            "$value": "0.85px"
+          },
+          "response": {
+            "$type": "dimension",
+            "$value": "0.35px"
+          }
+        }
+      },
+      "opacity": {
+        "disabled": {
+          "$type": "number",
+          "$value": 50
+        },
+        "loading": {
+          "$type": "number",
+          "$value": 60
+        },
+        "pressed": {
+          "$type": "number",
+          "$value": 82
+        }
+      },
+      "shadow": {
+        "lg": {
+          "blur": {
+            "$type": "dimension",
+            "$value": "18px"
+          },
+          "spread": {
+            "$type": "dimension",
+            "$value": "-3px"
+          },
+          "x": {
+            "$type": "dimension",
+            "$value": "0px"
+          },
+          "y": {
+            "$type": "dimension",
+            "$value": "10px"
+          }
+        },
+        "md": {
+          "blur": {
+            "$type": "dimension",
+            "$value": "8px"
+          },
+          "spread": {
+            "$type": "dimension",
+            "$value": "-1px"
+          },
+          "x": {
+            "$type": "dimension",
+            "$value": "0px"
+          },
+          "y": {
+            "$type": "dimension",
+            "$value": "4px"
+          }
+        },
+        "sm": {
+          "blur": {
+            "$type": "dimension",
+            "$value": "3px"
+          },
+          "spread": {
+            "$type": "dimension",
+            "$value": "0px"
+          },
+          "x": {
+            "$type": "dimension",
+            "$value": "0px"
+          },
+          "y": {
+            "$type": "dimension",
+            "$value": "1px"
+          }
+        },
+        "xl": {
+          "blur": {
+            "$type": "dimension",
+            "$value": "28px"
+          },
+          "spread": {
+            "$type": "dimension",
+            "$value": "-5px"
+          },
+          "x": {
+            "$type": "dimension",
+            "$value": "0px"
+          },
+          "y": {
+            "$type": "dimension",
+            "$value": "20px"
+          }
+        },
+        "xs": {
+          "blur": {
+            "$type": "dimension",
+            "$value": "2px"
+          },
+          "spread": {
+            "$type": "dimension",
+            "$value": "0px"
+          },
+          "x": {
+            "$type": "dimension",
+            "$value": "0px"
+          },
+          "y": {
+            "$type": "dimension",
+            "$value": "1px"
+          }
+        }
+      },
+      "z": {
+        "base": {
+          "$type": "dimension",
+          "$value": "0px"
+        },
+        "overlay": {
+          "$type": "dimension",
+          "$value": "200px"
+        },
+        "sheet": {
+          "$type": "dimension",
+          "$value": "300px"
+        },
+        "sticky": {
+          "$type": "dimension",
+          "$value": "100px"
+        },
+        "toast": {
+          "$type": "dimension",
+          "$value": "400px"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,365 @@
+{
+  "semantic": {
+    "action": {
+      "primary": {
+        "$type": "color",
+        "$value": "{primitives.color.blue.bright}",
+        "$extensions": {
+          "com.nftr.resolved": "#2D7FF9"
+        }
+      }
+    },
+    "border": {
+      "avatar": {
+        "$type": "color",
+        "$value": "{primitives.color.gray.avatar-border}",
+        "$extensions": {
+          "com.nftr.resolved": "#EEEEEE"
+        }
+      },
+      "default": {
+        "$type": "color",
+        "$value": "{primitives.color.gray.light-4}",
+        "$extensions": {
+          "com.nftr.resolved": "#E5E5E5"
+        }
+      },
+      "dialog": {
+        "$type": "color",
+        "$value": "{primitives.color.alpha.black-10}",
+        "$extensions": {
+          "com.nftr.resolved": "rgba(0, 0, 0, 0.1)"
+        }
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{primitives.color.purple.base}",
+        "$extensions": {
+          "com.nftr.resolved": "#7C39ED"
+        }
+      },
+      "glass": {
+        "$type": "color",
+        "$value": "{primitives.color.alpha.white-65}",
+        "$extensions": {
+          "com.nftr.resolved": "rgba(255, 255, 255, 0.65)"
+        }
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{primitives.color.gray.border-subtle}",
+        "$extensions": {
+          "com.nftr.resolved": "#F0F0F0"
+        }
+      }
+    },
+    "brand": {
+      "accent": {
+        "$type": "color",
+        "$value": "{primitives.color.purple.bright}",
+        "$extensions": {
+          "com.nftr.resolved": "#8B46FF"
+        }
+      },
+      "primary": {
+        "$type": "color",
+        "$value": "{primitives.color.purple.base}",
+        "$extensions": {
+          "com.nftr.resolved": "#7C39ED"
+        }
+      },
+      "primary-hover": {
+        "$type": "color",
+        "$value": "{primitives.color.purple.dark-1}",
+        "$extensions": {
+          "com.nftr.resolved": "#6B1CB0"
+        }
+      }
+    },
+    "chart": {
+      "1": {
+        "$type": "color",
+        "$value": "{primitives.color.chart.violet-600}",
+        "$extensions": {
+          "com.nftr.resolved": "#7C39ED"
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{primitives.color.chart.violet-400}",
+        "$extensions": {
+          "com.nftr.resolved": "#A78BFA"
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{primitives.color.chart.indigo-500}",
+        "$extensions": {
+          "com.nftr.resolved": "#6366F1"
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{primitives.color.chart.blue-400}",
+        "$extensions": {
+          "com.nftr.resolved": "#60A5FA"
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{primitives.color.chart.slate-400}",
+        "$extensions": {
+          "com.nftr.resolved": "#94A3B8"
+        }
+      }
+    },
+    "effect": {
+      "focus-halo": {
+        "$type": "color",
+        "$value": "{primitives.color.alpha.focus-purple-22}",
+        "$extensions": {
+          "com.nftr.resolved": "rgba(124, 57, 237, 0.22)"
+        }
+      },
+      "focus-halo-destructive": {
+        "$type": "color",
+        "$value": "{primitives.color.alpha.focus-red-20}",
+        "$extensions": {
+          "com.nftr.resolved": "rgba(239, 48, 97, 0.2)"
+        }
+      },
+      "shadow-lg": {
+        "$type": "color",
+        "$value": "{primitives.color.alpha.shadow-lg}",
+        "$extensions": {
+          "com.nftr.resolved": "rgba(15, 23, 42, 0.1)"
+        }
+      },
+      "shadow-md": {
+        "$type": "color",
+        "$value": "{primitives.color.alpha.shadow-md}",
+        "$extensions": {
+          "com.nftr.resolved": "rgba(15, 23, 42, 0.08)"
+        }
+      },
+      "shadow-sm": {
+        "$type": "color",
+        "$value": "{primitives.color.alpha.shadow-sm}",
+        "$extensions": {
+          "com.nftr.resolved": "rgba(15, 23, 42, 0.06)"
+        }
+      },
+      "shadow-xl": {
+        "$type": "color",
+        "$value": "{primitives.color.alpha.shadow-xl}",
+        "$extensions": {
+          "com.nftr.resolved": "rgba(15, 23, 42, 0.12)"
+        }
+      },
+      "shadow-xs": {
+        "$type": "color",
+        "$value": "{primitives.color.alpha.shadow-xs}",
+        "$extensions": {
+          "com.nftr.resolved": "rgba(15, 23, 42, 0.04)"
+        }
+      }
+    },
+    "sidebar": {
+      "bg": {
+        "$type": "color",
+        "$value": "{primitives.color.gray.light-1}",
+        "$extensions": {
+          "com.nftr.resolved": "#FAFAFA"
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{primitives.color.gray.border-subtle}",
+        "$extensions": {
+          "com.nftr.resolved": "#F0F0F0"
+        }
+      },
+      "item-active": {
+        "$type": "color",
+        "$value": "{primitives.color.gray.light-2}",
+        "$extensions": {
+          "com.nftr.resolved": "#F2F2F2"
+        }
+      },
+      "item-active-text": {
+        "$type": "color",
+        "$value": "{primitives.color.neutral.ink-strong}",
+        "$extensions": {
+          "com.nftr.resolved": "#0F0F0F"
+        }
+      },
+      "item-hover": {
+        "$type": "color",
+        "$value": "{primitives.color.gray.light-2}",
+        "$extensions": {
+          "com.nftr.resolved": "#F2F2F2"
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{primitives.color.neutral.dark}",
+        "$extensions": {
+          "com.nftr.resolved": "#333333"
+        }
+      },
+      "text-muted": {
+        "$type": "color",
+        "$value": "{primitives.color.neutral.light}",
+        "$extensions": {
+          "com.nftr.resolved": "#757575"
+        }
+      }
+    },
+    "status": {
+      "critical": {
+        "$type": "color",
+        "$value": "{primitives.color.red.base}",
+        "$extensions": {
+          "com.nftr.resolved": "#EF3061"
+        }
+      },
+      "critical-subtle": {
+        "$type": "color",
+        "$value": "{primitives.color.red.light-2}",
+        "$extensions": {
+          "com.nftr.resolved": "#FFDCE5"
+        }
+      },
+      "positive": {
+        "$type": "color",
+        "$value": "{primitives.color.green.bright}",
+        "$extensions": {
+          "com.nftr.resolved": "#20C933"
+        }
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{primitives.color.yellow.bright}",
+        "$extensions": {
+          "com.nftr.resolved": "#FCB400"
+        }
+      },
+      "warning-subtle": {
+        "$type": "color",
+        "$value": "{primitives.color.yellow.light-2}",
+        "$extensions": {
+          "com.nftr.resolved": "#FFEAB6"
+        }
+      }
+    },
+    "surface": {
+      "canvas": {
+        "$type": "color",
+        "$value": "{primitives.color.neutral.white}",
+        "$extensions": {
+          "com.nftr.resolved": "#FFFFFF"
+        }
+      },
+      "control": {
+        "$type": "color",
+        "$value": "{primitives.color.gray.light-2}",
+        "$extensions": {
+          "com.nftr.resolved": "#F2F2F2"
+        }
+      },
+      "control-hover": {
+        "$type": "color",
+        "$value": "{primitives.color.gray.light-3}",
+        "$extensions": {
+          "com.nftr.resolved": "#E8E8E8"
+        }
+      },
+      "elevated": {
+        "$type": "color",
+        "$value": "{primitives.color.neutral.white}",
+        "$extensions": {
+          "com.nftr.resolved": "#FFFFFF"
+        }
+      },
+      "flat": {
+        "$type": "color",
+        "$value": "{primitives.color.gray.light-1}",
+        "$extensions": {
+          "com.nftr.resolved": "#FAFAFA"
+        }
+      },
+      "glass": {
+        "$type": "color",
+        "$value": "{primitives.color.alpha.white-72}",
+        "$extensions": {
+          "com.nftr.resolved": "rgba(255, 255, 255, 0.72)"
+        }
+      },
+      "linked-record": {
+        "$type": "color",
+        "$value": "{primitives.color.blue.linked-record}",
+        "$extensions": {
+          "com.nftr.resolved": "#E9EEF9"
+        }
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "{primitives.color.alpha.scrim-40}",
+        "$extensions": {
+          "com.nftr.resolved": "rgba(15, 23, 42, 0.4)"
+        }
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{primitives.color.gray.light-1}",
+        "$extensions": {
+          "com.nftr.resolved": "#FAFAFA"
+        }
+      }
+    },
+    "text": {
+      "control": {
+        "$type": "color",
+        "$value": "{primitives.color.neutral.control}",
+        "$extensions": {
+          "com.nftr.resolved": "#424242"
+        }
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{primitives.color.neutral.white}",
+        "$extensions": {
+          "com.nftr.resolved": "#FFFFFF"
+        }
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{primitives.color.neutral.ink-muted}",
+        "$extensions": {
+          "com.nftr.resolved": "#898989"
+        }
+      },
+      "primary": {
+        "$type": "color",
+        "$value": "{primitives.color.neutral.dark}",
+        "$extensions": {
+          "com.nftr.resolved": "#333333"
+        }
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{primitives.color.neutral.light}",
+        "$extensions": {
+          "com.nftr.resolved": "#757575"
+        }
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{primitives.color.neutral.ink-strong}",
+        "$extensions": {
+          "com.nftr.resolved": "#0F0F0F"
+        }
+      }
+    }
+  }
+}
