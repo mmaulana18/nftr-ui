@@ -15,13 +15,12 @@ export function DemoStage({
   children,
   ...props
 }: DemoStageProps) {
-  const { density, surface, strokeEnabled } = useNftr();
+  const { density, surface } = useNftr();
 
   return (
     <div
       data-density={density}
       data-demo-surface={surface}
-      data-demo-stroke={strokeEnabled ? 'on' : 'off'}
       className={cn('nftr-demo-stage', className)}
       {...props}
     >

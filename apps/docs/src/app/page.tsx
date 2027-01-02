@@ -30,7 +30,7 @@ import { cn } from '@/lib/utils';
 type StageTab = 'pulsegrid' | 'controls' | 'tokens';
 
 export default function LandingPage() {
-  const { density, surface, strokeEnabled, strokeLabel } = useNftr();
+  const { density, surface, setSurface, strokeLabel } = useNftr();
   const [stageTab, setStageTab] = React.useState<StageTab>('pulsegrid');
   const [deployCount, setDeployCount] = React.useState(0);
   const [autoScale, setAutoScale] = React.useState(true);
@@ -277,7 +277,7 @@ export default function LandingPage() {
                   </div>
 
                   <PillBadge tone="purple" showDot>
-                    {density} · {surface} · stroke {strokeEnabled ? 'on' : 'off'}
+                    {density} · {surface} look
                   </PillBadge>
                 </div>
 
@@ -311,34 +311,54 @@ export default function LandingPage() {
 
             {stageTab === 'tokens' && (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <div className="nftr-surface-flat rounded-[12px] p-5">
-                  <PillBadge tone="neutral">Look 1 · flat</PillBadge>
+                <button
+                  type="button"
+                  onClick={() => setSurface('soft')}
+                  className={cn(
+                    'nftr-surface-flat cursor-pointer rounded-[12px] p-5 text-left transition-all',
+                    surface === 'soft' && 'ring-2 ring-[var(--nftr-brand-primary)]'
+                  )}
+                >
+                  <PillBadge tone="neutral">Look 1 · Soft</PillBadge>
                   <h3 className="mt-3 text-[15px] font-medium text-[var(--nftr-text-strong)]">
-                    Flat Hairline Surface
+                    Soft Fill-Driven Surface
                   </h3>
                   <p className="mt-1.5 text-[13px] text-[var(--nftr-text-secondary)]">
-                    <code>--nftr-surface-flat</code> + <code>--nftr-border-subtle</code> for calm
-                    sections and sidebars.
+                    Zero component strokes—inputs and controls step cleanly in tonal fill contrast.
                   </p>
-                </div>
-                <div className="nftr-surface-elevated rounded-[12px] p-5">
-                  <PillBadge tone="purple">Look 2 · elevated</PillBadge>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSurface('crisp')}
+                  className={cn(
+                    'nftr-surface-elevated cursor-pointer rounded-[12px] p-5 text-left transition-all',
+                    surface === 'crisp' && 'ring-2 ring-[var(--nftr-brand-primary)]'
+                  )}
+                >
+                  <PillBadge tone="purple">Look 2 · Crisp</PillBadge>
                   <h3 className="mt-3 text-[15px] font-medium text-[var(--nftr-text-strong)]">
-                    Elevated Soft Surface
+                    Crisp Stroke Surface
                   </h3>
                   <p className="mt-1.5 text-[13px] text-[var(--nftr-text-secondary)]">
-                    <code>--nftr-effect-card-elevated-soft</code> with soft layered elevation.
+                    1px hairline borders paired with soft layered elevation and tactile buttons.
                   </p>
-                </div>
-                <div className="nftr-surface-glass rounded-[12px] p-5">
-                  <PillBadge tone="blue">Look 3 · glass</PillBadge>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSurface('glass')}
+                  className={cn(
+                    'nftr-surface-glass cursor-pointer rounded-[12px] p-5 text-left transition-all',
+                    surface === 'glass' && 'ring-2 ring-[var(--nftr-brand-primary)]'
+                  )}
+                >
+                  <PillBadge tone="blue">Look 3 · Glass</PillBadge>
                   <h3 className="mt-3 text-[15px] font-medium text-[var(--nftr-text-strong)]">
-                    Glass Translucent Surface
+                    Glass Frosted Surface
                   </h3>
                   <p className="mt-1.5 text-[13px] text-[var(--nftr-text-secondary)]">
-                    <code>backdrop-filter: blur(16px)</code> with crisp inner top highlight.
+                    <code>blur(24px) saturate(1.6)</code> with 92% lit top rim over gradient stages.
                   </p>
-                </div>
+                </button>
               </div>
             )}
           </DemoStage>
@@ -366,8 +386,8 @@ export default function LandingPage() {
             {
               icon: GlobeIcon,
               badge: '3 Official Looks',
-              title: 'Flat, Elevated & Glass',
-              desc: 'Soft hairline borders, subtle tactile button depth, and translucent glass surfaces bound to 541 tokens.'
+              title: 'Soft, Crisp & Glass',
+              desc: 'Switch seamlessly between fill-driven Soft, hairline Crisp, and 24px frosted Glass looks.'
             },
             {
               icon: CommandIcon,

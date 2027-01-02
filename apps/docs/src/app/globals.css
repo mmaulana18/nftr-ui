@@ -22,61 +22,440 @@
 }
 
 /* ==========================================================================
-   NFTR Demo Stage Overrides (Scoped ONLY to component demo boxes)
-   - Density: data-density="tight|normal|relaxed" on .nftr-demo-stage
-   - Surface: data-demo-surface="flat|elevated|glass"
-   - Stroke:  data-demo-stroke="on|off"
+   NFTR Demo Stage Looks: Soft | Crisp | Glass
+   Scoped strictly to .nftr-demo-stage preview containers:
+   - Soft:  Fill-driven, zero component strokes, stepped surface contrast
+   - Crisp: 1px hairline strokes with subtle tactile elevation (default)
+   - Glass: Translucent frosted glass (24px blur + 1.6 saturate) over gradient
    ========================================================================== */
 
 .nftr-demo-stage {
   position: relative;
-  transition: background-color 180ms ease;
+  transition: background-color 200ms ease, background-image 200ms ease;
 }
 
-/* Flat Surface Look inside Demo Stage */
-.nftr-demo-stage[data-demo-surface="flat"] .nftr-surface-elevated,
-.nftr-demo-stage[data-demo-surface="flat"] .nftr-surface-glass,
-.nftr-demo-stage[data-demo-surface="flat"] .nftr-demo-surface-target {
-  background: var(--nftr-surface-flat) !important;
+/* --------------------------------------------------------------------------
+   1. CRISP LOOK (Stroke-Driven + Soft Tactile Elevation)
+   -------------------------------------------------------------------------- */
+.nftr-demo-stage[data-demo-surface="crisp"] .nftr-demo-surface-target {
+  background: var(--nftr-surface-elevated);
+  border-color: var(--nftr-border-default);
+  box-shadow: var(--nftr-effect-card-elevated-soft);
+}
+
+/* --------------------------------------------------------------------------
+   2. SOFT LOOK (Fill-Driven, Borderless, Stepped Surface Contrast)
+   -------------------------------------------------------------------------- */
+.nftr-demo-stage[data-demo-surface="soft"] {
+  background-color: #ECECEF !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  --nftr-border-default: transparent;
+  --nftr-border-subtle: transparent;
+  --nftr-sidebar-border: transparent;
+}
+
+.dark .nftr-demo-stage[data-demo-surface="soft"] {
+  background-color: #121216 !important;
+  --nftr-border-default: transparent;
+  --nftr-border-subtle: transparent;
+  --nftr-sidebar-border: transparent;
+}
+
+/* Keep structural lines (Separator, Chart grid lines, Data Table row dividers) softly visible in Soft mode */
+.nftr-demo-stage[data-demo-surface="soft"] [data-nftr-component="separator"] {
+  background-color: rgba(15, 15, 20, 0.08) !important;
+  border-color: rgba(15, 15, 20, 0.08) !important;
+}
+.dark .nftr-demo-stage[data-demo-surface="soft"] [data-nftr-component="separator"] {
+  background-color: rgba(255, 255, 255, 0.09) !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+}
+.nftr-demo-stage[data-demo-surface="soft"] svg line {
+  stroke: rgba(15, 15, 20, 0.07) !important;
+}
+.dark .nftr-demo-stage[data-demo-surface="soft"] svg line {
+  stroke: rgba(255, 255, 255, 0.08) !important;
+}
+.nftr-demo-stage[data-demo-surface="soft"] [data-nftr-component="table-row"] {
+  border-color: rgba(15, 15, 20, 0.06) !important;
+}
+.dark .nftr-demo-stage[data-demo-surface="soft"] [data-nftr-component="table-row"] {
+  border-color: rgba(255, 255, 255, 0.07) !important;
+}
+
+/* Primary Cards & Containers in Soft mode: crisp solid surface, 0 stroke, 0 shadow */
+.nftr-demo-stage[data-demo-surface="soft"] :is(
+  .nftr-demo-surface-target,
+  .nftr-surface-elevated,
+  .nftr-surface-flat,
+  .nftr-surface-glass,
+  [data-nftr-component="card"],
+  [data-nftr-component="kpi-card"],
+  [data-nftr-component="onboarding-auth-card"],
+  [data-nftr-component="app-integration-card"],
+  [data-nftr-component="info-member-tile"],
+  [data-nftr-component="data-table"],
+  [data-nftr-component="command"],
+  [data-nftr-component="calendar"],
+  [data-nftr-component="accordion"],
+  [data-nftr-component="collapsible"]
+) {
+  background: #FFFFFF !important;
+  border-color: transparent !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
-/* Elevated Surface Look inside Demo Stage */
-.nftr-demo-stage[data-demo-surface="elevated"] .nftr-demo-surface-target {
-  background: var(--nftr-surface-elevated);
-  box-shadow: var(--nftr-effect-card-elevated-soft);
-}
-
-/* Glass Surface Look inside Demo Stage: subtle ambient mesh so frosted blur pops */
-.nftr-demo-stage[data-demo-surface="glass"] {
-  background-image:
-    radial-gradient(circle at 18% 24%, color-mix(in srgb, var(--nftr-brand-primary) 18%, transparent), transparent 46%),
-    radial-gradient(circle at 82% 76%, color-mix(in srgb, var(--nftr-chart-4) 20%, transparent), transparent 48%),
-    radial-gradient(circle at 52% 48%, color-mix(in srgb, var(--nftr-chart-2) 14%, transparent), transparent 55%) !important;
-}
-
-.nftr-demo-stage[data-demo-surface="glass"] .nftr-surface-elevated,
-.nftr-demo-stage[data-demo-surface="glass"] .nftr-surface-flat,
-.nftr-demo-stage[data-demo-surface="glass"] .nftr-demo-surface-target {
-  background: var(--nftr-surface-glass) !important;
-  border-color: var(--nftr-border-glass) !important;
-  box-shadow: var(--nftr-effect-glass-surface) !important;
-  backdrop-filter: blur(16px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
-}
-
-/* Stroke Off Mode inside Demo Stage: removes 1px component strokes/borders cleanly */
-.nftr-demo-stage[data-demo-stroke="off"] {
-  --nftr-border-default: transparent;
-  --nftr-border-subtle: transparent;
-  --nftr-border-strong: transparent;
-  --nftr-border-glass: transparent;
-  --nftr-sidebar-border: transparent;
-}
-
-.nftr-demo-stage[data-demo-stroke="off"] * {
+.dark .nftr-demo-stage[data-demo-surface="soft"] :is(
+  .nftr-demo-surface-target,
+  .nftr-surface-elevated,
+  .nftr-surface-flat,
+  .nftr-surface-glass,
+  [data-nftr-component="card"],
+  [data-nftr-component="kpi-card"],
+  [data-nftr-component="onboarding-auth-card"],
+  [data-nftr-component="app-integration-card"],
+  [data-nftr-component="info-member-tile"],
+  [data-nftr-component="data-table"],
+  [data-nftr-component="command"],
+  [data-nftr-component="calendar"],
+  [data-nftr-component="accordion"],
+  [data-nftr-component="collapsible"]
+) {
+  background: #202027 !important;
   border-color: transparent !important;
-  outline-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Remove outer borders on Alerts, Toasts, Segmented Tracks & Button Groups in Soft mode */
+.nftr-demo-stage[data-demo-surface="soft"] :is(
+  [data-nftr-component="alert"],
+  [data-nftr-component="toast"],
+  [data-nftr-component="button-group"],
+  [data-nftr-component="button-group"] button,
+  [data-nftr-component="pagination"] button
+) {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Case A: Controls sitting DIRECTLY on the grey Soft stage (e.g. /components catalog mini-stages)
+   take pure white (Light) / lifted charcoal (Dark) so they pop against #ECECEF */
+.nftr-demo-stage[data-demo-surface="soft"] :is(
+  [data-nftr-component="textarea"] textarea,
+  [data-nftr-component="input-field"],
+  [data-nftr-component="select"],
+  [data-nftr-component="input-group"],
+  [data-nftr-component="input-otp"] input,
+  [data-nftr-component="combobox"] > button[role="combobox"],
+  [data-nftr-component="date-picker"] > button,
+  [data-nftr-component="button"].border,
+  [data-nftr-component="icon-button"].border,
+  [data-nftr-component="toggle"][data-state="off"],
+  [data-nftr-component="pill-badge"],
+  [data-nftr-component="checkbox"] button[aria-checked="false"],
+  [data-nftr-component="radio"] button[role="radio"][aria-checked="false"] > span:first-child,
+  [data-nftr-component="radio"] button[role="radio"].border,
+  [data-nftr-component="kbd"]
+) {
+  background-color: #FFFFFF !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.dark .nftr-demo-stage[data-demo-surface="soft"] :is(
+  [data-nftr-component="textarea"] textarea,
+  [data-nftr-component="input-field"],
+  [data-nftr-component="select"],
+  [data-nftr-component="input-group"],
+  [data-nftr-component="input-otp"] input,
+  [data-nftr-component="combobox"] > button[role="combobox"],
+  [data-nftr-component="date-picker"] > button,
+  [data-nftr-component="button"].border,
+  [data-nftr-component="icon-button"].border,
+  [data-nftr-component="toggle"][data-state="off"],
+  [data-nftr-component="pill-badge"],
+  [data-nftr-component="checkbox"] button[aria-checked="false"],
+  [data-nftr-component="radio"] button[role="radio"][aria-checked="false"] > span:first-child,
+  [data-nftr-component="radio"] button[role="radio"].border,
+  [data-nftr-component="kbd"]
+) {
+  background-color: #26262F !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Case B: Controls INSIDE a white Card / Container step 1 shade deeper (#F1F1F4 / #2E2E38)
+   so input wells, textareas, selects, and secondary buttons are unmistakably visible without strokes! */
+.nftr-demo-stage[data-demo-surface="soft"] :is(
+  .nftr-demo-surface-target,
+  .nftr-surface-elevated,
+  .nftr-surface-flat,
+  .nftr-surface-glass,
+  [data-nftr-component="card"],
+  [data-nftr-component="onboarding-auth-card"],
+  [data-nftr-component="app-integration-card"],
+  [data-nftr-component="data-table"],
+  [data-nftr-component="command"],
+  [data-nftr-component="dialog"],
+  [data-nftr-component="drawer"],
+  [data-nftr-component="sheet"],
+  [data-nftr-component="popover"]
+) :is(
+  [data-nftr-component="textarea"] textarea,
+  [data-nftr-component="input-field"],
+  [data-nftr-component="select"],
+  [data-nftr-component="input-group"],
+  [data-nftr-component="input-otp"] input,
+  [data-nftr-component="combobox"] > button[role="combobox"],
+  [data-nftr-component="date-picker"] > button,
+  [data-nftr-component="button"].border,
+  [data-nftr-component="icon-button"].border,
+  [data-nftr-component="toggle"][data-state="off"],
+  [data-nftr-component="pill-badge"],
+  [data-nftr-component="checkbox"] button[aria-checked="false"],
+  [data-nftr-component="radio"] button[role="radio"][aria-checked="false"] > span:first-child,
+  [data-nftr-component="radio"] button[role="radio"].border,
+  [data-nftr-component="pagination"] button,
+  [data-nftr-component="kbd"]
+) {
+  background-color: #F1F1F4 !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.dark .nftr-demo-stage[data-demo-surface="soft"] :is(
+  .nftr-demo-surface-target,
+  .nftr-surface-elevated,
+  .nftr-surface-flat,
+  .nftr-surface-glass,
+  [data-nftr-component="card"],
+  [data-nftr-component="onboarding-auth-card"],
+  [data-nftr-component="app-integration-card"],
+  [data-nftr-component="data-table"],
+  [data-nftr-component="command"],
+  [data-nftr-component="dialog"],
+  [data-nftr-component="drawer"],
+  [data-nftr-component="sheet"],
+  [data-nftr-component="popover"]
+) :is(
+  [data-nftr-component="textarea"] textarea,
+  [data-nftr-component="input-field"],
+  [data-nftr-component="select"],
+  [data-nftr-component="input-group"],
+  [data-nftr-component="input-otp"] input,
+  [data-nftr-component="combobox"] > button[role="combobox"],
+  [data-nftr-component="date-picker"] > button,
+  [data-nftr-component="button"].border,
+  [data-nftr-component="icon-button"].border,
+  [data-nftr-component="toggle"][data-state="off"],
+  [data-nftr-component="pill-badge"],
+  [data-nftr-component="checkbox"] button[aria-checked="false"],
+  [data-nftr-component="radio"] button[role="radio"][aria-checked="false"] > span:first-child,
+  [data-nftr-component="radio"] button[role="radio"].border,
+  [data-nftr-component="pagination"] button,
+  [data-nftr-component="kbd"]
+) {
+  background-color: #2E2E38 !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* InputGroup prefix/suffix/action inside Soft mode: subtle tonal step without border lines */
+.nftr-demo-stage[data-demo-surface="soft"] [data-nftr-component="input-group"] > :is(span, button) {
+  background-color: rgba(15, 15, 20, 0.045) !important;
+  border-color: transparent !important;
+}
+
+.dark .nftr-demo-stage[data-demo-surface="soft"] [data-nftr-component="input-group"] > :is(span, button) {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  border-color: transparent !important;
+}
+
+/* Hover feedback on borderless Soft buttons & triggers */
+.nftr-demo-stage[data-demo-surface="soft"] :is(
+  [data-nftr-component="button"].border:hover,
+  [data-nftr-component="icon-button"].border:hover,
+  [data-nftr-component="combobox"] > button[role="combobox"]:hover,
+  [data-nftr-component="date-picker"] > button:hover
+) {
+  background-color: #E6E6EC !important;
+}
+
+.dark .nftr-demo-stage[data-demo-surface="soft"] :is(
+  [data-nftr-component="button"].border:hover,
+  [data-nftr-component="icon-button"].border:hover,
+  [data-nftr-component="combobox"] > button[role="combobox"]:hover,
+  [data-nftr-component="date-picker"] > button:hover
+) {
+  background-color: #383844 !important;
+}
+
+/* Preserve clear focus ring on Soft inputs and controls when active */
+.nftr-demo-stage[data-demo-surface="soft"] :is(
+  [data-nftr-component="textarea"] textarea:focus,
+  [data-nftr-component="input-field"]:focus-within,
+  [data-nftr-component="select"]:focus-within,
+  [data-nftr-component="input-group"]:focus-within,
+  [data-nftr-component="input-otp"] input:focus,
+  [data-nftr-component="combobox"] > button[role="combobox"]:focus-visible,
+  [data-nftr-component="button"].border:focus-visible,
+  [data-nftr-component="icon-button"].border:focus-visible
+) {
+  box-shadow: var(--nftr-effect-macos-focus-ring) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. GLASS LOOK (24px Frosted Blur + 1.6 Saturate over Atmospheric Gradient)
+   -------------------------------------------------------------------------- */
+.nftr-demo-stage[data-demo-surface="glass"] {
+  background-color: #DCE0F7 !important;
+  background-image:
+    radial-gradient(70% 55% at 85% 100%, rgba(255, 214, 190, 0.86), transparent),
+    radial-gradient(60% 55% at 12% 15%, rgba(167, 139, 250, 0.36), transparent),
+    linear-gradient(180deg, #C7D5F8 0%, #DDD8F6 42%, #F1DDE9 74%, #FBE6DC 100%) !important;
+}
+
+.dark .nftr-demo-stage[data-demo-surface="glass"] {
+  background-color: #131526 !important;
+  background-image:
+    radial-gradient(72% 58% at 85% 100%, rgba(124, 57, 237, 0.38), transparent),
+    radial-gradient(60% 50% at 15% 10%, rgba(59, 130, 246, 0.26), transparent),
+    linear-gradient(180deg, #131629 0%, #1C1632 50%, #12121C 100%) !important;
+}
+
+/* Primary Glass Cards: 68% translucent fill + 24px blur + 92% lit top rim + 28px soft shadow */
+.nftr-demo-stage[data-demo-surface="glass"] :is(
+  .nftr-demo-surface-target,
+  .nftr-surface-elevated,
+  .nftr-surface-flat,
+  .nftr-surface-glass,
+  [data-nftr-component="card"],
+  [data-nftr-component="kpi-card"],
+  [data-nftr-component="onboarding-auth-card"],
+  [data-nftr-component="app-integration-card"],
+  [data-nftr-component="info-member-tile"],
+  [data-nftr-component="data-table"],
+  [data-nftr-component="command"],
+  [data-nftr-component="calendar"],
+  [data-nftr-component="accordion"],
+  [data-nftr-component="collapsible"]
+) {
+  background: rgba(255, 255, 255, 0.68) !important;
+  border-color: transparent !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    0 0 0 1px rgba(24, 24, 27, 0.07),
+    0 2px 4px rgba(0, 0, 0, 0.04),
+    0 12px 28px -8px rgba(15, 23, 42, 0.14) !important;
+  backdrop-filter: blur(24px) saturate(1.6) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.6) !important;
+}
+
+.dark .nftr-demo-stage[data-demo-surface="glass"] :is(
+  .nftr-demo-surface-target,
+  .nftr-surface-elevated,
+  .nftr-surface-flat,
+  .nftr-surface-glass,
+  [data-nftr-component="card"],
+  [data-nftr-component="kpi-card"],
+  [data-nftr-component="onboarding-auth-card"],
+  [data-nftr-component="app-integration-card"],
+  [data-nftr-component="info-member-tile"],
+  [data-nftr-component="data-table"],
+  [data-nftr-component="command"],
+  [data-nftr-component="calendar"],
+  [data-nftr-component="accordion"],
+  [data-nftr-component="collapsible"]
+) {
+  background: rgba(34, 34, 44, 0.62) !important;
+  border-color: transparent !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.09),
+    0 0 0 1px rgba(0, 0, 0, 0.34),
+    0 14px 34px -8px rgba(0, 0, 0, 0.50) !important;
+  backdrop-filter: blur(24px) saturate(1.6) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.6) !important;
+}
+
+/* Lift Glass card z-index while holding an open menu/combobox so popovers never clip */
+.nftr-demo-stage[data-demo-surface="glass"] :is(
+  .nftr-demo-surface-target,
+  .nftr-surface-elevated,
+  [data-nftr-component="card"]
+):has([aria-expanded="true"]) {
+  z-index: 30;
+}
+
+/* Controls, Inputs, Textareas, Selects, Secondary Buttons & Badges inside Glass mode */
+.nftr-demo-stage[data-demo-surface="glass"] :is(
+  [data-nftr-component="textarea"] textarea,
+  [data-nftr-component="input-field"],
+  [data-nftr-component="select"],
+  [data-nftr-component="input-group"],
+  [data-nftr-component="input-otp"] input,
+  [data-nftr-component="combobox"] > button[role="combobox"],
+  [data-nftr-component="date-picker"] > button,
+  [data-nftr-component="button"].border,
+  [data-nftr-component="icon-button"].border,
+  [data-nftr-component="toggle"][data-state="off"],
+  [data-nftr-component="pill-badge"],
+  [data-nftr-component="checkbox"] button[aria-checked="false"],
+  [data-nftr-component="radio"] button[role="radio"][aria-checked="false"] > span:first-child,
+  [data-nftr-component="radio"] button[role="radio"].border
+) {
+  background: rgba(255, 255, 255, 0.56) !important;
+  border-color: rgba(24, 24, 27, 0.09) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    0 1px 2px rgba(15, 23, 42, 0.04) !important;
+}
+
+.dark .nftr-demo-stage[data-demo-surface="glass"] :is(
+  [data-nftr-component="textarea"] textarea,
+  [data-nftr-component="input-field"],
+  [data-nftr-component="select"],
+  [data-nftr-component="input-group"],
+  [data-nftr-component="input-otp"] input,
+  [data-nftr-component="combobox"] > button[role="combobox"],
+  [data-nftr-component="date-picker"] > button,
+  [data-nftr-component="toggle"][data-state="off"],
+  [data-nftr-component="pill-badge"],
+  [data-nftr-component="checkbox"] button[aria-checked="false"],
+  [data-nftr-component="radio"] button[role="radio"][aria-checked="false"] > span:first-child,
+  [data-nftr-component="radio"] button[role="radio"].border
+) {
+  background: rgba(255, 255, 255, 0.065) !important;
+  border-color: rgba(255, 255, 255, 0.11) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+}
+
+/* Signature Dark Glass Secondary Buttons: clear translucent gradient with lit top rim */
+.dark .nftr-demo-stage[data-demo-surface="glass"] :is(
+  [data-nftr-component="button"].border,
+  [data-nftr-component="icon-button"].border
+) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%) !important;
+  border-color: transparent !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(10px) saturate(1.6) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(1.6) !important;
+}
+
+/* Preserve focus ring on Glass inputs when focused */
+.nftr-demo-stage[data-demo-surface="glass"] :is(
+  [data-nftr-component="textarea"] textarea:focus,
+  [data-nftr-component="input-field"]:focus-within,
+  [data-nftr-component="select"]:focus-within,
+  [data-nftr-component="input-group"]:focus-within,
+  [data-nftr-component="input-otp"] input:focus
+) {
+  border-color: var(--nftr-border-focus) !important;
+  box-shadow: var(--nftr-effect-macos-focus-ring) !important;
 }

@@ -391,10 +391,10 @@ css.push(`}`);
 css.push('');
 css.push(`.nftr-surface-glass {`);
 css.push(`  background-color: var(--nftr-surface-glass);`);
-css.push(`  border: 1px solid var(--nftr-border-glass);`);
-css.push(`  box-shadow: var(--nftr-effect-glass-surface);`);
-css.push(`  backdrop-filter: var(--nftr-blur-glass-surface, blur(16px));`);
-css.push(`  -webkit-backdrop-filter: var(--nftr-blur-glass-surface, blur(16px));`);
+css.push(`  border: 1px solid transparent;`);
+css.push(`  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 1px var(--nftr-border-glass), 0 0 0 1px rgba(24, 24, 27, 0.07), 0 10px 28px -8px rgba(15, 23, 42, 0.14);`);
+css.push(`  backdrop-filter: blur(24px) saturate(1.6);`);
+css.push(`  -webkit-backdrop-filter: blur(24px) saturate(1.6);`);
 css.push(`}`);
 css.push('');
 

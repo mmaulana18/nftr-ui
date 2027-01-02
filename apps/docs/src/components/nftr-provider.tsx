@@ -3,7 +3,7 @@
 import * as React from 'react';
 
 export type NftrDensity = 'tight' | 'normal' | 'relaxed';
-export type NftrSurface = 'flat' | 'elevated' | 'glass';
+export type NftrSurface = 'soft' | 'crisp' | 'glass';
 export type NftrTheme = 'light' | 'dark';
 
 interface NftrContextValue {
@@ -11,9 +11,6 @@ interface NftrContextValue {
   setDensity: (d: NftrDensity) => void;
   surface: NftrSurface;
   setSurface: (s: NftrSurface) => void;
-  strokeEnabled: boolean;
-  setStrokeEnabled: (enabled: boolean) => void;
-  toggleStroke: () => void;
   theme: NftrTheme;
   setTheme: (t: NftrTheme) => void;
   toggleTheme: () => void;
@@ -30,13 +27,12 @@ const STROKE_MAP: Record<NftrDensity, string> = {
 
 export function NftrProvider({ children }: { children: React.ReactNode }) {
   const [density, setDensity] = React.useState<NftrDensity>('relaxed');
-  const [surface, setSurface] = React.useState<NftrSurface>('elevated');
-  const [strokeEnabled, setStrokeEnabled] = React.useState<boolean>(true);
+  const [surface, setSurface] = React.useState<NftrSurface>('crisp');
   const [theme, setTheme] = React.useState<NftrTheme>('light');
 
   // Lock the main website shell permanently to "relaxed" density.
-  // Only theme (light/dark) changes on <html>; demo density, surface, and stroke
-  // are scoped strictly inside <DemoStage> preview boxes.
+  // Only theme (light/dark) changes on <html>; demo density and surface look
+  // (Soft | Crisp | Glass) are scoped strictly inside <DemoStage> preview boxes.
   React.useEffect(() => {
     const root = document.documentElement;
     root.setAttribute('data-density', 'relaxed');
@@ -48,25 +44,18 @@ export function NftrProvider({ children }: { children: React.ReactNode }) {
     setTheme(prev => (prev === 'light' ? 'dark' : 'light'));
   }, []);
 
-  const toggleStroke = React.useCallback(() => {
-    setStrokeEnabled(prev => !prev);
-  }, []);
-
   const value = React.useMemo<NftrContextValue>(
     () => ({
       density,
       setDensity,
       surface,
       setSurface,
-      strokeEnabled,
-      setStrokeEnabled,
-      toggleStroke,
       theme,
       setTheme,
       toggleTheme,
       strokeLabel: STROKE_MAP[density]
     }),
-    [density, surface, strokeEnabled, toggleStroke, theme, toggleTheme]
+    [density, surface, theme, toggleTheme]
   );
 
   return <NftrContext.Provider value={value}>{children}</NftrContext.Provider>;

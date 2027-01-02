@@ -111,10 +111,22 @@ export function ComponentDocView({ slug }: { slug: string }) {
           </div>
 
           {sandboxTab === 'preview' && (
-            <DemoStage className="flex min-h-[240px] items-center justify-center bg-[var(--nftr-surface-canvas)] px-6 py-10 sm:px-8">
-              <div className="nftr-demo-surface-target flex w-full max-w-[780px] items-center justify-center rounded-[14px] border border-[var(--nftr-border-default)] px-6 py-8 transition-all">
-                {doc.renderPreview(density)}
-              </div>
+            <DemoStage className="flex min-h-[260px] items-center justify-center bg-[var(--nftr-surface-canvas)] px-6 py-10 sm:px-10">
+              {doc.category === 'Pro Tables & Charts' && doc.slug !== 'progress-meters' ? (
+                <div className="flex w-full max-w-[780px] items-center justify-center">
+                  {doc.renderPreview(density)}
+                </div>
+              ) : ['card', 'kpi-card', 'onboarding-auth-card', 'app-integration-card'].includes(
+                  doc.slug
+                ) ? (
+                <div className="flex w-full max-w-[780px] items-center justify-center">
+                  {doc.renderPreview(density)}
+                </div>
+              ) : (
+                <div className="nftr-demo-surface-target flex w-full max-w-[780px] items-center justify-center rounded-[16px] border border-[var(--nftr-border-default)] px-6 py-9 transition-all sm:px-10">
+                  {doc.renderPreview(density)}
+                </div>
+              )}
             </DemoStage>
           )}
 
