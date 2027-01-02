@@ -9,201 +9,233 @@ import {
   CheckIcon,
   CommandIcon,
   Edit2Icon,
-  FilterIcon,
   GlobeIcon,
   HomeIcon,
   KeyIcon,
   LayoutGridIcon,
-  LoaderIcon,
-  MinusIcon,
-  SearchIcon,
+  MessageSquareIcon,
   SettingsIcon,
   SparklesIcon,
   UserIcon,
   ZapIcon
 } from '@nftr/icons';
-import { Button, PillBadge } from '@/components/nftr';
+import { AppSidebar, Button, PillBadge, type AppSidebarSection } from '@/components/nftr';
 import { cn } from '@/lib/utils';
 
-interface SidebarItem {
-  label: string;
-  href: string;
-  icon: React.ComponentType<{ size?: number; className?: string }>;
-  badge?: string;
-}
-
-const SIDEBAR_GROUPS: { title: string; items: SidebarItem[] }[] = [
+const DOCS_SIDEBAR_SECTIONS: AppSidebarSection[] = [
   {
-    title: 'GETTING STARTED',
+    id: 'overview',
     items: [
-      { label: 'Introduction', href: '/', icon: HomeIcon },
-      { label: 'Installation', href: '/docs/installation', icon: CommandIcon },
-      { label: 'AI Agent & MCP', href: '/docs/mcp', icon: SparklesIcon },
-      { label: 'Core Icons (57)', href: '/icons', icon: GlobeIcon },
-      { label: 'All Components (65)', href: '/components', icon: LayoutGridIcon },
-      { label: 'PulseGrid Blocks', href: '/blocks', icon: BarChart2Icon, badge: 'Pro' },
-      { label: 'Pricing', href: '/pricing', icon: KeyIcon }
+      { id: '/', label: 'Introduction', href: '/', icon: <HomeIcon size={16} /> },
+      { id: '/docs/installation', label: 'Installation', href: '/docs/installation', icon: <CommandIcon size={16} /> },
+      { id: '/docs/mcp', label: 'AI Agent & MCP', href: '/docs/mcp', icon: <SparklesIcon size={16} /> },
+      { id: '/icons', label: 'Core Icons', href: '/icons', icon: <GlobeIcon size={16} />, badge: '57' },
+      { id: '/components', label: 'All Components', href: '/components', icon: <LayoutGridIcon size={16} />, badge: '66' }
     ]
   },
   {
-    title: 'PURE ATOMS (7)',
+    id: 'foundation',
+    title: 'Foundation',
     items: [
-      { label: 'Avatar', href: '/docs/components/avatar', icon: UserIcon, badge: '13' },
-      { label: 'Kbd', href: '/docs/components/kbd', icon: CommandIcon, badge: '3' },
-      { label: 'Label', href: '/docs/components/label', icon: CheckIcon, badge: '4' },
-      { label: 'Separator', href: '/docs/components/separator', icon: MinusIcon, badge: '3' },
-      { label: 'Skeleton', href: '/docs/components/skeleton', icon: LayoutGridIcon, badge: '4' },
-      { label: 'Slider', href: '/docs/components/slider', icon: SettingsIcon, badge: '4' },
-      { label: 'Spinner', href: '/docs/components/spinner', icon: LoaderIcon, badge: '6' }
+      {
+        id: 'group-atoms',
+        label: 'Pure Atoms',
+        icon: <UserIcon size={16} />,
+        badge: '7',
+        children: [
+          { id: '/docs/components/avatar', label: 'Avatar', href: '/docs/components/avatar', badge: '13' },
+          { id: '/docs/components/kbd', label: 'Kbd', href: '/docs/components/kbd', badge: '3' },
+          { id: '/docs/components/label', label: 'Label', href: '/docs/components/label', badge: '4' },
+          { id: '/docs/components/separator', label: 'Separator', href: '/docs/components/separator', badge: '3' },
+          { id: '/docs/components/skeleton', label: 'Skeleton', href: '/docs/components/skeleton', badge: '4' },
+          { id: '/docs/components/slider', label: 'Slider', href: '/docs/components/slider', badge: '4' },
+          { id: '/docs/components/spinner', label: 'Spinner', href: '/docs/components/spinner', badge: '6' }
+        ]
+      },
+      {
+        id: 'group-controls',
+        label: 'Core Controls',
+        icon: <ZapIcon size={16} />,
+        badge: '6',
+        children: [
+          { id: '/docs/components/button', label: 'Button', href: '/docs/components/button', badge: '75' },
+          { id: '/docs/components/icon-button', label: 'Icon Button', href: '/docs/components/icon-button', badge: '36' },
+          { id: '/docs/components/toggle', label: 'Toggle', href: '/docs/components/toggle', badge: '12' },
+          { id: '/docs/components/toggle-group', label: 'Toggle Group', href: '/docs/components/toggle-group', badge: '4' },
+          { id: '/docs/components/button-group', label: 'Button Group', href: '/docs/components/button-group', badge: '4' },
+          { id: '/docs/components/pill-badge', label: 'Pill Badge', href: '/docs/components/pill-badge', badge: '42' }
+        ]
+      },
+      {
+        id: 'group-forms',
+        label: 'Forms & Inputs',
+        icon: <Edit2Icon size={16} />,
+        badge: '9',
+        children: [
+          { id: '/docs/components/input-field', label: 'Input Field', href: '/docs/components/input-field', badge: '54' },
+          { id: '/docs/components/select', label: 'Select & Filter Pill', href: '/docs/components/select', badge: '15' },
+          { id: '/docs/components/textarea', label: 'Textarea', href: '/docs/components/textarea', badge: '21' },
+          { id: '/docs/components/checkbox', label: 'Checkbox', href: '/docs/components/checkbox', badge: '15' },
+          { id: '/docs/components/switch', label: 'Switch', href: '/docs/components/switch', badge: '18' },
+          { id: '/docs/components/radio', label: 'Radio', href: '/docs/components/radio', badge: '36' },
+          { id: '/docs/components/field', label: 'Field', href: '/docs/components/field', badge: '6' },
+          { id: '/docs/components/input-group', label: 'Input Group', href: '/docs/components/input-group', badge: '6' },
+          { id: '/docs/components/input-otp', label: 'Input OTP', href: '/docs/components/input-otp', badge: '8' }
+        ]
+      },
+      {
+        id: 'group-navigation',
+        label: 'Navigation',
+        icon: <CommandIcon size={16} />,
+        badge: '6',
+        children: [
+          { id: '/docs/components/app-sidebar', label: 'App Sidebar', href: '/docs/components/app-sidebar', badge: 'New' },
+          { id: '/docs/components/sidebar-nav-item', label: 'Sidebar Nav Item', href: '/docs/components/sidebar-nav-item', badge: '8' },
+          { id: '/docs/components/top-rail-switcher', label: 'Top Rail Switcher', href: '/docs/components/top-rail-switcher', badge: '6' },
+          { id: '/docs/components/breadcrumb', label: 'Breadcrumb', href: '/docs/components/breadcrumb', badge: '4' },
+          { id: '/docs/components/tabs', label: 'Tabs & Segmented', href: '/docs/components/tabs', badge: '8' },
+          { id: '/docs/components/pagination', label: 'Pagination', href: '/docs/components/pagination', badge: '4' }
+        ]
+      },
+      {
+        id: 'group-cards',
+        label: 'Cards & Content',
+        icon: <LayoutGridIcon size={16} />,
+        badge: '9',
+        children: [
+          { id: '/docs/components/card', label: 'Card', href: '/docs/components/card', badge: '12' },
+          { id: '/docs/components/kpi-card', label: 'KPI Card', href: '/docs/components/kpi-card', badge: '12' },
+          { id: '/docs/components/alert', label: 'Alert', href: '/docs/components/alert', badge: '12' },
+          { id: '/docs/components/app-integration-card', label: 'Integration Card', href: '/docs/components/app-integration-card', badge: '4' },
+          { id: '/docs/components/info-member-tile', label: 'Info & Member Tile', href: '/docs/components/info-member-tile', badge: '4' },
+          { id: '/docs/components/accordion', label: 'Accordion', href: '/docs/components/accordion', badge: '6' },
+          { id: '/docs/components/collapsible', label: 'Collapsible', href: '/docs/components/collapsible', badge: '4' },
+          { id: '/docs/components/empty', label: 'Empty State', href: '/docs/components/empty', badge: '4' },
+          { id: '/docs/components/onboarding-auth-card', label: 'Onboarding Auth', href: '/docs/components/onboarding-auth-card', badge: '8' }
+        ]
+      },
+      {
+        id: 'group-overlays',
+        label: 'Overlays & Feedback',
+        icon: <ActivityIcon size={16} />,
+        badge: '7',
+        children: [
+          { id: '/docs/components/dialog', label: 'Modal & Dialog', href: '/docs/components/dialog', badge: '10' },
+          { id: '/docs/components/drawer', label: 'Drawer', href: '/docs/components/drawer', badge: '4' },
+          { id: '/docs/components/sheet', label: 'Sheet', href: '/docs/components/sheet', badge: '4' },
+          { id: '/docs/components/toast', label: 'Toast', href: '/docs/components/toast', badge: '10' },
+          { id: '/docs/components/popover', label: 'Popover', href: '/docs/components/popover', badge: '6' },
+          { id: '/docs/components/hover-card', label: 'Hover Card', href: '/docs/components/hover-card', badge: '4' },
+          { id: '/docs/components/tooltip', label: 'Tooltip', href: '/docs/components/tooltip', badge: '8' }
+        ]
+      },
+      {
+        id: 'group-menus',
+        label: 'Menus, Pickers & Chat',
+        icon: <MessageSquareIcon size={16} />,
+        badge: '8',
+        children: [
+          { id: '/docs/components/dropdown-menu', label: 'Dropdown Menu', href: '/docs/components/dropdown-menu', badge: '14' },
+          { id: '/docs/components/context-menu', label: 'Context Menu', href: '/docs/components/context-menu', badge: '4' },
+          { id: '/docs/components/command', label: 'Command', href: '/docs/components/command', badge: '4' },
+          { id: '/docs/components/combobox', label: 'Combobox', href: '/docs/components/combobox', badge: '4' },
+          { id: '/docs/components/calendar', label: 'Calendar', href: '/docs/components/calendar', badge: '4' },
+          { id: '/docs/components/date-picker', label: 'Date Picker', href: '/docs/components/date-picker', badge: '4' },
+          { id: '/docs/components/chat-thread-row', label: 'Chat Thread Row', href: '/docs/components/chat-thread-row', badge: '6' },
+          { id: '/docs/components/chat-bubble', label: 'Chat Bubble', href: '/docs/components/chat-bubble', badge: '4' }
+        ]
+      },
+      {
+        id: 'group-charts',
+        label: 'Data & Charts',
+        icon: <BarChart2Icon size={16} />,
+        badge: '10',
+        children: [
+          { id: '/docs/components/data-table', label: 'Data Table', href: '/docs/components/data-table', badge: 'Pro' },
+          { id: '/docs/components/progress-meters', label: 'Progress & Meters', href: '/docs/components/progress-meters', badge: 'Pro' },
+          { id: '/docs/components/step-line-chart-card', label: 'Step-Line Chart', href: '/docs/components/step-line-chart-card', badge: 'Pro' },
+          { id: '/docs/components/vertical-bar-chart-card', label: 'Vertical Bar Chart', href: '/docs/components/vertical-bar-chart-card', badge: 'Pro' },
+          { id: '/docs/components/combo-bar-line-chart-card', label: 'Combo Bar + Line', href: '/docs/components/combo-bar-line-chart-card', badge: 'Pro' },
+          { id: '/docs/components/area-chart-card', label: 'Area Chart', href: '/docs/components/area-chart-card', badge: 'Pro' },
+          { id: '/docs/components/gauge-rings-card', label: 'Gauge & Rings', href: '/docs/components/gauge-rings-card', badge: 'Pro' },
+          { id: '/docs/components/heatmap-grid-card', label: 'Heatmap Grid', href: '/docs/components/heatmap-grid-card', badge: 'Pro' },
+          { id: '/docs/components/sankey-scatter-card', label: 'Sankey & Scatter', href: '/docs/components/sankey-scatter-card', badge: 'Pro' },
+          { id: '/docs/components/acquisition-funnel-card', label: 'Acquisition Funnel', href: '/docs/components/acquisition-funnel-card', badge: 'Pro' }
+        ]
+      }
     ]
   },
   {
-    title: 'CORE CONTROLS (6)',
+    id: 'product-modules',
+    title: 'Product Modules',
     items: [
-      { label: 'Button', href: '/docs/components/button', icon: ZapIcon, badge: '75' },
-      { label: 'Icon Button', href: '/docs/components/icon-button', icon: SparklesIcon, badge: '36' },
-      { label: 'Toggle', href: '/docs/components/toggle', icon: CheckIcon, badge: '12' },
-      { label: 'Toggle Group', href: '/docs/components/toggle-group', icon: LayoutGridIcon, badge: '4' },
-      { label: 'Button Group', href: '/docs/components/button-group', icon: CommandIcon, badge: '4' },
-      { label: 'Pill Badge', href: '/docs/components/pill-badge', icon: ActivityIcon, badge: '42' }
-    ]
-  },
-  {
-    title: 'FORMS (9)',
-    items: [
-      { label: 'Input Field', href: '/docs/components/input-field', icon: SearchIcon, badge: '54' },
-      { label: 'Select', href: '/docs/components/select', icon: FilterIcon, badge: '15' },
-      { label: 'Textarea', href: '/docs/components/textarea', icon: Edit2Icon, badge: '21' },
-      { label: 'Checkbox', href: '/docs/components/checkbox', icon: CheckIcon, badge: '15' },
-      { label: 'Switch', href: '/docs/components/switch', icon: SettingsIcon, badge: '18' },
-      { label: 'Radio', href: '/docs/components/radio', icon: ActivityIcon, badge: '36' },
-      { label: 'Field', href: '/docs/components/field', icon: LayoutGridIcon, badge: '6' },
-      { label: 'Input Group', href: '/docs/components/input-group', icon: CommandIcon, badge: '6' },
-      { label: 'Input OTP', href: '/docs/components/input-otp', icon: KeyIcon, badge: '8' }
-    ]
-  },
-  {
-    title: 'NAVIGATION (5)',
-    items: [
-      { label: 'Sidebar Nav Item', href: '/docs/components/sidebar-nav-item', icon: HomeIcon, badge: '8' },
-      { label: 'Top Rail Switcher', href: '/docs/components/top-rail-switcher', icon: LayoutGridIcon, badge: '6' },
-      { label: 'Breadcrumb', href: '/docs/components/breadcrumb', icon: CommandIcon, badge: '4' },
-      { label: 'Tabs & Segmented', href: '/docs/components/tabs', icon: ActivityIcon, badge: '8' },
-      { label: 'Pagination', href: '/docs/components/pagination', icon: BarChart2Icon, badge: '4' }
-    ]
-  },
-  {
-    title: 'CARDS & CONTENT (9)',
-    items: [
-      { label: 'Card', href: '/docs/components/card', icon: LayoutGridIcon, badge: '12' },
-      { label: 'KPI Card', href: '/docs/components/kpi-card', icon: BarChart2Icon, badge: '12' },
-      { label: 'Alert', href: '/docs/components/alert', icon: ActivityIcon, badge: '12' },
-      { label: 'Integration Card', href: '/docs/components/app-integration-card', icon: GlobeIcon, badge: '4' },
-      { label: 'Info & Member Tile', href: '/docs/components/info-member-tile', icon: UserIcon, badge: '4' },
-      { label: 'Accordion', href: '/docs/components/accordion', icon: CommandIcon, badge: '6' },
-      { label: 'Collapsible', href: '/docs/components/collapsible', icon: MinusIcon, badge: '4' },
-      { label: 'Empty State', href: '/docs/components/empty', icon: SparklesIcon, badge: '4' },
-      { label: 'Onboarding Auth', href: '/docs/components/onboarding-auth-card', icon: KeyIcon, badge: '8' }
-    ]
-  },
-  {
-    title: 'OVERLAYS & FEEDBACK (7)',
-    items: [
-      { label: 'Modal & Dialog', href: '/docs/components/dialog', icon: LayoutGridIcon, badge: '10' },
-      { label: 'Drawer', href: '/docs/components/drawer', icon: MinusIcon, badge: '4' },
-      { label: 'Sheet', href: '/docs/components/sheet', icon: CommandIcon, badge: '4' },
-      { label: 'Toast', href: '/docs/components/toast', icon: ActivityIcon, badge: '10' },
-      { label: 'Popover', href: '/docs/components/popover', icon: SparklesIcon, badge: '6' },
-      { label: 'Hover Card', href: '/docs/components/hover-card', icon: UserIcon, badge: '4' },
-      { label: 'Tooltip', href: '/docs/components/tooltip', icon: CheckIcon, badge: '8' }
-    ]
-  },
-  {
-    title: 'MENUS, PICKERS & CHAT (8)',
-    items: [
-      { label: 'Dropdown Menu', href: '/docs/components/dropdown-menu', icon: LayoutGridIcon, badge: '14' },
-      { label: 'Context Menu', href: '/docs/components/context-menu', icon: CommandIcon, badge: '4' },
-      { label: 'Command', href: '/docs/components/command', icon: SearchIcon, badge: '4' },
-      { label: 'Combobox', href: '/docs/components/combobox', icon: FilterIcon, badge: '4' },
-      { label: 'Calendar', href: '/docs/components/calendar', icon: BarChart2Icon, badge: '4' },
-      { label: 'Date Picker', href: '/docs/components/date-picker', icon: CheckIcon, badge: '4' },
-      { label: 'Chat Thread Row', href: '/docs/components/chat-thread-row', icon: UserIcon, badge: '6' },
-      { label: 'Chat Bubble', href: '/docs/components/chat-bubble', icon: SparklesIcon, badge: '4' }
-    ]
-  },
-  {
-    title: 'PRO TABLES & CHARTS (10)',
-    items: [
-      { label: 'Data Table', href: '/docs/components/data-table', icon: LayoutGridIcon, badge: 'Pro' },
-      { label: 'Progress Meters', href: '/docs/components/progress-meters', icon: ActivityIcon, badge: 'Pro' },
-      { label: 'Step-Line Chart', href: '/docs/components/step-line-chart-card', icon: BarChart2Icon, badge: 'Pro' },
-      { label: 'Vertical Bar Chart', href: '/docs/components/vertical-bar-chart-card', icon: BarChart2Icon, badge: 'Pro' },
-      { label: 'Combo Bar + Line', href: '/docs/components/combo-bar-line-chart-card', icon: BarChart2Icon, badge: 'Pro' },
-      { label: 'Area Chart', href: '/docs/components/area-chart-card', icon: BarChart2Icon, badge: 'Pro' },
-      { label: 'Gauge & Rings', href: '/docs/components/gauge-rings-card', icon: BarChart2Icon, badge: 'Pro' },
-      { label: 'Heatmap Grid', href: '/docs/components/heatmap-grid-card', icon: BarChart2Icon, badge: 'Pro' },
-      { label: 'Sankey & Scatter', href: '/docs/components/sankey-scatter-card', icon: BarChart2Icon, badge: 'Pro' },
-      { label: 'Acquisition Funnel', href: '/docs/components/acquisition-funnel-card', icon: GlobeIcon, badge: 'Pro' }
+      {
+        id: '/blocks',
+        label: 'PulseGrid Telemetry',
+        href: '/blocks',
+        icon: <BarChart2Icon size={16} />,
+        badge: 'Pro'
+      },
+      {
+        id: 'module-settings',
+        label: 'Settings & Toggles',
+        href: '/docs/components/switch',
+        icon: <SettingsIcon size={16} />
+      },
+      {
+        id: 'module-rollout',
+        label: 'Rollout Checklists',
+        href: '/docs/components/checkbox',
+        icon: <CheckIcon size={16} />
+      },
+      {
+        id: 'module-auth',
+        label: 'Auth & Onboarding',
+        href: '/docs/components/onboarding-auth-card',
+        icon: <KeyIcon size={16} />
+      }
     ]
   }
 ];
 
+export interface DocsTocEntry {
+  id: string;
+  label: string;
+}
+
 export function DocsShell({
-  toc,
-  children
+  children,
+  toc = []
 }: {
-  toc: { id: string; label: string }[];
   children: React.ReactNode;
+  toc?: DocsTocEntry[];
 }) {
   const pathname = usePathname();
+  const [collapsed, setCollapsed] = React.useState(false);
 
   return (
-    <div className="mx-auto grid min-h-[calc(100vh-64px)] max-w-[1440px] grid-cols-1 lg:grid-cols-[264px_1fr_232px]">
-      {/* Left Sidebar */}
-      <aside className="hidden border-r border-[var(--nftr-sidebar-border)] bg-[var(--nftr-sidebar-bg)] px-4 py-6 lg:block">
-        <div className="sticky top-22 flex flex-col gap-5">
-          {SIDEBAR_GROUPS.map(group => (
-            <div key={group.title} className="flex flex-col gap-1">
-              <div className="px-2.5 pb-1 text-[11px] font-medium tracking-[0.04em] text-[var(--nftr-text-muted)]">
-                {group.title}
-              </div>
-              {group.items.map(item => {
-                const Icon = item.icon;
-                const active = pathname === item.href;
-                return (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    className={cn(
-                      'flex h-9 items-center justify-between rounded-[8px] px-2.5 text-[14px] transition-colors no-underline',
-                      active
-                        ? 'bg-[var(--nftr-sidebar-item-active)] font-medium text-[var(--nftr-sidebar-item-active-text)]'
-                        : 'text-[var(--nftr-sidebar-text)] hover:bg-[var(--nftr-sidebar-item-hover)]'
-                    )}
-                  >
-                    <span className="inline-flex items-center gap-2.5">
-                      <Icon
-                        size={16}
-                        className={
-                          active
-                            ? 'text-[var(--nftr-brand-primary)]'
-                            : 'text-[var(--nftr-sidebar-text-muted)]'
-                        }
-                      />
-                      <span>{item.label}</span>
-                    </span>
-                    {item.badge && (
-                      <span className="rounded-full bg-[var(--nftr-surface-elevated)] px-2 py-0.5 font-mono text-[11px] text-[var(--nftr-text-secondary)]">
-                        {item.badge}
-                      </span>
-                    )}
-                  </Link>
-                );
-              })}
-            </div>
-          ))}
-        </div>
-      </aside>
+    <div className="mx-auto grid min-h-[calc(100vh-64px)] max-w-[1440px] grid-cols-1 lg:grid-cols-[auto_1fr_232px]">
+      {/* Left Cloudflare-style Collapsible Sidebar */}
+      <div className="hidden lg:block">
+        <AppSidebar
+          sections={DOCS_SIDEBAR_SECTIONS}
+          activeId={pathname}
+          collapsed={collapsed}
+          onCollapsedChange={setCollapsed}
+          searchPlaceholder="Quick search..."
+          className="sticky top-16 h-[calc(100vh-64px)]"
+          footer={
+            <span className="text-[11px] font-medium text-[var(--nftr-text-muted)]">
+              NFTR v1.0 · Foundation
+            </span>
+          }
+          renderLink={({ href, className, children: linkChildren, onClick, title }) => (
+            <Link href={href} className={className} onClick={onClick} title={title}>
+              {linkChildren}
+            </Link>
+          )}
+        />
+      </div>
 
       {/* Main Content */}
       <main className="min-w-0 px-6 py-8 lg:px-14">{children}</main>

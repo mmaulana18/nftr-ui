@@ -110,6 +110,7 @@ const CATALOG_ITEMS = [
   { slug: 'field', title: 'Field', meta: '6 variants · Label + Error Wrapper', tier: 'free' as const, href: '/docs/components/field' },
   { slug: 'input-group', title: 'Input Group', meta: '6 variants · Prefix, Suffix, Action', tier: 'free' as const, href: '/docs/components/input-group' },
   { slug: 'input-otp', title: 'Input OTP', meta: '8 variants · 6-Digit Auto-Advance', tier: 'free' as const, href: '/docs/components/input-otp' },
+  { slug: 'app-sidebar', title: 'App Sidebar', meta: 'Cloudflare-style · Search & Collapse', tier: 'free' as const, href: '/docs/components/app-sidebar' },
   { slug: 'sidebar-nav-item', title: 'Sidebar Nav Item', meta: '8 variants · Quiet Active & Brand', tier: 'free' as const, href: '/docs/components/sidebar-nav-item' },
   { slug: 'top-rail-switcher', title: 'Top Rail Switcher', meta: '6 variants · Workspace Rail', tier: 'free' as const, href: '/docs/components/top-rail-switcher' },
   { slug: 'breadcrumb', title: 'Breadcrumb', meta: '4 variants · 2 & 3 Level Trail', tier: 'free' as const, href: '/docs/components/breadcrumb' },
@@ -354,6 +355,21 @@ export default function ComponentsCatalogPage() {
               )}
               {item.slug === 'input-otp' && (
                 <InputOTP length={4} density={density} defaultValue="482" />
+              )}
+              {item.slug === 'app-sidebar' && (
+                <div className="nftr-surface-elevated flex w-[225px] flex-col gap-1.5 rounded-[10px] border border-[var(--nftr-border-default)] p-2.5 text-[12px]">
+                  <div className="flex items-center justify-between rounded-[6px] border border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-flat)] px-2 py-1 text-[11px] text-[var(--nftr-text-muted)]">
+                    <span>Quick search...</span>
+                    <Kbd tone="outline">⌘K</Kbd>
+                  </div>
+                  <div className="rounded-[6px] bg-[var(--nftr-sidebar-item-active)] px-2 py-1 font-medium text-[var(--nftr-text-strong)]">
+                    Account home
+                  </div>
+                  <div className="flex items-center justify-between px-2 py-1 text-[var(--nftr-text-secondary)]">
+                    <span>Foundation</span>
+                    <span>›</span>
+                  </div>
+                </div>
               )}
               {item.slug === 'sidebar-nav-item' && (
                 <div className="w-[210px]">

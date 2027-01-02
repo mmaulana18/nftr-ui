@@ -10,6 +10,24 @@ export interface ComponentGuide {
 }
 
 const SLUG_OVERRIDES: Record<string, Partial<ComponentGuide>> = {
+  'app-sidebar': {
+    bestPractices: [
+      'Separate overview links, collapsible Foundation groups, and Product Modules so large apps stay scannable.',
+      'Keep only the active section expanded by default and expose Quick Search (⌘K) for instant jumps.'
+    ],
+    avoid: [
+      'Do not flatten 30+ items into one ungrouped list without collapsible parents or search.'
+    ],
+    keyboard: [
+      { keys: ['⌘', 'K'], action: 'Focus the sidebar Quick Search input' },
+      { keys: ['Enter', 'Space'], action: 'Expand or collapse a parent group' }
+    ],
+    a11yNotes: [
+      'Uses aria-expanded on collapsible group triggers and semantic <nav> landmarks.',
+      'Bottom collapse button includes accessible labels for screen readers.'
+    ],
+    relatedSlugs: ['sidebar-nav-item', 'top-rail-switcher', 'command']
+  },
   switch: {
     bestPractices: [
       'Use for binary settings that take effect immediately without a Save button.',

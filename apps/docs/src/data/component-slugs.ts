@@ -14,6 +14,7 @@ export const COMPONENT_SLUGS = [
   'field',
   'input-group',
   'input-otp',
+  'app-sidebar',
   'sidebar-nav-item',
   'top-rail-switcher',
   'breadcrumb',

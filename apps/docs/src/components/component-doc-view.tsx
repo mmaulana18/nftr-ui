@@ -15,6 +15,7 @@ import { cn } from '@/lib/utils';
 
 // Components that already render their own card/container surface directly on DemoStage
 const SELF_CONTAINED_SLUGS = new Set([
+  'app-sidebar',
   'card',
   'kpi-card',
   'onboarding-auth-card',

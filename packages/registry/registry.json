@@ -350,6 +350,20 @@
       ]
     },
     {
+      "name": "app-sidebar",
+      "type": "registry:ui",
+      "title": "App Sidebar",
+      "description": "Cloudflare-inspired collapsible application sidebar with Quick Search (⌘K), grouped expandable sections, and icon-only rail toggle.",
+      "registryDependencies": ["@nftr/utils", "@nftr/theme"],
+      "files": [
+        {
+          "path": "free/ui/app-sidebar.tsx",
+          "target": "src/components/nftr/app-sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "sidebar-nav-item",
       "type": "registry:ui",
       "title": "Sidebar Nav Item",

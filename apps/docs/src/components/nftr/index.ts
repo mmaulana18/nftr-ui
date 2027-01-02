@@ -13,6 +13,7 @@ export { RadioGroup, type RadioGroupProps, type RadioOption } from '../../../../
 export { Field, type FieldProps } from '../../../../../packages/registry/free/ui/field';
 export { InputGroup, type InputGroupProps } from '../../../../../packages/registry/free/ui/input-group';
 export { InputOTP, type InputOTPProps } from '../../../../../packages/registry/free/ui/input-otp';
+export { AppSidebar, type AppSidebarProps, type AppSidebarSection, type AppSidebarItem, type AppSidebarChildItem } from '../../../../../packages/registry/free/ui/app-sidebar';
 export { SidebarNavItem, type SidebarNavItemProps } from '../../../../../packages/registry/free/ui/sidebar-nav-item';
 export { TopRailSwitcher, type TopRailSwitcherProps, type RailItem } from '../../../../../packages/registry/free/ui/top-rail-switcher';
 export { Breadcrumb, type BreadcrumbProps, type BreadcrumbItem } from '../../../../../packages/registry/free/ui/breadcrumb';

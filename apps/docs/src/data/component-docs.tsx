@@ -29,6 +29,7 @@ import {
   AcquisitionFunnelCard,
   Alert,
   AppIntegrationCard,
+  AppSidebar,
   AreaChartCard,
   Avatar,
   Breadcrumb,
@@ -1560,6 +1561,124 @@ export function Example() {
         defaultValue="4829"
         helperText="Enter the 6-digit verification code sent to ops@pulsegrid.dev."
       />
+    )
+  },
+  {
+    slug: 'app-sidebar',
+    title: 'App Sidebar',
+    category: 'Navigation',
+    variantsLabel: 'Cloudflare-Style · Search, Collapsible Groups & Rail Collapse',
+    description:
+      'Scalable application sidebar with Quick Search (⌘K), grouped expandable sections, quiet active highlights, and bottom icon-rail collapse toggle.',
+    tier: 'free',
+    installCmd: 'npx shadcn@latest add @nftr/app-sidebar',
+    codeSnippet: `import { AppSidebar } from '@/components/nftr/app-sidebar';
+import { GlobeIcon, HomeIcon, ServerIcon, SettingsIcon } from '@nftr/icons';
+
+export function Example() {
+  return (
+    <AppSidebar
+      defaultActiveId="home"
+      sections={[
+        {
+          id: 'core',
+          items: [
+            { id: 'home', label: 'Account home', icon: <HomeIcon size={16} /> },
+            { id: 'domains', label: 'Domains', icon: <GlobeIcon size={16} />, badge: '2' }
+          ]
+        },
+        {
+          id: 'build',
+          title: 'Build',
+          items: [
+            {
+              id: 'compute',
+              label: 'Compute',
+              icon: <ServerIcon size={16} />,
+              children: [
+                { id: 'workers', label: 'Workers & Pages', badge: '14' },
+                { id: 'observability', label: 'Observability' }
+              ]
+            },
+            { id: 'settings', label: 'Manage account', icon: <SettingsIcon size={16} /> }
+          ]
+        }
+      ]}
+    />
+  );
+}`,
+    tokensSummary: `--nftr-sidebar-bg: #FAFAFA
+--nftr-sidebar-border: #EBEBEB
+--nftr-sidebar-item-active: #F2F2F2`,
+    aiPrompt: 'Use @nftr/app-sidebar for multi-section SaaS/cloud dashboards that combine Foundation nav items, Quick Search (⌘K), and collapsible Product Modules.',
+    props: [
+      ['sections', 'AppSidebarSection[]', '[]', 'Grouped navigation sections with optional nested children'],
+      ['showSearch', 'boolean', 'true', 'Renders Quick search input with ⌘K shortcut'],
+      ['collapsed / defaultCollapsed', 'boolean', 'false', 'Collapses sidebar into a 64px icon-only rail'],
+      ['density', '"tight" | "normal" | "relaxed"', '"relaxed"', 'Row height across sidebar navigation items'],
+      ['renderLink', '(props) => ReactNode', '—', 'Optional router link wrapper (e.g. Next.js Link)']
+    ],
+    renderPreview: density => (
+      <div className="nftr-demo-surface-target flex h-[410px] w-full max-w-[660px] overflow-hidden rounded-[14px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] shadow-[var(--nftr-effect-card-elevated-soft)]">
+        <AppSidebar
+          density={density}
+          defaultActiveId="home"
+          className="h-full"
+          footer={<span className="text-[11px] text-[var(--nftr-text-muted)]">NFTR Cloud</span>}
+          sections={[
+            {
+              id: 'top',
+              items: [
+                { id: 'home', label: 'Account home', icon: <HomeIcon size={16} /> },
+                { id: 'domains', label: 'Domains', icon: <GlobeIcon size={16} />, badge: '2' }
+              ]
+            },
+            {
+              id: 'build',
+              title: 'Build',
+              items: [
+                {
+                  id: 'compute',
+                  label: 'Compute',
+                  icon: <ServerIcon size={16} />,
+                  badge: '4',
+                  children: [
+                    { id: 'workers', label: 'Workers & Pages', badge: '14' },
+                    { id: 'observability', label: 'Observability' }
+                  ]
+                },
+                {
+                  id: 'ai',
+                  label: 'AI & Agents',
+                  icon: <SparklesIcon size={16} />,
+                  children: [
+                    { id: 'mcp', label: 'MCP Endpoints' },
+                    { id: 'gateways', label: 'AI Gateway' }
+                  ]
+                },
+                { id: 'settings', label: 'Manage account', icon: <SettingsIcon size={16} /> }
+              ]
+            }
+          ]}
+        />
+        <div className="flex flex-1 flex-col justify-between p-6">
+          <div>
+            <PillBadge tone="purple" showDot>
+              Interactive Preview
+            </PillBadge>
+            <h4 className="mt-3 text-[16px] font-semibold text-[var(--nftr-text-strong)]">
+              Cloudflare-Style Sidebar
+            </h4>
+            <p className="mt-1.5 text-[13px] leading-[20px] text-[var(--nftr-text-secondary)]">
+              Try typing in <strong>Quick search</strong>, expanding <strong>Compute</strong>, or
+              clicking the bottom-left <strong>◧</strong> icon to collapse into a 64px rail.
+            </p>
+          </div>
+          <div className="rounded-[10px] border border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-flat)] p-3 text-[12px] text-[var(--nftr-text-muted)]">
+            Built on NFTR Foundation tokens · 0 raw hex values
+          </div>
+        </div>
+      </div>
     )
   },
   {
