@@ -166,14 +166,34 @@ function FilterDropdown<T extends string>({
                   setOpen(false);
                 }}
                 className={cn(
-                  'flex w-full cursor-pointer items-center justify-between rounded-[8px] px-2.5 py-1.5 text-left text-[12.5px] font-medium transition-colors',
+                  'flex w-full cursor-pointer items-center justify-between gap-3 rounded-[8px] px-2.5 py-1.5 text-left text-[12.5px] font-medium transition-colors',
                   active
-                    ? 'bg-[#F4F4F6] text-[var(--nftr-brand-primary)] dark:bg-[#1A1A21]'
-                    : 'text-[var(--nftr-text-strong)] hover:bg-[#F4F4F6]/70 dark:hover:bg-[#1A1A21]/70'
+                    ? 'bg-[#F4F4F6] text-[var(--nftr-text-strong)] dark:bg-[#1A1A21]'
+                    : 'text-[var(--nftr-text-secondary)] hover:bg-[#F4F4F6]/70 hover:text-[var(--nftr-text-strong)] dark:hover:bg-[#1A1A21]/70'
                 )}
               >
                 <span>{opt.label}</span>
-                {active && <span className="h-1.5 w-1.5 rounded-full bg-[var(--nftr-brand-primary)]" />}
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] transition-colors',
+                    active
+                      ? 'bg-[var(--nftr-brand-primary)] text-[var(--nftr-text-inverse)]'
+                      : 'border border-[#D4D4D8] bg-transparent dark:border-[#3F3F46]'
+                  )}
+                >
+                  {active && (
+                    <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
+                      <path
+                        d="M2.5 6.2L4.9 8.6L9.5 3.6"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  )}
+                </span>
               </button>
             );
           })}
@@ -416,19 +436,27 @@ export default function ComponentsCatalogPage() {
     <DemoStage
       key={item.slug}
       className={cn(
-        'group flex flex-col justify-between rounded-[16px] p-5 transition-all',
+        'group flex flex-col justify-between rounded-[18px] p-1.5 transition-all',
         platform === 'mobile' ? 'aspect-[4/5]' : 'aspect-[4/3]',
         surface === 'soft' && '!bg-[#F4F4F6] dark:!bg-[#1A1A21]',
-        surface === 'crisp' && 'border border-[var(--nftr-border-default)] bg-[#FAFAFA] dark:bg-[#18181F]',
-        surface === 'glass' && 'rounded-[16px]'
+        surface === 'crisp' && 'border border-[var(--nftr-border-default)] bg-[#F4F4F6] dark:bg-[#1A1A21]',
+        surface === 'glass' && 'rounded-[18px]'
       )}
     >
-      <div className="flex flex-1 items-center justify-center overflow-hidden px-2 py-2">
+      {/* Top Preview Stage (sweet tonal separation from bottom info tray) */}
+      <div
+        className={cn(
+          'flex flex-1 items-center justify-center overflow-hidden rounded-[13px] px-4 py-4 transition-colors',
+          surface === 'glass'
+            ? 'bg-white/75 backdrop-blur-md dark:bg-[#121216]/75'
+            : 'bg-[#FFFFFF] dark:bg-[#121216]',
+          surface === 'crisp' && 'border border-[var(--nftr-border-default)]'
+        )}
+      >
         <div
           className={cn(
             'flex w-full items-center justify-center',
-            platform === 'mobile' &&
-              'max-w-[260px] rounded-[20px] bg-[var(--nftr-surface-elevated)] px-3.5 py-5 shadow-xs'
+            platform === 'mobile' && 'max-w-[240px]'
           )}
         >
               {item.slug === 'button' && <MiniButtonDemo density={density} />}
@@ -718,10 +746,10 @@ export default function ComponentsCatalogPage() {
         </div>
       </div>
 
-      {/* Unified Card Footer (Title + Meta + Action inside the card) */}
+      {/* Bottom Info Tray (separated cleanly from top preview stage inside unified card) */}
       <Link
         href={item.href}
-        className="mt-2 flex items-center justify-between gap-3 pt-2 no-underline"
+        className="flex items-center justify-between gap-3 px-3 pb-2 pt-3 no-underline"
       >
         <div className="min-w-0">
           <h3 className="truncate text-[14px] font-semibold text-[var(--nftr-text-strong)] group-hover:text-[var(--nftr-brand-primary)]">
@@ -729,7 +757,7 @@ export default function ComponentsCatalogPage() {
           </h3>
           <p className="truncate text-[12px] text-[var(--nftr-text-muted)]">{item.meta}</p>
         </div>
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[var(--nftr-surface-elevated)] text-[12px] font-medium text-[var(--nftr-text-secondary)] transition-colors group-hover:text-[var(--nftr-brand-primary)]">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#FFFFFF] text-[12px] font-medium text-[var(--nftr-text-secondary)] transition-colors group-hover:text-[var(--nftr-brand-primary)] dark:bg-[#22222B]">
           →
         </span>
       </Link>
@@ -931,34 +959,34 @@ export default function ComponentsCatalogPage() {
                   key={tpl.title}
                   href="/blocks"
                   className={cn(
-                    'group flex flex-col justify-between rounded-[16px] bg-[#F4F4F6] p-5 transition-colors dark:bg-[#1A1A21] no-underline',
+                    'group flex flex-col justify-between rounded-[18px] bg-[#F4F4F6] p-1.5 transition-colors dark:bg-[#1A1A21] no-underline',
                     platform === 'mobile' ? 'aspect-[4/5]' : 'aspect-[4/3]'
                   )}
                 >
-                  <div className="flex flex-1 flex-col justify-between py-2">
+                  <div className="flex flex-1 flex-col justify-between rounded-[13px] bg-[#FFFFFF] p-5 dark:bg-[#121216]">
                     <div className="flex items-center justify-between text-[12px] font-medium text-[var(--nftr-text-muted)]">
                       <span>{tpl.meta}</span>
                       <span className="font-mono text-[11px]">{platform === 'mobile' ? 'Mobile' : 'Desktop'}</span>
                     </div>
                     <div className="grid grid-cols-3 gap-3">
-                      <div className="h-24 rounded-[12px] bg-[var(--nftr-surface-elevated)] p-3.5">
+                      <div className="h-24 rounded-[12px] bg-[#F4F4F6] p-3.5 dark:bg-[#1A1A21]">
                         <div className="h-2 w-12 rounded bg-[var(--nftr-surface-control)]" />
-                        <div className="mt-3 h-4 w-16 rounded bg-[var(--nftr-brand-primary)]/20" />
+                        <div className="mt-3 h-4 w-16 rounded bg-[var(--nftr-brand-primary)]/15" />
                       </div>
-                      <div className="col-span-2 h-24 rounded-[12px] bg-[var(--nftr-surface-elevated)] p-3.5">
+                      <div className="col-span-2 h-24 rounded-[12px] bg-[#F4F4F6] p-3.5 dark:bg-[#1A1A21]">
                         <div className="h-2 w-20 rounded bg-[var(--nftr-surface-control)]" />
-                        <div className="mt-3 h-4 w-full rounded bg-[var(--nftr-chart-1)]/15" />
+                        <div className="mt-3 h-4 w-full rounded bg-[var(--nftr-chart-1)]/20" />
                       </div>
                     </div>
                   </div>
-                  <div className="mt-2 flex items-center justify-between gap-3 pt-2">
+                  <div className="flex items-center justify-between gap-3 px-3 pb-2 pt-3">
                     <div className="min-w-0">
                       <h3 className="truncate text-[14px] font-semibold text-[var(--nftr-text-strong)] group-hover:text-[var(--nftr-brand-primary)]">
                         {tpl.title}
                       </h3>
                       <p className="truncate text-[12px] text-[var(--nftr-text-muted)]">{tpl.desc}</p>
                     </div>
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[var(--nftr-surface-elevated)] text-[12px] text-[var(--nftr-text-secondary)] group-hover:text-[var(--nftr-brand-primary)]">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#FFFFFF] text-[12px] text-[var(--nftr-text-secondary)] group-hover:text-[var(--nftr-brand-primary)] dark:bg-[#22222B]">
                       →
                     </span>
                   </div>
