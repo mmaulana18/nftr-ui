@@ -20,7 +20,7 @@ export function SiteHeader() {
   const pathname = usePathname();
   const { theme, toggleTheme } = useNftr();
 
-  if (pathname === '/components') {
+  if (pathname === '/components' || pathname.startsWith('/docs/components')) {
     return null;
   }
 
