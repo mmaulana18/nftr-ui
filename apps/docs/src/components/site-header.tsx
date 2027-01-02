@@ -20,6 +20,10 @@ export function SiteHeader() {
   const pathname = usePathname();
   const { theme, toggleTheme } = useNftr();
 
+  if (pathname === '/components') {
+    return null;
+  }
+
   return (
     <header className="sticky top-0 z-40 h-16 w-full bg-[var(--nftr-surface-canvas)]/92 backdrop-blur-md">
       <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-6 lg:px-12">

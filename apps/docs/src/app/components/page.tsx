@@ -195,10 +195,25 @@ const FEATURED_ICONS = [
 ];
 
 export default function ComponentsCatalogPage() {
-  const { density, surface } = useNftr();
+  const { density, surface, theme, toggleTheme } = useNftr();
   const [query, setQuery] = React.useState('');
   const [filter, setFilter] = React.useState<TierFilter>('all');
   const [collapsed, setCollapsed] = React.useState(false);
+  const [showStickyControls, setShowStickyControls] = React.useState(false);
+  const filterBarRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    const el = filterBarRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setShowStickyControls(!entry.isIntersecting);
+      },
+      { threshold: 0, rootMargin: '-64px 0px 0px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const visibleItems = CATALOG_ITEMS.filter(item => {
     if (filter !== 'all' && item.tier !== filter) return false;
@@ -527,16 +542,24 @@ export default function ComponentsCatalogPage() {
   );
 
   return (
-    <div className="mx-auto grid min-h-[calc(100vh-64px)] max-w-[1440px] grid-cols-1 lg:grid-cols-[auto_1fr]">
-      {/* Left Cloudflare-Style Sidebar */}
+    <div className="mx-auto grid min-h-screen max-w-[1440px] grid-cols-1 lg:grid-cols-[auto_1fr]">
+      {/* Left Full-Height Sidebar */}
       <div className="hidden lg:block">
         <AppSidebar
           sections={DOCS_SIDEBAR_SECTIONS}
           activeId="/components"
           collapsed={collapsed}
           onCollapsedChange={setCollapsed}
-          searchPlaceholder="Quick search..."
-          className="sticky top-16 h-[calc(100vh-64px)]"
+          searchPlaceholder="Search..."
+          className="sticky top-0 h-screen"
+          header={
+            <Link href="/" className="flex items-center gap-2 text-[var(--nftr-text-strong)] no-underline">
+              <span className="flex h-6 w-6 items-center justify-center rounded-[7px] bg-[var(--nftr-brand-primary)] text-[var(--nftr-text-inverse)]">
+                <ZapIcon size={13} />
+              </span>
+              <span className="text-[15px] font-semibold tracking-[-0.01em]">NFTR UI</span>
+            </Link>
+          }
           footer={
             <span className="text-[11px] font-medium text-[var(--nftr-text-muted)]">
               NFTR v1.0 · Foundation
@@ -550,81 +573,164 @@ export default function ComponentsCatalogPage() {
         />
       </div>
 
-      {/* Right Catalog Main */}
-      <main className="flex min-w-0 flex-col gap-12 px-6 py-8 lg:px-10">
-        {/* Top Header + Controls */}
-        <header className="flex flex-col gap-5">
-          <div className="flex flex-wrap items-start justify-between gap-4">
+      {/* Right Pane: Sticky Adaptive Top Bar + Main Content */}
+      <div className="flex min-w-0 flex-col">
+        {/* Sticky Top Bar (Right utilities at top; left filter controls dock in when scrolled) */}
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 bg-[var(--nftr-surface-canvas)]/88 px-6 backdrop-blur-md lg:px-10">
+          {/* Left: Docked Filter & Section Controls (visible after scrolling past inline bar) */}
+          <div
+            className={cn(
+              'flex min-w-0 items-center gap-2.5 transition-all duration-200',
+              showStickyControls
+                ? 'pointer-events-auto translate-y-0 opacity-100'
+                : 'pointer-events-none -translate-y-1 opacity-0'
+            )}
+          >
+            <div className="hidden items-center rounded-[8px] bg-[#F4F4F6] p-1 dark:bg-[#1A1A21] sm:inline-flex">
+              {(
+                [
+                  ['all', `All (${CATALOG_ITEMS.length})`],
+                  ['free', `Free`],
+                  ['pro', `Pro`]
+                ] as const
+              ).map(([k, lbl]) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => setFilter(k)}
+                  className={cn(
+                    'cursor-pointer rounded-[6px] px-2.5 py-1 text-[12px] font-medium transition-all',
+                    filter === k
+                      ? 'bg-[var(--nftr-surface-elevated)] text-[var(--nftr-text-strong)]'
+                      : 'text-[var(--nftr-text-secondary)] hover:text-[var(--nftr-text-strong)]'
+                  )}
+                >
+                  {lbl}
+                </button>
+              ))}
+            </div>
+
+            <div className="hidden xl:block">
+              <DemoControls />
+            </div>
+          </div>
+
+          {/* Right: Always-visible Utility Actions */}
+          <div className="flex shrink-0 items-center gap-2">
+            <nav aria-label="Quick links" className="hidden items-center gap-4 pr-2 text-[13px] font-medium md:flex">
+              <Link href="/docs/installation" className="text-[var(--nftr-text-secondary)] hover:text-[var(--nftr-text-strong)] no-underline">
+                Docs
+              </Link>
+              <Link href="/icons" className="text-[var(--nftr-text-secondary)] hover:text-[var(--nftr-text-strong)] no-underline">
+                Icons
+              </Link>
+              <Link href="/blocks" className="text-[var(--nftr-text-secondary)] hover:text-[var(--nftr-text-strong)] no-underline">
+                Blocks
+              </Link>
+            </nav>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              title={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} mode`}
+              aria-label={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} mode`}
+              className="flex h-8.5 w-8.5 cursor-pointer items-center justify-center rounded-[8px] bg-[#F4F4F6] text-[var(--nftr-text-strong)] transition-colors hover:bg-[var(--nftr-surface-control)] dark:bg-[#1A1A21]"
+            >
+              <GlobeIcon size={15} />
+            </button>
+
+            <Link
+              href="/pricing"
+              className="inline-flex h-8.5 items-center gap-1.5 rounded-[8px] bg-[#F4F4F6] px-3 text-[12.5px] font-medium text-[var(--nftr-text-strong)] transition-colors hover:bg-[var(--nftr-surface-control)] dark:bg-[#1A1A21] no-underline"
+            >
+              <SparklesIcon size={13} className="text-[var(--nftr-brand-primary)]" />
+              <span>Get Pro</span>
+            </Link>
+
+            <Link href="/docs/installation" className="no-underline">
+              <Button variant="primary" size="sm" density="normal">
+                Get Started
+              </Button>
+            </Link>
+          </div>
+        </header>
+
+        {/* Main Content */}
+        <main className="flex min-w-0 flex-col gap-10 px-6 pb-12 pt-4 lg:px-10">
+          {/* Hero Headline + Inline Filter Bar */}
+          <section className="flex flex-col gap-5">
             <div>
-              <h1 className="text-[28px] font-semibold leading-8 tracking-[-0.02em] text-[var(--nftr-text-strong)]">
+              <h1 className="text-[28px] font-semibold leading-9 tracking-[-0.025em] text-[var(--nftr-text-strong)] sm:text-[32px] sm:leading-10">
                 Components
               </h1>
-              <p className="mt-1.5 max-w-[680px] text-[14px] leading-[var(--nftr-leading-14)] text-[var(--nftr-text-secondary)]">
+              <p className="mt-1.5 max-w-[640px] text-[14px] leading-[var(--nftr-leading-14)] text-[var(--nftr-text-secondary)]">
                 Explore NFTR&apos;s 2-layer architecture: 66 interactive Foundation &amp; Product
                 components, 541 tokens, and 57 stroke icons—switch density and surface looks live.
               </p>
             </div>
-            <DemoControls />
-          </div>
 
-          {/* Search + Tier Filter + Section Jump Pills */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[12px] bg-[#F4F4F6] p-3 dark:bg-[#1A1A21]">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <label className="relative flex h-8.5 w-[250px] items-center rounded-[8px] bg-[var(--nftr-surface-elevated)] px-2.5 focus-within:shadow-[var(--nftr-effect-macos-focus-ring)]">
-                <SearchIcon size={14} className="mr-2 text-[var(--nftr-text-muted)]" />
-                <input
-                  type="search"
-                  value={query}
-                  onChange={e => setQuery(e.target.value)}
-                  placeholder="Filter 62 components..."
-                  className="w-full border-0 bg-transparent text-[13px] text-[var(--nftr-text-strong)] outline-none placeholder:text-[var(--nftr-text-muted)]"
-                />
-              </label>
+            {/* Inline Filter + Density/Surface Controls + Section Jump Links (observed for sticky dock) */}
+            <div ref={filterBarRef} className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <label className="relative flex h-8.5 w-[220px] items-center rounded-[8px] bg-[#F4F4F6] px-2.5 focus-within:shadow-[var(--nftr-effect-macos-focus-ring)] dark:bg-[#1A1A21]">
+                  <SearchIcon size={14} className="mr-2 text-[var(--nftr-text-muted)]" />
+                  <input
+                    type="search"
+                    value={query}
+                    onChange={e => setQuery(e.target.value)}
+                    placeholder="Filter 62 components..."
+                    className="w-full border-0 bg-transparent text-[13px] text-[var(--nftr-text-strong)] outline-none placeholder:text-[var(--nftr-text-muted)]"
+                  />
+                </label>
 
-              <div className="inline-flex rounded-[8px] bg-[var(--nftr-surface-control)] p-1">
-                {(
-                  [
-                    ['all', `All (${CATALOG_ITEMS.length})`],
-                    ['free', `Free (${CATALOG_ITEMS.filter(i => i.tier === 'free').length})`],
-                    ['pro', `Pro (${CATALOG_ITEMS.filter(i => i.tier === 'pro').length})`]
-                  ] as const
-                ).map(([k, lbl]) => (
-                  <button
-                    key={k}
-                    type="button"
-                    onClick={() => setFilter(k)}
-                    className={cn(
-                      'cursor-pointer rounded-[6px] px-2.5 py-1 text-[12px] font-medium transition-all',
-                      filter === k
-                        ? 'bg-[var(--nftr-surface-elevated)] text-[var(--nftr-text-strong)]'
-                        : 'text-[var(--nftr-text-secondary)] hover:text-[var(--nftr-text-strong)]'
-                    )}
-                  >
-                    {lbl}
-                  </button>
-                ))}
+                <div className="inline-flex rounded-[8px] bg-[#F4F4F6] p-1 dark:bg-[#1A1A21]">
+                  {(
+                    [
+                      ['all', `All (${CATALOG_ITEMS.length})`],
+                      ['free', `Free (${CATALOG_ITEMS.filter(i => i.tier === 'free').length})`],
+                      ['pro', `Pro (${CATALOG_ITEMS.filter(i => i.tier === 'pro').length})`]
+                    ] as const
+                  ).map(([k, lbl]) => (
+                    <button
+                      key={k}
+                      type="button"
+                      onClick={() => setFilter(k)}
+                      className={cn(
+                        'cursor-pointer rounded-[6px] px-2.5 py-1 text-[12px] font-medium transition-all',
+                        filter === k
+                          ? 'bg-[var(--nftr-surface-elevated)] text-[var(--nftr-text-strong)]'
+                          : 'text-[var(--nftr-text-secondary)] hover:text-[var(--nftr-text-strong)]'
+                      )}
+                    >
+                      {lbl}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <DemoControls />
+
+                <nav aria-label="Catalog sections" className="hidden items-center gap-1 text-[12px] xl:flex">
+                  {[
+                    ['#foundation', 'Foundation'],
+                    ['#core', 'Core'],
+                    ['#modules', 'Modules'],
+                    ['#charts', 'Charts'],
+                    ['#templates', 'Templates']
+                  ].map(([href, lbl]) => (
+                    <a
+                      key={href}
+                      href={href}
+                      className="rounded-[6px] px-2 py-1 font-medium text-[var(--nftr-text-secondary)] transition-colors hover:bg-[#F4F4F6] hover:text-[var(--nftr-text-strong)] dark:hover:bg-[#1A1A21] no-underline"
+                    >
+                      {lbl}
+                    </a>
+                  ))}
+                </nav>
               </div>
             </div>
-
-            <nav aria-label="Catalog sections" className="flex flex-wrap items-center gap-1.5 text-[12px]">
-              {[
-                ['#foundation', 'Foundation'],
-                ['#core', 'Core'],
-                ['#modules', 'Modules'],
-                ['#charts', 'Data & Charts'],
-                ['#templates', 'Templates']
-              ].map(([href, lbl]) => (
-                <a
-                  key={href}
-                  href={href}
-                  className="rounded-[6px] px-2.5 py-1 font-medium text-[var(--nftr-text-secondary)] transition-colors hover:bg-[var(--nftr-surface-control)] hover:text-[var(--nftr-text-strong)] no-underline"
-                >
-                  {lbl}
-                </a>
-              ))}
-            </nav>
-          </div>
-        </header>
+          </section>
 
         {/* 1. Foundation Bento Box (Blends directly on main canvas) */}
         {!query.trim() && filter !== 'pro' && (
@@ -755,7 +861,8 @@ export default function ComponentsCatalogPage() {
             </div>
           </section>
         )}
-      </main>
+        </main>
+      </div>
     </div>
   );
 }
