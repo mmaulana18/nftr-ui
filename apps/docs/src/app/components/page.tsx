@@ -6,6 +6,7 @@ import {
   BarChart2Icon,
   BellIcon,
   CalendarIcon,
+  ChevronDownIcon,
   CommandIcon,
   CopyIcon,
   CpuIcon,
@@ -65,10 +66,8 @@ import {
   Tooltip,
   TopRailSwitcher
 } from '@/components/nftr';
-import { DemoControls } from '@/components/demo-controls';
 import { DemoStage } from '@/components/demo-stage';
 import { DOCS_SIDEBAR_SECTIONS } from '@/components/docs-shell';
-import { FoundationBento } from '@/components/foundation-bento';
 import {
   MiniAreaDemo,
   MiniBarDemo,
@@ -92,10 +91,12 @@ import {
   MiniSheetDemo,
   MiniStepLineDemo
 } from '@/components/catalog-mini-demos';
-import { useNftr } from '@/components/nftr-provider';
+import { useNftr, type NftrDensity, type NftrSurface } from '@/components/nftr-provider';
 import { cn } from '@/lib/utils';
 
+type PlatformMode = 'desktop' | 'mobile';
 type TierFilter = 'all' | 'free' | 'pro';
+type SectionFilter = 'all' | 'core' | 'modules' | 'charts' | 'templates';
 type CatalogGroup = 'core' | 'modules' | 'charts';
 
 interface CatalogItem {
@@ -105,52 +106,141 @@ interface CatalogItem {
   tier: 'free' | 'pro';
   group: CatalogGroup;
   href: string;
+  mobile?: boolean;
 }
+
+function FilterDropdown<T extends string>({
+  label,
+  value,
+  options,
+  onChange
+}: {
+  label?: string;
+  value: T;
+  options: { value: T; label: string }[];
+  onChange: (next: T) => void;
+}) {
+  const [open, setOpen] = React.useState(false);
+  const ref = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    if (!open) return;
+    const onDocClick = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', onDocClick);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDocClick);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  const activeLabel = options.find(o => o.value === value)?.label ?? value;
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen(o => !o)}
+        className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[8px] px-2.5 text-[12.5px] font-medium text-[var(--nftr-text-secondary)] transition-colors hover:bg-[#F4F4F6] hover:text-[var(--nftr-text-strong)] dark:hover:bg-[#1A1A21]"
+      >
+        {label && <span className="text-[var(--nftr-text-muted)]">{label}</span>}
+        <span className="text-[var(--nftr-text-strong)]">{activeLabel}</span>
+        <ChevronDownIcon size={13} className="text-[var(--nftr-text-muted)]" />
+      </button>
+
+      {open && (
+        <div className="absolute left-0 top-full z-50 mt-1.5 min-w-[150px] rounded-[12px] bg-[var(--nftr-surface-elevated)] p-1 shadow-[var(--nftr-effect-popover)]">
+          {options.map(opt => {
+            const active = opt.value === value;
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => {
+                  onChange(opt.value);
+                  setOpen(false);
+                }}
+                className={cn(
+                  'flex w-full cursor-pointer items-center justify-between rounded-[8px] px-2.5 py-1.5 text-left text-[12.5px] font-medium transition-colors',
+                  active
+                    ? 'bg-[#F4F4F6] text-[var(--nftr-brand-primary)] dark:bg-[#1A1A21]'
+                    : 'text-[var(--nftr-text-strong)] hover:bg-[#F4F4F6]/70 dark:hover:bg-[#1A1A21]/70'
+                )}
+              >
+                <span>{opt.label}</span>
+                {active && <span className="h-1.5 w-1.5 rounded-full bg-[var(--nftr-brand-primary)]" />}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+const DESKTOP_ICON = (
+  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <rect x="1.75" y="2.5" width="12.5" height="8.5" rx="1.75" stroke="currentColor" strokeWidth="1.35" />
+    <path d="M5.5 13.5h5M8 11v2.5" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" />
+  </svg>
+);
+
+const MOBILE_ICON = (
+  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <rect x="4.5" y="1.75" width="7" height="12.5" rx="1.75" stroke="currentColor" strokeWidth="1.35" />
+    <path d="M7.25 11.75h1.5" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" />
+  </svg>
+);
 
 const CATALOG_ITEMS: CatalogItem[] = [
   // Core Controls, Atoms, Forms & Navigation
-  { slug: 'button', title: 'Button', meta: '75 variants · macOS & iOS', tier: 'free', group: 'core', href: '/docs/components/button' },
-  { slug: 'icon-button', title: 'Icon Button', meta: '36 variants · Centered + Badge', tier: 'free', group: 'core', href: '/docs/components/icon-button' },
-  { slug: 'toggle', title: 'Toggle', meta: '12 variants · Pressed State', tier: 'free', group: 'core', href: '/docs/components/toggle' },
-  { slug: 'toggle-group', title: 'Toggle Group', meta: '4 variants · Single & Multi', tier: 'free', group: 'core', href: '/docs/components/toggle-group' },
+  { slug: 'button', title: 'Button', meta: '75 variants · macOS & iOS', tier: 'free', group: 'core', href: '/docs/components/button', mobile: true },
+  { slug: 'icon-button', title: 'Icon Button', meta: '36 variants · Centered + Badge', tier: 'free', group: 'core', href: '/docs/components/icon-button', mobile: true },
+  { slug: 'toggle', title: 'Toggle', meta: '12 variants · Pressed State', tier: 'free', group: 'core', href: '/docs/components/toggle', mobile: true },
+  { slug: 'toggle-group', title: 'Toggle Group', meta: '4 variants · Single & Multi', tier: 'free', group: 'core', href: '/docs/components/toggle-group', mobile: true },
   { slug: 'button-group', title: 'Button Group', meta: '4 variants · Actions & Split CTA', tier: 'free', group: 'core', href: '/docs/components/button-group' },
-  { slug: 'pill-badge', title: 'Pill Badge', meta: '42 variants · Outline + Status Dot', tier: 'free', group: 'core', href: '/docs/components/pill-badge' },
-  { slug: 'input-field', title: 'Input Field', meta: '54 variants · Search & Composer', tier: 'free', group: 'core', href: '/docs/components/input-field' },
+  { slug: 'pill-badge', title: 'Pill Badge', meta: '42 variants · Outline + Status Dot', tier: 'free', group: 'core', href: '/docs/components/pill-badge', mobile: true },
+  { slug: 'input-field', title: 'Input Field', meta: '54 variants · Search & Composer', tier: 'free', group: 'core', href: '/docs/components/input-field', mobile: true },
   { slug: 'select', title: 'Select & Filter Pill', meta: '15 variants · Dropdown & Pills', tier: 'free', group: 'core', href: '/docs/components/select' },
   { slug: 'textarea', title: 'Textarea', meta: '21 variants · Counter & Validation', tier: 'free', group: 'core', href: '/docs/components/textarea' },
-  { slug: 'checkbox', title: 'Checkbox', meta: '15 variants · Indeterminate Ready', tier: 'free', group: 'core', href: '/docs/components/checkbox' },
-  { slug: 'switch', title: 'Switch', meta: '18 variants · macOS & iOS', tier: 'free', group: 'core', href: '/docs/components/switch' },
-  { slug: 'radio', title: 'Radio', meta: '36 variants · Standard & Cards', tier: 'free', group: 'core', href: '/docs/components/radio' },
+  { slug: 'checkbox', title: 'Checkbox', meta: '15 variants · Indeterminate Ready', tier: 'free', group: 'core', href: '/docs/components/checkbox', mobile: true },
+  { slug: 'switch', title: 'Switch', meta: '18 variants · macOS & iOS', tier: 'free', group: 'core', href: '/docs/components/switch', mobile: true },
+  { slug: 'radio', title: 'Radio', meta: '36 variants · Standard & Cards', tier: 'free', group: 'core', href: '/docs/components/radio', mobile: true },
   { slug: 'field', title: 'Field', meta: '6 variants · Label + Error Wrapper', tier: 'free', group: 'core', href: '/docs/components/field' },
   { slug: 'input-group', title: 'Input Group', meta: '6 variants · Prefix, Suffix, Action', tier: 'free', group: 'core', href: '/docs/components/input-group' },
-  { slug: 'input-otp', title: 'Input OTP', meta: '8 variants · 6-Digit Auto-Advance', tier: 'free', group: 'core', href: '/docs/components/input-otp' },
+  { slug: 'input-otp', title: 'Input OTP', meta: '8 variants · 6-Digit Auto-Advance', tier: 'free', group: 'core', href: '/docs/components/input-otp', mobile: true },
   { slug: 'app-sidebar', title: 'App Sidebar', meta: 'Cloudflare-style · Search & Collapse', tier: 'free', group: 'core', href: '/docs/components/app-sidebar' },
   { slug: 'sidebar-nav-item', title: 'Sidebar Nav Item', meta: '8 variants · Quiet Active & Brand', tier: 'free', group: 'core', href: '/docs/components/sidebar-nav-item' },
   { slug: 'top-rail-switcher', title: 'Top Rail Switcher', meta: '6 variants · Workspace Rail', tier: 'free', group: 'core', href: '/docs/components/top-rail-switcher' },
   { slug: 'breadcrumb', title: 'Breadcrumb', meta: '4 variants · 2 & 3 Level Trail', tier: 'free', group: 'core', href: '/docs/components/breadcrumb' },
-  { slug: 'tabs', title: 'Tabs & Segmented', meta: '8 variants · Pill & Underline', tier: 'free', group: 'core', href: '/docs/components/tabs' },
+  { slug: 'tabs', title: 'Tabs & Segmented', meta: '8 variants · Pill & Underline', tier: 'free', group: 'core', href: '/docs/components/tabs', mobile: true },
   { slug: 'pagination', title: 'Pagination', meta: '4 variants · Smart Ellipsis', tier: 'free', group: 'core', href: '/docs/components/pagination' },
-  { slug: 'avatar', title: 'Avatar', meta: '13 variants · 5 Sizes · 4 Tones', tier: 'free', group: 'core', href: '/docs/components/avatar' },
+  { slug: 'avatar', title: 'Avatar', meta: '13 variants · 5 Sizes · 4 Tones', tier: 'free', group: 'core', href: '/docs/components/avatar', mobile: true },
   { slug: 'kbd', title: 'Kbd', meta: '3 variants · Subtle, Outline, Dark', tier: 'free', group: 'core', href: '/docs/components/kbd' },
   { slug: 'label', title: 'Label', meta: '4 variants · Required & Optional', tier: 'free', group: 'core', href: '/docs/components/label' },
   { slug: 'separator', title: 'Separator', meta: '3 variants · Hairline & Labeled', tier: 'free', group: 'core', href: '/docs/components/separator' },
-  { slug: 'skeleton', title: 'Skeleton', meta: '4 variants · Line, Avatar, Card, Row', tier: 'free', group: 'core', href: '/docs/components/skeleton' },
-  { slug: 'slider', title: 'Slider', meta: '4 variants · macOS & iOS', tier: 'free', group: 'core', href: '/docs/components/slider' },
-  { slug: 'spinner', title: 'Spinner', meta: '6 variants · Bound to Icon Stroke', tier: 'free', group: 'core', href: '/docs/components/spinner' },
+  { slug: 'skeleton', title: 'Skeleton', meta: '4 variants · Line, Avatar, Card, Row', tier: 'free', group: 'core', href: '/docs/components/skeleton', mobile: true },
+  { slug: 'slider', title: 'Slider', meta: '4 variants · macOS & iOS', tier: 'free', group: 'core', href: '/docs/components/slider', mobile: true },
+  { slug: 'spinner', title: 'Spinner', meta: '6 variants · Bound to Icon Stroke', tier: 'free', group: 'core', href: '/docs/components/spinner', mobile: true },
   // Cards, Overlays, Menus & Chat Modules
-  { slug: 'card', title: 'Card', meta: '12 variants · Soft, Crisp, Glass', tier: 'free', group: 'modules', href: '/docs/components/card' },
-  { slug: 'kpi-card', title: 'KPI Card', meta: '12 variants · Sparkline & Executive', tier: 'free', group: 'modules', href: '/docs/components/kpi-card' },
-  { slug: 'alert', title: 'Alert Banner & Card', meta: '12 variants · Warning & Critical', tier: 'free', group: 'modules', href: '/docs/components/alert' },
+  { slug: 'card', title: 'Card', meta: '12 variants · Soft, Crisp, Glass', tier: 'free', group: 'modules', href: '/docs/components/card', mobile: true },
+  { slug: 'kpi-card', title: 'KPI Card', meta: '12 variants · Sparkline & Executive', tier: 'free', group: 'modules', href: '/docs/components/kpi-card', mobile: true },
+  { slug: 'alert', title: 'Alert Banner & Card', meta: '12 variants · Warning & Critical', tier: 'free', group: 'modules', href: '/docs/components/alert', mobile: true },
   { slug: 'app-integration-card', title: 'App Integration Card', meta: '4 variants · Connected & Available', tier: 'free', group: 'modules', href: '/docs/components/app-integration-card' },
-  { slug: 'info-member-tile', title: 'Info & Member Tile', meta: '4 variants · Roster & Key-Value', tier: 'free', group: 'modules', href: '/docs/components/info-member-tile' },
-  { slug: 'accordion', title: 'Accordion & Item', meta: '6 variants · Single & Multi', tier: 'free', group: 'modules', href: '/docs/components/accordion' },
+  { slug: 'info-member-tile', title: 'Info & Member Tile', meta: '4 variants · Roster & Key-Value', tier: 'free', group: 'modules', href: '/docs/components/info-member-tile', mobile: true },
+  { slug: 'accordion', title: 'Accordion & Item', meta: '6 variants · Single & Multi', tier: 'free', group: 'modules', href: '/docs/components/accordion', mobile: true },
   { slug: 'collapsible', title: 'Collapsible', meta: '4 variants · Disclosure Tray', tier: 'free', group: 'modules', href: '/docs/components/collapsible' },
-  { slug: 'empty', title: 'Empty State', meta: '4 variants · Onboarding Zero State', tier: 'free', group: 'modules', href: '/docs/components/empty' },
-  { slug: 'onboarding-auth-card', title: 'Onboarding Auth Card', meta: '8 variants · 4-Step Auth Flow', tier: 'free', group: 'modules', href: '/docs/components/onboarding-auth-card' },
+  { slug: 'empty', title: 'Empty State', meta: '4 variants · Onboarding Zero State', tier: 'free', group: 'modules', href: '/docs/components/empty', mobile: true },
+  { slug: 'onboarding-auth-card', title: 'Onboarding Auth Card', meta: '8 variants · 4-Step Auth Flow', tier: 'free', group: 'modules', href: '/docs/components/onboarding-auth-card', mobile: true },
   { slug: 'dialog', title: 'Modal & Dialog', meta: '10 variants · Scrim & Glass', tier: 'free', group: 'modules', href: '/docs/components/dialog' },
-  { slug: 'drawer', title: 'Drawer', meta: '4 variants · Medium & Large Detent', tier: 'free', group: 'modules', href: '/docs/components/drawer' },
-  { slug: 'sheet', title: 'Sheet', meta: '4 variants · Left & Right Panel', tier: 'free', group: 'modules', href: '/docs/components/sheet' },
-  { slug: 'toast', title: 'Toast', meta: '10 variants · 5 Tones incl. Glass', tier: 'free', group: 'modules', href: '/docs/components/toast' },
+  { slug: 'drawer', title: 'Drawer', meta: '4 variants · Medium & Large Detent', tier: 'free', group: 'modules', href: '/docs/components/drawer', mobile: true },
+  { slug: 'sheet', title: 'Sheet', meta: '4 variants · Left & Right Panel', tier: 'free', group: 'modules', href: '/docs/components/sheet', mobile: true },
+  { slug: 'toast', title: 'Toast', meta: '10 variants · 5 Tones incl. Glass', tier: 'free', group: 'modules', href: '/docs/components/toast', mobile: true },
   { slug: 'popover', title: 'Popover', meta: '6 variants · Filter & Glass', tier: 'free', group: 'modules', href: '/docs/components/popover' },
   { slug: 'hover-card', title: 'Hover Card', meta: '4 variants · Profile & Entity', tier: 'free', group: 'modules', href: '/docs/components/hover-card' },
   { slug: 'tooltip', title: 'Tooltip', meta: '8 variants · Dark/Light + Kbd', tier: 'free', group: 'modules', href: '/docs/components/tooltip' },
@@ -158,21 +248,21 @@ const CATALOG_ITEMS: CatalogItem[] = [
   { slug: 'context-menu', title: 'Context Menu', meta: '4 variants · Right-Click Actions', tier: 'free', group: 'modules', href: '/docs/components/context-menu' },
   { slug: 'command', title: 'Command', meta: '4 variants · ⌘K Search Palette', tier: 'free', group: 'modules', href: '/docs/components/command' },
   { slug: 'combobox', title: 'Combobox', meta: '4 variants · Searchable Select', tier: 'free', group: 'modules', href: '/docs/components/combobox' },
-  { slug: 'calendar', title: 'Calendar', meta: '4 variants · Single & Range Grid', tier: 'free', group: 'modules', href: '/docs/components/calendar' },
-  { slug: 'date-picker', title: 'Date Picker', meta: '4 variants · Floating Calendar', tier: 'free', group: 'modules', href: '/docs/components/date-picker' },
-  { slug: 'chat-thread-row', title: 'Chat Thread Row', meta: '6 variants · Active & Unread', tier: 'free', group: 'modules', href: '/docs/components/chat-thread-row' },
-  { slug: 'chat-bubble', title: 'Chat Bubble', meta: '4 variants · Incoming & Outgoing', tier: 'free', group: 'modules', href: '/docs/components/chat-bubble' },
+  { slug: 'calendar', title: 'Calendar', meta: '4 variants · Single & Range Grid', tier: 'free', group: 'modules', href: '/docs/components/calendar', mobile: true },
+  { slug: 'date-picker', title: 'Date Picker', meta: '4 variants · Floating Calendar', tier: 'free', group: 'modules', href: '/docs/components/date-picker', mobile: true },
+  { slug: 'chat-thread-row', title: 'Chat Thread Row', meta: '6 variants · Active & Unread', tier: 'free', group: 'modules', href: '/docs/components/chat-thread-row', mobile: true },
+  { slug: 'chat-bubble', title: 'Chat Bubble', meta: '4 variants · Incoming & Outgoing', tier: 'free', group: 'modules', href: '/docs/components/chat-bubble', mobile: true },
   // Pro Tables & Charts
   { slug: 'data-table', title: 'Data Table, Toolbar & Row', meta: '12 variants · Filter, Sort & Select', tier: 'pro', group: 'charts', href: '/docs/components/data-table' },
-  { slug: 'progress-meters', title: 'Progress & Credit Meters', meta: '6 variants · Linear, Channel & Ticks', tier: 'pro', group: 'charts', href: '/docs/components/progress-meters' },
-  { slug: 'step-line-chart-card', title: 'Step-Line Chart Card', meta: '8 variants · 4 Horizons · Orthogonal 90°', tier: 'pro', group: 'charts', href: '/docs/components/step-line-chart-card' },
-  { slug: 'vertical-bar-chart-card', title: 'Vertical Bar Chart Card', meta: '4 variants · Non-Neon Palette', tier: 'pro', group: 'charts', href: '/docs/components/vertical-bar-chart-card' },
+  { slug: 'progress-meters', title: 'Progress & Credit Meters', meta: '6 variants · Linear, Channel & Ticks', tier: 'pro', group: 'charts', href: '/docs/components/progress-meters', mobile: true },
+  { slug: 'step-line-chart-card', title: 'Step-Line Chart Card', meta: '8 variants · 4 Horizons · Orthogonal 90°', tier: 'pro', group: 'charts', href: '/docs/components/step-line-chart-card', mobile: true },
+  { slug: 'vertical-bar-chart-card', title: 'Vertical Bar Chart Card', meta: '4 variants · Non-Neon Palette', tier: 'pro', group: 'charts', href: '/docs/components/vertical-bar-chart-card', mobile: true },
   { slug: 'combo-bar-line-chart-card', title: 'Combo Bar + Line Chart', meta: '4 variants · Bars + SLA Trend', tier: 'pro', group: 'charts', href: '/docs/components/combo-bar-line-chart-card' },
-  { slug: 'area-chart-card', title: 'Area Chart Card', meta: '4 variants · Single & Multi Curves', tier: 'pro', group: 'charts', href: '/docs/components/area-chart-card' },
-  { slug: 'gauge-rings-card', title: 'Gauge & Concentric Rings', meta: '6 variants · Rings & Semi-Gauge', tier: 'pro', group: 'charts', href: '/docs/components/gauge-rings-card' },
+  { slug: 'area-chart-card', title: 'Area Chart Card', meta: '4 variants · Single & Multi Curves', tier: 'pro', group: 'charts', href: '/docs/components/area-chart-card', mobile: true },
+  { slug: 'gauge-rings-card', title: 'Gauge & Concentric Rings', meta: '6 variants · Rings & Semi-Gauge', tier: 'pro', group: 'charts', href: '/docs/components/gauge-rings-card', mobile: true },
   { slug: 'heatmap-grid-card', title: 'Heatmap & Calendar Grid', meta: '6 variants · 5-Level Intensity', tier: 'pro', group: 'charts', href: '/docs/components/heatmap-grid-card' },
   { slug: 'sankey-scatter-card', title: 'Sankey & Scatter Charts', meta: '4 variants · Flow & Clusters', tier: 'pro', group: 'charts', href: '/docs/components/sankey-scatter-card' },
-  { slug: 'acquisition-funnel-card', title: 'Acquisition Funnel Card', meta: '2 variants · 4-Stage Funnel', tier: 'pro', group: 'charts', href: '/docs/components/acquisition-funnel-card' }
+  { slug: 'acquisition-funnel-card', title: 'Acquisition Funnel Card', meta: '2 variants · 4-Stage Funnel', tier: 'pro', group: 'charts', href: '/docs/components/acquisition-funnel-card', mobile: true }
 ];
 
 const FEATURED_ICONS = [
@@ -195,10 +285,12 @@ const FEATURED_ICONS = [
 ];
 
 export default function ComponentsCatalogPage() {
-  const { density, surface, theme, toggleTheme } = useNftr();
+  const { density, setDensity, surface, setSurface, theme, toggleTheme } = useNftr();
+  const [platform, setPlatform] = React.useState<PlatformMode>('desktop');
+  const [section, setSection] = React.useState<SectionFilter>('all');
   const [query, setQuery] = React.useState('');
   const [filter, setFilter] = React.useState<TierFilter>('all');
-  const [collapsed, setCollapsed] = React.useState(false);
+  const [collapsed, setCollapsed] = React.useState(true);
   const [showStickyControls, setShowStickyControls] = React.useState(false);
   const filterBarRef = React.useRef<HTMLDivElement>(null);
 
@@ -216,6 +308,9 @@ export default function ComponentsCatalogPage() {
   }, []);
 
   const visibleItems = CATALOG_ITEMS.filter(item => {
+    if (platform === 'mobile' && !item.mobile) return false;
+    if (section !== 'all' && section !== 'templates' && item.group !== section) return false;
+    if (section === 'templates') return false;
     if (filter !== 'all' && item.tier !== filter) return false;
     if (!query.trim()) return true;
     const q = query.toLowerCase();
@@ -226,17 +321,116 @@ export default function ComponentsCatalogPage() {
   const moduleItems = visibleItems.filter(i => i.group === 'modules');
   const chartItems = visibleItems.filter(i => i.group === 'charts');
 
+  const gridColsClass =
+    platform === 'mobile'
+      ? 'grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3'
+      : 'grid grid-cols-1 gap-5 md:grid-cols-2';
+
+  const renderToolbarControls = (compact?: boolean) => (
+    <div className="flex flex-wrap items-center gap-2">
+      {/* Desktop / Mobile Segmented Toggle */}
+      <div className="inline-flex items-center rounded-[9px] bg-[#F4F4F6] p-1 dark:bg-[#1A1A21]">
+        {(
+          [
+            { id: 'desktop', label: 'Desktop', icon: DESKTOP_ICON },
+            { id: 'mobile', label: 'Mobile', icon: MOBILE_ICON }
+          ] as { id: PlatformMode; label: string; icon: React.ReactNode }[]
+        ).map(mode => {
+          const active = platform === mode.id;
+          return (
+            <button
+              key={mode.id}
+              type="button"
+              onClick={() => setPlatform(mode.id)}
+              className={cn(
+                'inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] px-2.5 py-1 text-[12.5px] font-medium transition-all',
+                active
+                  ? 'bg-[var(--nftr-surface-elevated)] text-[var(--nftr-text-strong)] shadow-xs'
+                  : 'text-[var(--nftr-text-secondary)] hover:text-[var(--nftr-text-strong)]'
+              )}
+            >
+              {mode.icon}
+              <span>{mode.label}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Section Dropdown */}
+      <FilterDropdown<SectionFilter>
+        label="Section"
+        value={section}
+        onChange={setSection}
+        options={[
+          { value: 'all', label: 'All' },
+          { value: 'core', label: 'Core' },
+          { value: 'modules', label: 'Modules' },
+          { value: 'charts', label: 'Data & Charts' },
+          { value: 'templates', label: 'Templates' }
+        ]}
+      />
+
+      {/* Style Dropdown */}
+      <FilterDropdown<NftrSurface>
+        label="Style"
+        value={surface}
+        onChange={setSurface}
+        options={[
+          { value: 'soft', label: 'Soft' },
+          { value: 'crisp', label: 'Crisp' },
+          { value: 'glass', label: 'Glass' }
+        ]}
+      />
+
+      {/* Density Dropdown */}
+      {!compact && (
+        <FilterDropdown<NftrDensity>
+          label="Density"
+          value={density}
+          onChange={setDensity}
+          options={[
+            { value: 'relaxed', label: 'Relaxed' },
+            { value: 'normal', label: 'Normal' },
+            { value: 'tight', label: 'Tight' }
+          ]}
+        />
+      )}
+
+      {/* Tier Dropdown */}
+      {!compact && (
+        <FilterDropdown<TierFilter>
+          label="Tier"
+          value={filter}
+          onChange={setFilter}
+          options={[
+            { value: 'all', label: `All (${CATALOG_ITEMS.length})` },
+            { value: 'free', label: `Free (${CATALOG_ITEMS.filter(i => i.tier === 'free').length})` },
+            { value: 'pro', label: `Pro (${CATALOG_ITEMS.filter(i => i.tier === 'pro').length})` }
+          ]}
+        />
+      )}
+    </div>
+  );
+
   const renderCard = (item: CatalogItem) => (
-    <div key={item.slug} className="group flex flex-col gap-3">
-      <DemoStage
-        className={cn(
-          'flex aspect-[4/3] w-full items-center justify-center rounded-[16px] p-6 transition-all',
-          surface === 'soft' && '!bg-[#F4F4F6] dark:!bg-[#1A1A21]',
-          surface === 'crisp' && 'border border-[var(--nftr-border-default)] bg-[#FAFAFA] dark:bg-[#18181F]',
-          surface === 'glass' && 'rounded-[16px]'
-        )}
-      >
-        <div className="flex w-full items-center justify-center">
+    <DemoStage
+      key={item.slug}
+      className={cn(
+        'group flex flex-col justify-between rounded-[16px] p-5 transition-all',
+        platform === 'mobile' ? 'aspect-[4/5]' : 'aspect-[4/3]',
+        surface === 'soft' && '!bg-[#F4F4F6] dark:!bg-[#1A1A21]',
+        surface === 'crisp' && 'border border-[var(--nftr-border-default)] bg-[#FAFAFA] dark:bg-[#18181F]',
+        surface === 'glass' && 'rounded-[16px]'
+      )}
+    >
+      <div className="flex flex-1 items-center justify-center overflow-hidden px-2 py-2">
+        <div
+          className={cn(
+            'flex w-full items-center justify-center',
+            platform === 'mobile' &&
+              'max-w-[260px] rounded-[20px] bg-[var(--nftr-surface-elevated)] px-3.5 py-5 shadow-xs'
+          )}
+        >
               {item.slug === 'button' && <MiniButtonDemo density={density} />}
               {item.slug === 'icon-button' && <MiniIconButtonDemo density={density} />}
               {item.slug === 'toggle' && (
@@ -521,24 +715,25 @@ export default function ComponentsCatalogPage() {
               {item.slug === 'heatmap-grid-card' && <MiniHeatmapDemo />}
               {item.slug === 'sankey-scatter-card' && <MiniSankeyDemo />}
               {item.slug === 'acquisition-funnel-card' && <MiniFunnelDemo />}
-            </div>
-      </DemoStage>
+        </div>
+      </div>
 
+      {/* Unified Card Footer (Title + Meta + Action inside the card) */}
       <Link
         href={item.href}
-        className="flex items-center justify-between gap-2 px-0.5 transition-colors hover:opacity-80 no-underline"
+        className="mt-2 flex items-center justify-between gap-3 pt-2 no-underline"
       >
-        <div>
-          <h3 className="text-[14px] font-semibold text-[var(--nftr-text-strong)] group-hover:text-[var(--nftr-brand-primary)]">
+        <div className="min-w-0">
+          <h3 className="truncate text-[14px] font-semibold text-[var(--nftr-text-strong)] group-hover:text-[var(--nftr-brand-primary)]">
             {item.title}
           </h3>
-          <p className="text-[12px] text-[var(--nftr-text-muted)]">{item.meta}</p>
+          <p className="truncate text-[12px] text-[var(--nftr-text-muted)]">{item.meta}</p>
         </div>
-        <span className="text-[12px] font-medium text-[var(--nftr-text-muted)] group-hover:text-[var(--nftr-brand-primary)]">
-          {item.tier === 'pro' ? 'Pro →' : '→'}
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[var(--nftr-surface-elevated)] text-[12px] font-medium text-[var(--nftr-text-secondary)] transition-colors group-hover:text-[var(--nftr-brand-primary)]">
+          →
         </span>
       </Link>
-    </div>
+    </DemoStage>
   );
 
   return (
@@ -577,42 +772,16 @@ export default function ComponentsCatalogPage() {
       <div className="flex min-w-0 flex-col">
         {/* Sticky Top Bar (Right utilities at top; left filter controls dock in when scrolled) */}
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 bg-[var(--nftr-surface-canvas)]/88 px-6 backdrop-blur-md lg:px-10">
-          {/* Left: Docked Filter & Section Controls (visible after scrolling past inline bar) */}
+          {/* Left: Docked Filter & Dropdown Controls (visible after scrolling past inline bar) */}
           <div
             className={cn(
-              'flex min-w-0 items-center gap-2.5 transition-all duration-200',
+              'flex min-w-0 items-center transition-all duration-200',
               showStickyControls
                 ? 'pointer-events-auto translate-y-0 opacity-100'
                 : 'pointer-events-none -translate-y-1 opacity-0'
             )}
           >
-            <div className="hidden items-center rounded-[8px] bg-[#F4F4F6] p-1 dark:bg-[#1A1A21] sm:inline-flex">
-              {(
-                [
-                  ['all', `All (${CATALOG_ITEMS.length})`],
-                  ['free', `Free`],
-                  ['pro', `Pro`]
-                ] as const
-              ).map(([k, lbl]) => (
-                <button
-                  key={k}
-                  type="button"
-                  onClick={() => setFilter(k)}
-                  className={cn(
-                    'cursor-pointer rounded-[6px] px-2.5 py-1 text-[12px] font-medium transition-all',
-                    filter === k
-                      ? 'bg-[var(--nftr-surface-elevated)] text-[var(--nftr-text-strong)]'
-                      : 'text-[var(--nftr-text-secondary)] hover:text-[var(--nftr-text-strong)]'
-                  )}
-                >
-                  {lbl}
-                </button>
-              ))}
-            </div>
-
-            <div className="hidden xl:block">
-              <DemoControls />
-            </div>
+            {renderToolbarControls(true)}
           </div>
 
           {/* Right: Always-visible Utility Actions */}
@@ -657,153 +826,87 @@ export default function ComponentsCatalogPage() {
 
         {/* Main Content */}
         <main className="flex min-w-0 flex-col gap-10 px-6 pb-12 pt-4 lg:px-10">
-          {/* Hero Headline + Inline Filter Bar */}
-          <section className="flex flex-col gap-5">
-            <div>
-              <h1 className="text-[28px] font-semibold leading-9 tracking-[-0.025em] text-[var(--nftr-text-strong)] sm:text-[32px] sm:leading-10">
-                Components
-              </h1>
-              <p className="mt-1.5 max-w-[640px] text-[14px] leading-[var(--nftr-leading-14)] text-[var(--nftr-text-secondary)]">
-                Explore NFTR&apos;s 2-layer architecture: 66 interactive Foundation &amp; Product
-                components, 541 tokens, and 57 stroke icons—switch density and surface looks live.
-              </p>
-            </div>
+          {/* Simple Hero Headline + Dropdown Filter Bar */}
+          <section className="flex flex-col gap-4">
+            <h1 className="max-w-[540px] text-[26px] font-semibold leading-[32px] tracking-[-0.025em] text-[var(--nftr-text-strong)] sm:text-[30px] sm:leading-[36px]">
+              Agent-ready UI for NFTR —
+              <br />
+              one file each, zero lock-in.
+            </h1>
 
-            {/* Inline Filter + Density/Surface Controls + Section Jump Links (observed for sticky dock) */}
-            <div ref={filterBarRef} className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <label className="relative flex h-8.5 w-[220px] items-center rounded-[8px] bg-[#F4F4F6] px-2.5 focus-within:shadow-[var(--nftr-effect-macos-focus-ring)] dark:bg-[#1A1A21]">
-                  <SearchIcon size={14} className="mr-2 text-[var(--nftr-text-muted)]" />
-                  <input
-                    type="search"
-                    value={query}
-                    onChange={e => setQuery(e.target.value)}
-                    placeholder="Filter 62 components..."
-                    className="w-full border-0 bg-transparent text-[13px] text-[var(--nftr-text-strong)] outline-none placeholder:text-[var(--nftr-text-muted)]"
-                  />
-                </label>
+            {/* Inline Controls Bar (observed for sticky dock) */}
+            <div ref={filterBarRef} className="flex flex-wrap items-center justify-between gap-3 pt-1">
+              {renderToolbarControls(false)}
 
-                <div className="inline-flex rounded-[8px] bg-[#F4F4F6] p-1 dark:bg-[#1A1A21]">
-                  {(
-                    [
-                      ['all', `All (${CATALOG_ITEMS.length})`],
-                      ['free', `Free (${CATALOG_ITEMS.filter(i => i.tier === 'free').length})`],
-                      ['pro', `Pro (${CATALOG_ITEMS.filter(i => i.tier === 'pro').length})`]
-                    ] as const
-                  ).map(([k, lbl]) => (
-                    <button
-                      key={k}
-                      type="button"
-                      onClick={() => setFilter(k)}
-                      className={cn(
-                        'cursor-pointer rounded-[6px] px-2.5 py-1 text-[12px] font-medium transition-all',
-                        filter === k
-                          ? 'bg-[var(--nftr-surface-elevated)] text-[var(--nftr-text-strong)]'
-                          : 'text-[var(--nftr-text-secondary)] hover:text-[var(--nftr-text-strong)]'
-                      )}
-                    >
-                      {lbl}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3">
-                <DemoControls />
-
-                <nav aria-label="Catalog sections" className="hidden items-center gap-1 text-[12px] xl:flex">
-                  {[
-                    ['#foundation', 'Foundation'],
-                    ['#core', 'Core'],
-                    ['#modules', 'Modules'],
-                    ['#charts', 'Charts'],
-                    ['#templates', 'Templates']
-                  ].map(([href, lbl]) => (
-                    <a
-                      key={href}
-                      href={href}
-                      className="rounded-[6px] px-2 py-1 font-medium text-[var(--nftr-text-secondary)] transition-colors hover:bg-[#F4F4F6] hover:text-[var(--nftr-text-strong)] dark:hover:bg-[#1A1A21] no-underline"
-                    >
-                      {lbl}
-                    </a>
-                  ))}
-                </nav>
-              </div>
+              <label className="relative flex h-8 w-[200px] items-center rounded-[8px] bg-[#F4F4F6] px-2.5 focus-within:shadow-[var(--nftr-effect-macos-focus-ring)] dark:bg-[#1A1A21]">
+                <SearchIcon size={13} className="mr-2 text-[var(--nftr-text-muted)]" />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={e => setQuery(e.target.value)}
+                  placeholder="Search components..."
+                  className="w-full border-0 bg-transparent text-[12.5px] text-[var(--nftr-text-strong)] outline-none placeholder:text-[var(--nftr-text-muted)]"
+                />
+              </label>
             </div>
           </section>
 
-        {/* 1. Foundation Bento Box (Blends directly on main canvas) */}
-        {!query.trim() && filter !== 'pro' && (
-          <section id="foundation" className="flex flex-col gap-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-[18px] font-semibold text-[var(--nftr-text-strong)]">
-                Foundation
-              </h2>
-              <span className="text-[12px] text-[var(--nftr-text-muted)]">
-                541 Variables · 34 Text Styles · 57 Stroke Icons · 3 Looks
-              </span>
-            </div>
-
-            <FoundationBento />
-          </section>
-        )}
-
-        {/* 2. Core Controls, Atoms, Forms & Navigation (2 Columns, 4:3) */}
+        {/* 1. Core Controls, Atoms, Forms & Navigation */}
         {coreItems.length > 0 && (
           <section id="core" className="flex flex-col gap-4">
             <div className="flex items-baseline justify-between">
-              <h2 className="text-[18px] font-semibold text-[var(--nftr-text-strong)]">
+              <h2 className="text-[16px] font-semibold text-[var(--nftr-text-strong)]">
                 Core Controls &amp; Forms
               </h2>
               <span className="font-mono text-[12px] text-[var(--nftr-text-muted)]">
                 {coreItems.length} components
               </span>
             </div>
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div className={gridColsClass}>
               {coreItems.map(renderCard)}
             </div>
           </section>
         )}
 
-        {/* 3. Cards, Overlays, Menus & Chat Modules (2 Columns, 4:3) */}
+        {/* 2. Cards, Overlays, Menus & Chat Modules */}
         {moduleItems.length > 0 && (
           <section id="modules" className="flex flex-col gap-4">
             <div className="flex items-baseline justify-between">
-              <h2 className="text-[18px] font-semibold text-[var(--nftr-text-strong)]">
+              <h2 className="text-[16px] font-semibold text-[var(--nftr-text-strong)]">
                 Cards, Overlays &amp; Chat
               </h2>
               <span className="font-mono text-[12px] text-[var(--nftr-text-muted)]">
                 {moduleItems.length} components
               </span>
             </div>
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div className={gridColsClass}>
               {moduleItems.map(renderCard)}
             </div>
           </section>
         )}
 
-        {/* 4. Pro Data & Charts (2 Columns, 4:3) */}
+        {/* 3. Pro Data & Charts */}
         {chartItems.length > 0 && (
           <section id="charts" className="flex flex-col gap-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="text-[18px] font-semibold text-[var(--nftr-text-strong)]">
+              <h2 className="text-[16px] font-semibold text-[var(--nftr-text-strong)]">
                 Data &amp; Charts
               </h2>
               <span className="text-[12px] text-[var(--nftr-text-muted)]">
-                @nftr-pro · {chartItems.length} interactive components
+                {chartItems.length} interactive components
               </span>
             </div>
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div className={gridColsClass}>
               {chartItems.map(renderCard)}
             </div>
           </section>
         )}
 
-        {/* 5. Product Templates Showcase (2 Columns, 4:3) */}
-        {!query.trim() && filter !== 'free' && (
+        {/* 4. Product Templates Showcase */}
+        {!query.trim() && filter !== 'free' && (section === 'all' || section === 'templates') && (
           <section id="templates" className="flex flex-col gap-4 pb-8">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-[18px] font-semibold text-[var(--nftr-text-strong)]">
+              <h2 className="text-[16px] font-semibold text-[var(--nftr-text-strong)]">
                 Product Templates
               </h2>
               <Link href="/blocks" className="text-[13px] font-medium text-[var(--nftr-brand-primary)] no-underline hover:underline">
@@ -811,7 +914,7 @@ export default function ComponentsCatalogPage() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div className={gridColsClass}>
               {[
                 {
                   title: 'PulseGrid · Active Telemetry Overview',
@@ -827,12 +930,15 @@ export default function ComponentsCatalogPage() {
                 <Link
                   key={tpl.title}
                   href="/blocks"
-                  className="group flex flex-col gap-3 no-underline"
+                  className={cn(
+                    'group flex flex-col justify-between rounded-[16px] bg-[#F4F4F6] p-5 transition-colors dark:bg-[#1A1A21] no-underline',
+                    platform === 'mobile' ? 'aspect-[4/5]' : 'aspect-[4/3]'
+                  )}
                 >
-                  <div className="flex aspect-[4/3] flex-col justify-between rounded-[16px] bg-[#F4F4F6] p-6 transition-colors dark:bg-[#1A1A21]">
+                  <div className="flex flex-1 flex-col justify-between py-2">
                     <div className="flex items-center justify-between text-[12px] font-medium text-[var(--nftr-text-muted)]">
                       <span>{tpl.meta}</span>
-                      <span className="font-mono text-[11px]">Relaxed Mode</span>
+                      <span className="font-mono text-[11px]">{platform === 'mobile' ? 'Mobile' : 'Desktop'}</span>
                     </div>
                     <div className="grid grid-cols-3 gap-3">
                       <div className="h-24 rounded-[12px] bg-[var(--nftr-surface-elevated)] p-3.5">
@@ -845,14 +951,14 @@ export default function ComponentsCatalogPage() {
                       </div>
                     </div>
                   </div>
-                  <div className="flex items-center justify-between px-0.5">
-                    <div>
-                      <h3 className="text-[14px] font-semibold text-[var(--nftr-text-strong)] group-hover:text-[var(--nftr-brand-primary)]">
+                  <div className="mt-2 flex items-center justify-between gap-3 pt-2">
+                    <div className="min-w-0">
+                      <h3 className="truncate text-[14px] font-semibold text-[var(--nftr-text-strong)] group-hover:text-[var(--nftr-brand-primary)]">
                         {tpl.title}
                       </h3>
-                      <p className="text-[12px] text-[var(--nftr-text-muted)]">{tpl.desc}</p>
+                      <p className="truncate text-[12px] text-[var(--nftr-text-muted)]">{tpl.desc}</p>
                     </div>
-                    <span className="text-[12px] text-[var(--nftr-text-muted)] group-hover:text-[var(--nftr-brand-primary)]">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[var(--nftr-surface-elevated)] text-[12px] text-[var(--nftr-text-secondary)] group-hover:text-[var(--nftr-brand-primary)]">
                       →
                     </span>
                   </div>
