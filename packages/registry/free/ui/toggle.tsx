@@ -18,7 +18,7 @@ const toggleVariants = cva(
         default:
           'border border-transparent bg-transparent text-[var(--nftr-text-secondary)] hover:bg-[var(--nftr-surface-control)] hover:text-[var(--nftr-text-strong)] data-[state=on]:bg-[var(--nftr-surface-control)] data-[state=on]:text-[var(--nftr-text-strong)]',
         outline:
-          'border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] text-[var(--nftr-text-secondary)] shadow-[var(--nftr-effect-button-secondary-tactile)] hover:bg-[var(--nftr-surface-subtle)] hover:text-[var(--nftr-text-strong)] data-[state=on]:border-[var(--nftr-brand-primary)] data-[state=on]:bg-[var(--nftr-primitives-color-purple-light-2)] data-[state=on]:text-[var(--nftr-brand-primary)] dark:data-[state=on]:bg-[var(--nftr-brand-primary)]/20'
+          'border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] text-[var(--nftr-text-secondary)] shadow-[var(--nftr-effect-button-secondary-tactile)] hover:bg-[var(--nftr-surface-subtle)] hover:text-[var(--nftr-text-strong)] data-[state=on]:border-[var(--nftr-brand-primary)] data-[state=on]:bg-[var(--nftr-brand-primary-soft)] data-[state=on]:text-[var(--nftr-brand-primary)]'
       },
       density: {
         tight: 'h-7 px-2',

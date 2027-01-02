@@ -146,7 +146,7 @@ function FilterDropdown<T extends string>({
       <button
         type="button"
         onClick={() => setOpen(o => !o)}
-        className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[8px] px-2.5 text-[12.5px] font-medium text-[var(--nftr-text-secondary)] transition-colors hover:bg-[#F4F4F6] hover:text-[var(--nftr-text-strong)] dark:hover:bg-[#1A1A21]"
+        className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[8px] px-2.5 text-[12.5px] font-medium text-[var(--nftr-text-secondary)] transition-colors hover:bg-[#F4F4F6] hover:text-[var(--nftr-text-strong)] dark:hover:bg-[#262630]"
       >
         {label && <span className="text-[var(--nftr-text-muted)]">{label}</span>}
         <span className="text-[var(--nftr-text-strong)]">{activeLabel}</span>
@@ -168,8 +168,8 @@ function FilterDropdown<T extends string>({
                 className={cn(
                   'flex w-full cursor-pointer items-center justify-between gap-3 rounded-[8px] px-2.5 py-1.5 text-left text-[12.5px] font-medium transition-colors',
                   active
-                    ? 'bg-[#F4F4F6] text-[var(--nftr-text-strong)] dark:bg-[#1A1A21]'
-                    : 'text-[var(--nftr-text-secondary)] hover:bg-[#F4F4F6]/70 hover:text-[var(--nftr-text-strong)] dark:hover:bg-[#1A1A21]/70'
+                    ? 'bg-[#F4F4F6] text-[var(--nftr-text-strong)] dark:bg-[#262630]'
+                    : 'text-[var(--nftr-text-secondary)] hover:bg-[#F4F4F6]/80 hover:text-[var(--nftr-text-strong)] dark:hover:bg-[#262630]/70'
                 )}
               >
                 <span>{opt.label}</span>
@@ -438,8 +438,8 @@ export default function ComponentsCatalogPage() {
       className={cn(
         'group flex flex-col justify-between rounded-[18px] p-1.5 transition-all',
         platform === 'mobile' ? 'aspect-[4/5]' : 'aspect-[4/3]',
-        surface === 'soft' && '!bg-[#F4F4F6] dark:!bg-[#1A1A21]',
-        surface === 'crisp' && 'border border-[var(--nftr-border-default)] bg-[#F4F4F6] dark:bg-[#1A1A21]',
+        surface === 'soft' && '!bg-[#F4F4F6] hover:!bg-[#ECECF0] dark:!bg-[#18181E] dark:hover:!bg-[#1F1F27]',
+        surface === 'crisp' && 'border border-[var(--nftr-border-default)] bg-[#F4F4F6] hover:border-[#D4D4D8] dark:bg-[#18181E] dark:hover:border-[#3A3A46]',
         surface === 'glass' && 'rounded-[18px]'
       )}
     >
@@ -448,8 +448,8 @@ export default function ComponentsCatalogPage() {
         className={cn(
           'flex flex-1 items-center justify-center overflow-hidden rounded-[13px] px-4 py-4 transition-colors',
           surface === 'glass'
-            ? 'bg-white/75 backdrop-blur-md dark:bg-[#121216]/75'
-            : 'bg-[#FFFFFF] dark:bg-[#121216]',
+            ? 'bg-white/75 backdrop-blur-md dark:bg-[#111115]/75'
+            : 'bg-[#FFFFFF] dark:bg-[#111115]',
           surface === 'crisp' && 'border border-[var(--nftr-border-default)]'
         )}
       >
@@ -757,7 +757,7 @@ export default function ComponentsCatalogPage() {
           </h3>
           <p className="truncate text-[12px] text-[var(--nftr-text-muted)]">{item.meta}</p>
         </div>
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#FFFFFF] text-[12px] font-medium text-[var(--nftr-text-secondary)] transition-colors group-hover:text-[var(--nftr-brand-primary)] dark:bg-[#22222B]">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#FFFFFF] text-[12px] font-medium text-[var(--nftr-text-secondary)] transition-colors group-hover:bg-[var(--nftr-brand-primary)] group-hover:text-[var(--nftr-text-inverse)] dark:bg-[#24242E]">
           →
         </span>
       </Link>
@@ -831,14 +831,14 @@ export default function ComponentsCatalogPage() {
               onClick={toggleTheme}
               title={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} mode`}
               aria-label={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} mode`}
-              className="flex h-8.5 w-8.5 cursor-pointer items-center justify-center rounded-[8px] bg-[#F4F4F6] text-[var(--nftr-text-strong)] transition-colors hover:bg-[var(--nftr-surface-control)] dark:bg-[#1A1A21]"
+              className="flex h-8.5 w-8.5 cursor-pointer items-center justify-center rounded-[8px] bg-[#F4F4F6] text-[var(--nftr-text-strong)] transition-colors hover:bg-[#EAEAEF] dark:bg-[#1A1A21] dark:hover:bg-[#262630]"
             >
               <GlobeIcon size={15} />
             </button>
 
             <Link
               href="/pricing"
-              className="inline-flex h-8.5 items-center gap-1.5 rounded-[8px] bg-[#F4F4F6] px-3 text-[12.5px] font-medium text-[var(--nftr-text-strong)] transition-colors hover:bg-[var(--nftr-surface-control)] dark:bg-[#1A1A21] no-underline"
+              className="inline-flex h-8.5 items-center gap-1.5 rounded-[8px] bg-[#F4F4F6] px-3 text-[12.5px] font-medium text-[var(--nftr-text-strong)] transition-colors hover:bg-[#EAEAEF] dark:bg-[#1A1A21] dark:hover:bg-[#262630] no-underline"
             >
               <SparklesIcon size={13} className="text-[var(--nftr-brand-primary)]" />
               <span>Get Pro</span>
