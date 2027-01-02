@@ -49,7 +49,7 @@ export function Card({
           className={cn(
             'flex items-start justify-between gap-4',
             pad,
-            showDivider ? 'border-b border-[var(--nftr-border-subtle)]' : 'pb-0'
+            showDivider ? 'border-b border-[var(--nftr-border-subtle)]' : children ? 'pb-0' : ''
           )}
         >
           <div className="flex flex-col gap-1">

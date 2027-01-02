@@ -78,6 +78,17 @@
     color: var(--nftr-text-primary);
     margin: 0;
   }
+
+  ::selection {
+    background-color: #161616;
+    color: #FFFFFF;
+  }
+
+  .dark ::selection,
+  [data-theme="dark"] ::selection {
+    background-color: #F4F4F6;
+    color: #161616;
+  }
 }
 
 /* ==========================================================================

@@ -614,7 +614,14 @@ export default function ComponentsCatalogPage() {
                 </div>
               )}
               {item.slug === 'card' && (
-                <Card variant="elevated" density={density} title="Elevated Soft" footerMeta="Look 2" className="w-[220px]" />
+                <Card
+                  variant="elevated"
+                  density={density}
+                  title="Edge Cluster"
+                  description="14 active regions"
+                  footerMeta="99.98% uptime"
+                  className="w-[235px]"
+                />
               )}
               {item.slug === 'kpi-card' && (
                 <KpiCard layout="compact" density={density} label="P95 Latency" value="38 ms" trend="-11%" className="w-[220px]" />
