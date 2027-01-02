@@ -27,7 +27,7 @@ const STROKE_MAP: Record<NftrDensity, string> = {
 
 export function NftrProvider({ children }: { children: React.ReactNode }) {
   const [density, setDensity] = React.useState<NftrDensity>('relaxed');
-  const [surface, setSurface] = React.useState<NftrSurface>('crisp');
+  const [surface, setSurface] = React.useState<NftrSurface>('soft');
   const [theme, setTheme] = React.useState<NftrTheme>('light');
 
   // Lock the main website shell permanently to "relaxed" density.

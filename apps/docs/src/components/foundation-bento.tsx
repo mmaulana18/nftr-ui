@@ -18,7 +18,6 @@ import {
   SparklesIcon,
   ZapIcon
 } from '@nftr/icons';
-import { PillBadge } from '@/components/nftr';
 import { CopyButton } from '@/components/copy-button';
 import { DemoStage } from '@/components/demo-stage';
 import { useNftr, type NftrDensity, type NftrSurface } from '@/components/nftr-provider';
@@ -68,33 +67,38 @@ export function FoundationBento() {
   };
 
   return (
-    <DemoStage className="rounded-[18px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-subtle)] p-4 sm:p-5">
-      <div className="grid min-h-[calc(100vh-260px)] grid-cols-1 gap-3.5 md:grid-cols-12 md:auto-rows-[minmax(145px,1fr)]">
+    <DemoStage
+      className={cn(
+        'transition-all',
+        surface === 'glass'
+          ? 'rounded-[18px] p-4 sm:p-5'
+          : '!bg-transparent !border-transparent p-0'
+      )}
+    >
+      <div className="grid min-h-[calc(100vh-250px)] grid-cols-1 gap-4 md:grid-cols-12 md:auto-rows-[minmax(145px,1fr)]">
         {/* 1. Hero Foundation Overview Tile (Top-Left, Wide + Tall) */}
-        <div className="nftr-surface-elevated flex flex-col justify-between gap-4 rounded-[14px] border border-[var(--nftr-border-default)] p-6 md:col-span-6 md:row-span-2">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <PillBadge tone="purple" showDot>
-              NFTR Foundation · v1.0
-            </PillBadge>
-            <span className="font-mono text-[11px] text-[var(--nftr-text-muted)]">
+        <div className="nftr-surface-elevated flex flex-col justify-between gap-4 rounded-[16px] p-6 md:col-span-6 md:row-span-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] font-medium text-[var(--nftr-text-muted)]">
+            <span>NFTR Foundation · v1.0</span>
+            <span className="font-mono text-[11px]">
               {theme === 'dark' ? 'Dark' : 'Light'} · {surface} · {density}
             </span>
           </div>
 
           <div>
-            <h3 className="text-[28px] font-semibold leading-[34px] tracking-[-0.03em] text-[var(--nftr-text-strong)] sm:text-[32px] sm:leading-[38px]">
+            <h3 className="text-[28px] font-semibold leading-[34px] tracking-[-0.03em] text-[var(--nftr-text-strong)] sm:text-[34px] sm:leading-[40px]">
               One token engine.
               <br />
               66 open-code components.
             </h3>
-            <p className="mt-3 max-w-[440px] text-[13.5px] leading-[21px] text-[var(--nftr-text-secondary)]">
+            <p className="mt-3 max-w-[440px] text-[14px] leading-[22px] text-[var(--nftr-text-secondary)]">
               Synced from Figma <strong>NFTR COMPONENT</strong> into W3C DTCG JSON and CSS
               variables—zero raw hex values, zero runtime lock-in.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--nftr-border-subtle)] pt-4">
-            <div className="flex items-center gap-2 rounded-[9px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-flat)] py-1.5 pr-2 pl-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <div className="flex items-center gap-2 rounded-[10px] bg-[var(--nftr-surface-control)] py-1.5 pr-2 pl-3">
               <code className="font-mono text-[12px] font-medium text-[var(--nftr-text-strong)]">
                 npx shadcn add @nftr/theme
               </code>
@@ -102,7 +106,7 @@ export function FoundationBento() {
             </div>
             <Link
               href="/docs/installation"
-              className="text-[12.5px] font-medium text-[var(--nftr-brand-primary)] no-underline hover:underline"
+              className="text-[13px] font-medium text-[var(--nftr-brand-primary)] no-underline hover:underline"
             >
               Read token spec →
             </Link>
@@ -110,17 +114,15 @@ export function FoundationBento() {
         </div>
 
         {/* 2. Color Tokens Interactive Tile (Tall Vertical Pill Stack) */}
-        <div className="nftr-surface-elevated flex flex-col justify-between gap-3 rounded-[14px] border border-[var(--nftr-border-default)] p-5 md:col-span-3 md:row-span-2">
-          <div className="flex items-center justify-between">
+        <div className="nftr-surface-elevated flex flex-col justify-between gap-3 rounded-[16px] p-5 md:col-span-3 md:row-span-2">
+          <div className="flex items-baseline justify-between">
             <div>
               <h3 className="text-[14px] font-semibold text-[var(--nftr-text-strong)]">
                 Color Tokens
               </h3>
-              <p className="text-[11.5px] text-[var(--nftr-text-muted)]">541 Figma Variables</p>
+              <p className="text-[12px] text-[var(--nftr-text-muted)]">541 Figma Variables</p>
             </div>
-            <PillBadge tone="neutral" showDot={false}>
-              Light + Dark
-            </PillBadge>
+            <span className="font-mono text-[11px] text-[var(--nftr-text-muted)]">Light + Dark</span>
           </div>
 
           <div className="flex flex-col gap-1.5">
@@ -139,9 +141,9 @@ export function FoundationBento() {
                       : 'hover:bg-[var(--nftr-surface-subtle)]'
                   )}
                 >
-                  <span className="flex items-center gap-2.5 min-w-0">
+                  <span className="flex min-w-0 items-center gap-2.5">
                     <span
-                      className="h-4 w-4 shrink-0 rounded-full shadow-xs"
+                      className="h-4 w-4 shrink-0 rounded-full"
                       style={{ backgroundColor: `var(${tok.token})` }}
                     />
                     <span className="truncate text-[12px] font-medium text-[var(--nftr-text-strong)]">
@@ -156,7 +158,7 @@ export function FoundationBento() {
             })}
           </div>
 
-          <div className="flex items-center justify-between rounded-[8px] bg-[var(--nftr-surface-flat)] px-2.5 py-1.5 font-mono text-[11px]">
+          <div className="flex items-center justify-between rounded-[8px] bg-[var(--nftr-surface-control)] px-2.5 py-1.5 font-mono text-[11px]">
             <span className="truncate text-[var(--nftr-brand-primary)]">
               {copiedToken ? 'Copied!' : `var(${activeToken.token})`}
             </span>
@@ -164,13 +166,13 @@ export function FoundationBento() {
         </div>
 
         {/* 3. Typography Specimen Tile (Aa + 34 Styles) */}
-        <div className="nftr-surface-elevated flex flex-col justify-between gap-3 rounded-[14px] border border-[var(--nftr-border-default)] p-5 md:col-span-3">
+        <div className="nftr-surface-elevated flex flex-col justify-between gap-3 rounded-[16px] p-5 md:col-span-3">
           <div className="flex items-start justify-between">
             <div>
               <h3 className="text-[14px] font-semibold text-[var(--nftr-text-strong)]">
                 Typography
               </h3>
-              <p className="text-[11.5px] text-[var(--nftr-text-muted)]">34 Text Styles</p>
+              <p className="text-[12px] text-[var(--nftr-text-muted)]">34 Text Styles</p>
             </div>
             <span className="text-[32px] font-semibold leading-none tracking-[-0.04em] text-[var(--nftr-brand-primary)]">
               Aa
@@ -192,14 +194,14 @@ export function FoundationBento() {
         {/* 4. 57 Core Icons Tile */}
         <Link
           href="/icons"
-          className="nftr-surface-elevated group flex flex-col justify-between gap-3 rounded-[14px] border border-[var(--nftr-border-default)] p-5 transition-all hover:border-[var(--nftr-border-focus)] no-underline md:col-span-3"
+          className="nftr-surface-elevated group flex flex-col justify-between gap-3 rounded-[16px] p-5 transition-colors no-underline md:col-span-3"
         >
           <div className="flex items-start justify-between">
             <div>
               <h3 className="text-[14px] font-semibold text-[var(--nftr-text-strong)] group-hover:text-[var(--nftr-brand-primary)]">
                 Core Icons
               </h3>
-              <p className="text-[11.5px] text-[var(--nftr-text-muted)]">
+              <p className="text-[12px] text-[var(--nftr-text-muted)]">
                 Stroke: {strokeLabel}
               </p>
             </div>
@@ -212,7 +214,7 @@ export function FoundationBento() {
             {BENTO_ICONS.map((Icon, idx) => (
               <span
                 key={idx}
-                className="flex h-7 w-7 items-center justify-center rounded-[6px] border border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-flat)] text-[var(--nftr-text-strong)]"
+                className="flex h-7 w-7 items-center justify-center rounded-[6px] bg-[var(--nftr-surface-control)] text-[var(--nftr-text-strong)]"
               >
                 <Icon size={14} />
               </span>
@@ -221,24 +223,22 @@ export function FoundationBento() {
         </Link>
 
         {/* 5. 3 Surface Looks Switcher Tile (Soft | Crisp | Glass) */}
-        <div className="nftr-surface-elevated flex flex-col justify-between gap-3 rounded-[14px] border border-[var(--nftr-border-default)] p-5 md:col-span-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h3 className="text-[14px] font-semibold text-[var(--nftr-text-strong)]">
-                3 Official Surface Looks
-              </h3>
-              <p className="text-[11.5px] text-[var(--nftr-text-muted)]">
-                Click any look to preview across all 66 cards
-              </p>
-            </div>
+        <div className="nftr-surface-elevated flex flex-col justify-between gap-3 rounded-[16px] p-5 md:col-span-4">
+          <div>
+            <h3 className="text-[14px] font-semibold text-[var(--nftr-text-strong)]">
+              3 Official Surface Looks
+            </h3>
+            <p className="text-[12px] text-[var(--nftr-text-muted)]">
+              Switch Soft, Crisp, or Glass live across all cards
+            </p>
           </div>
 
           <div className="grid grid-cols-3 gap-2">
             {(
               [
-                { id: 'soft', label: 'Soft', sub: 'Fill-only', previewCls: 'bg-[#F1F1F4] dark:bg-[#2E2E38]' },
-                { id: 'crisp', label: 'Crisp', sub: '1px Stroke', previewCls: 'border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)]' },
-                { id: 'glass', label: 'Glass', sub: '24px Blur', previewCls: 'border border-white/60 bg-gradient-to-br from-[#C7D5F8]/60 to-[#FBE6DC]/70' }
+                { id: 'soft', label: 'Soft', sub: 'Fill-only', previewCls: 'bg-[var(--nftr-surface-control)]' },
+                { id: 'crisp', label: 'Crisp', sub: '1px Stroke', previewCls: 'border border-[#E4E4E7] dark:border-[#3A3A46] bg-[var(--nftr-surface-elevated)]' },
+                { id: 'glass', label: 'Glass', sub: '24px Blur', previewCls: 'bg-gradient-to-br from-[#C7D5F8]/70 to-[#FBE6DC]/80 dark:from-[#3B3068] dark:to-[#1F2948]' }
               ] as { id: NftrSurface; label: string; sub: string; previewCls: string }[]
             ).map(item => {
               const active = surface === item.id;
@@ -248,7 +248,7 @@ export function FoundationBento() {
                   type="button"
                   onClick={() => setSurface(item.id)}
                   className={cn(
-                    'flex cursor-pointer flex-col gap-1.5 rounded-[10px] p-2.5 text-left transition-all',
+                    'flex cursor-pointer flex-col gap-1 rounded-[10px] p-2.5 text-left transition-all',
                     item.previewCls,
                     active && 'ring-2 ring-[var(--nftr-brand-primary)]'
                   )}
@@ -264,19 +264,19 @@ export function FoundationBento() {
         </div>
 
         {/* 6. Multi-Density & 4px Grid Tile */}
-        <div className="nftr-surface-elevated flex flex-col justify-between gap-3 rounded-[14px] border border-[var(--nftr-border-default)] p-5 md:col-span-4">
-          <div className="flex items-center justify-between">
+        <div className="nftr-surface-elevated flex flex-col justify-between gap-3 rounded-[16px] p-5 md:col-span-4">
+          <div className="flex items-baseline justify-between">
             <div>
               <h3 className="text-[14px] font-semibold text-[var(--nftr-text-strong)]">
                 Multi-Density Ergonomics
               </h3>
-              <p className="text-[11.5px] text-[var(--nftr-text-muted)]">
+              <p className="text-[12px] text-[var(--nftr-text-muted)]">
                 4px grid + calibrated stroke weights
               </p>
             </div>
-            <PillBadge tone="purple" showDot>
+            <span className="font-mono text-[11px] font-medium capitalize text-[var(--nftr-brand-primary)]">
               {density}
-            </PillBadge>
+            </span>
           </div>
 
           <div className="grid grid-cols-3 gap-2">
@@ -294,10 +294,10 @@ export function FoundationBento() {
                   type="button"
                   onClick={() => setDensity(d.id)}
                   className={cn(
-                    'flex cursor-pointer flex-col gap-1 rounded-[9px] border p-2.5 text-left transition-all',
+                    'flex cursor-pointer flex-col gap-1 rounded-[9px] p-2.5 text-left transition-all',
                     active
-                      ? 'border-[var(--nftr-brand-primary)] bg-[var(--nftr-primitives-color-purple-light-2)]/60 dark:bg-[var(--nftr-brand-primary)]/15'
-                      : 'border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-flat)] hover:border-[var(--nftr-border-default)]'
+                      ? 'bg-[var(--nftr-primitives-color-purple-light-2)]/70 ring-1 ring-[var(--nftr-brand-primary)] dark:bg-[var(--nftr-brand-primary)]/20'
+                      : 'bg-[var(--nftr-surface-control)] hover:opacity-90'
                   )}
                 >
                   <span className="text-[12px] font-semibold text-[var(--nftr-text-strong)]">
@@ -315,15 +315,11 @@ export function FoundationBento() {
         {/* 7. AI-Agent Native & MCP Tile */}
         <Link
           href="/docs/mcp"
-          className="nftr-surface-elevated group flex flex-col justify-between gap-3 rounded-[14px] border border-[var(--nftr-border-default)] p-5 transition-all hover:border-[var(--nftr-border-focus)] no-underline md:col-span-4"
+          className="nftr-surface-elevated group flex flex-col justify-between gap-3 rounded-[16px] p-5 transition-colors no-underline md:col-span-4"
         >
-          <div className="flex items-center justify-between">
-            <PillBadge tone="green" showDot>
-              MCP + SKILL.md
-            </PillBadge>
-            <span className="text-[12px] text-[var(--nftr-text-muted)] group-hover:text-[var(--nftr-brand-primary)]">
-              Guide →
-            </span>
+          <div className="flex items-center justify-between text-[12px] font-medium text-[var(--nftr-text-muted)]">
+            <span>MCP + SKILL.md</span>
+            <span className="group-hover:text-[var(--nftr-brand-primary)]">Guide →</span>
           </div>
           <div>
             <h3 className="text-[14px] font-semibold text-[var(--nftr-text-strong)] group-hover:text-[var(--nftr-brand-primary)]">

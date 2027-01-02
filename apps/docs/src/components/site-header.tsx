@@ -4,7 +4,7 @@ import * as React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { GlobeIcon, SearchIcon, ZapIcon } from '@nftr/icons';
-import { Button, PillBadge } from '@/components/nftr';
+import { Button } from '@/components/nftr';
 import { useNftr } from '@/components/nftr-provider';
 import { cn } from '@/lib/utils';
 
@@ -21,7 +21,7 @@ export function SiteHeader() {
   const { theme, toggleTheme } = useNftr();
 
   return (
-    <header className="sticky top-0 z-40 h-16 w-full border-b border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-canvas)]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 h-16 w-full bg-[var(--nftr-surface-canvas)]/92 backdrop-blur-md">
       <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-6 lg:px-12">
         {/* Left: Brand */}
         <div className="flex items-center gap-3">
@@ -31,9 +31,6 @@ export function SiteHeader() {
             </span>
             <span className="whitespace-nowrap text-[16px] font-medium leading-5 tracking-[-0.01em]">NFTR UI</span>
           </Link>
-          <PillBadge tone="purple" showDot>
-            v0.1 Beta
-          </PillBadge>
         </div>
 
         {/* Center: Nav Links */}
@@ -63,13 +60,13 @@ export function SiteHeader() {
         <div className="flex items-center gap-2.5">
           <Link
             href="/components"
-            className="hidden h-9 items-center justify-between gap-6 whitespace-nowrap rounded-[8px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-subtle)] px-3 text-[13px] text-[var(--nftr-text-muted)] transition-colors hover:border-[var(--nftr-border-focus)] xl:inline-flex no-underline"
+            className="hidden h-9 items-center justify-between gap-6 whitespace-nowrap rounded-[8px] bg-[var(--nftr-surface-elevated)] px-3 text-[13px] text-[var(--nftr-text-muted)] transition-colors hover:text-[var(--nftr-text-strong)] xl:inline-flex no-underline"
           >
             <span className="inline-flex items-center gap-2">
               <SearchIcon size={14} />
               <span>Search components...</span>
             </span>
-            <kbd className="rounded-[5px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-canvas)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--nftr-text-secondary)]">
+            <kbd className="rounded-[5px] bg-[var(--nftr-surface-control)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--nftr-text-secondary)]">
               ⌘K
             </kbd>
           </Link>
@@ -79,7 +76,7 @@ export function SiteHeader() {
             onClick={toggleTheme}
             title={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} mode`}
             aria-label={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} mode`}
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-[8px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] text-[var(--nftr-text-strong)] shadow-[var(--nftr-effect-button-secondary-tactile)] transition-colors hover:bg-[var(--nftr-surface-subtle)]"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-[8px] bg-[var(--nftr-surface-elevated)] text-[var(--nftr-text-strong)] transition-colors hover:bg-[var(--nftr-surface-control)]"
           >
             <GlobeIcon size={16} />
           </button>

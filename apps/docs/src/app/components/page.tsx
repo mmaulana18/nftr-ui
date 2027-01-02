@@ -195,7 +195,7 @@ const FEATURED_ICONS = [
 ];
 
 export default function ComponentsCatalogPage() {
-  const { density, strokeLabel } = useNftr();
+  const { density, surface } = useNftr();
   const [query, setQuery] = React.useState('');
   const [filter, setFilter] = React.useState<TierFilter>('all');
   const [collapsed, setCollapsed] = React.useState(false);
@@ -212,11 +212,16 @@ export default function ComponentsCatalogPage() {
   const chartItems = visibleItems.filter(i => i.group === 'charts');
 
   const renderCard = (item: CatalogItem) => (
-    <div
+    <DemoStage
       key={item.slug}
-      className="group flex flex-col gap-3.5 rounded-[12px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] p-4 shadow-[var(--nftr-effect-card-elevated-soft)] transition-all hover:border-[var(--nftr-border-focus)]"
+      className={cn(
+        'group flex aspect-[4/3] flex-col justify-between rounded-[16px] p-5 transition-all',
+        surface === 'soft' && '!bg-[#FFFFFF] dark:!bg-[#1E1E25]',
+        surface === 'crisp' && 'border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] shadow-[var(--nftr-effect-card-elevated-soft)]',
+        surface === 'glass' && 'rounded-[16px]'
+      )}
     >
-      <DemoStage className="flex h-[176px] items-center justify-center rounded-[10px] border border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-subtle)] p-4">
+      <div className="flex flex-1 items-center justify-center px-4 py-3">
               {item.slug === 'button' && <MiniButtonDemo density={density} />}
               {item.slug === 'icon-button' && <MiniIconButtonDemo density={density} />}
               {item.slug === 'toggle' && (
@@ -501,28 +506,23 @@ export default function ComponentsCatalogPage() {
               {item.slug === 'heatmap-grid-card' && <MiniHeatmapDemo />}
               {item.slug === 'sankey-scatter-card' && <MiniSankeyDemo />}
               {item.slug === 'acquisition-funnel-card' && <MiniFunnelDemo />}
-            </DemoStage>
+            </div>
 
             <Link
               href={item.href}
-              className="flex items-center justify-between gap-2 rounded-[8px] px-1 py-0.5 transition-colors hover:bg-[var(--nftr-surface-subtle)] no-underline"
+              className="mt-3 flex items-center justify-between gap-2 rounded-[8px] px-1 py-0.5 transition-colors hover:opacity-80 no-underline"
             >
               <div>
-                <h2 className="text-[14px] font-medium text-[var(--nftr-text-strong)] group-hover:text-[var(--nftr-brand-primary)]">
+                <h3 className="text-[14px] font-medium text-[var(--nftr-text-strong)] group-hover:text-[var(--nftr-brand-primary)]">
                   {item.title}
-                </h2>
+                </h3>
                 <p className="text-[12px] text-[var(--nftr-text-muted)]">{item.meta}</p>
               </div>
-              <div className="flex items-center gap-2">
-                <PillBadge tone={item.tier === 'pro' ? 'purple' : 'green'} showDot>
-                  {item.tier === 'pro' ? '@nftr-pro' : '@nftr · Free'}
-                </PillBadge>
-                <span className="text-[12px] font-medium text-[var(--nftr-text-muted)] group-hover:text-[var(--nftr-brand-primary)]">
-                  →
-                </span>
-              </div>
+              <span className="text-[12px] font-medium text-[var(--nftr-text-muted)] group-hover:text-[var(--nftr-brand-primary)]">
+                {item.tier === 'pro' ? 'Pro →' : '→'}
+              </span>
             </Link>
-          </div>
+          </DemoStage>
   );
 
   return (
@@ -550,7 +550,7 @@ export default function ComponentsCatalogPage() {
       </div>
 
       {/* Right Catalog Main */}
-      <main className="flex min-w-0 flex-col gap-10 px-6 py-8 lg:px-10">
+      <main className="flex min-w-0 flex-col gap-12 px-6 py-8 lg:px-10">
         {/* Top Header + Controls */}
         <header className="flex flex-col gap-5">
           <div className="flex flex-wrap items-start justify-between gap-4">
@@ -567,9 +567,9 @@ export default function ComponentsCatalogPage() {
           </div>
 
           {/* Search + Tier Filter + Section Jump Pills */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-flat)] p-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[12px] bg-[var(--nftr-surface-elevated)] p-3">
             <div className="flex flex-wrap items-center gap-2.5">
-              <label className="relative flex h-8.5 w-[250px] items-center rounded-[8px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] px-2.5 focus-within:border-[var(--nftr-border-focus)] focus-within:shadow-[var(--nftr-effect-macos-focus-ring)]">
+              <label className="relative flex h-8.5 w-[250px] items-center rounded-[8px] bg-[var(--nftr-surface-control)] px-2.5 focus-within:shadow-[var(--nftr-effect-macos-focus-ring)]">
                 <SearchIcon size={14} className="mr-2 text-[var(--nftr-text-muted)]" />
                 <input
                   type="search"
@@ -580,7 +580,7 @@ export default function ComponentsCatalogPage() {
                 />
               </label>
 
-              <div className="inline-flex rounded-[8px] border border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-control)] p-1">
+              <div className="inline-flex rounded-[8px] bg-[var(--nftr-surface-control)] p-1">
                 {(
                   [
                     ['all', `All (${CATALOG_ITEMS.length})`],
@@ -595,7 +595,7 @@ export default function ComponentsCatalogPage() {
                     className={cn(
                       'cursor-pointer rounded-[6px] px-2.5 py-1 text-[12px] font-medium transition-all',
                       filter === k
-                        ? 'bg-[var(--nftr-surface-elevated)] text-[var(--nftr-text-strong)] shadow-[var(--nftr-effect-button-secondary-tactile)]'
+                        ? 'bg-[var(--nftr-surface-elevated)] text-[var(--nftr-text-strong)]'
                         : 'text-[var(--nftr-text-secondary)] hover:text-[var(--nftr-text-strong)]'
                     )}
                   >
@@ -616,7 +616,7 @@ export default function ComponentsCatalogPage() {
                 <a
                   key={href}
                   href={href}
-                  className="rounded-[6px] px-2.5 py-1 font-medium text-[var(--nftr-text-secondary)] transition-colors hover:bg-[var(--nftr-surface-elevated)] hover:text-[var(--nftr-text-strong)] no-underline"
+                  className="rounded-[6px] px-2.5 py-1 font-medium text-[var(--nftr-text-secondary)] transition-colors hover:bg-[var(--nftr-surface-control)] hover:text-[var(--nftr-text-strong)] no-underline"
                 >
                   {lbl}
                 </a>
@@ -625,18 +625,13 @@ export default function ComponentsCatalogPage() {
           </div>
         </header>
 
-        {/* 1. Foundation Bento Box (Full-Viewport Showcase) */}
+        {/* 1. Foundation Bento Box (Blends directly on main canvas) */}
         {!query.trim() && filter !== 'pro' && (
           <section id="foundation" className="flex flex-col gap-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5">
-                <h2 className="text-[18px] font-semibold text-[var(--nftr-text-strong)]">
-                  Foundation
-                </h2>
-                <PillBadge tone="purple" showDot>
-                  Bento Overview
-                </PillBadge>
-              </div>
+              <h2 className="text-[18px] font-semibold text-[var(--nftr-text-strong)]">
+                Foundation
+              </h2>
               <span className="text-[12px] text-[var(--nftr-text-muted)]">
                 541 Variables · 34 Text Styles · 57 Stroke Icons · 3 Looks
               </span>
@@ -646,118 +641,104 @@ export default function ComponentsCatalogPage() {
           </section>
         )}
 
-        {/* 2. Core Controls, Atoms, Forms & Navigation */}
+        {/* 2. Core Controls, Atoms, Forms & Navigation (2 Columns, 4:3) */}
         {coreItems.length > 0 && (
           <section id="core" className="flex flex-col gap-4">
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-baseline justify-between">
               <h2 className="text-[18px] font-semibold text-[var(--nftr-text-strong)]">
                 Core Controls &amp; Forms
               </h2>
-              <PillBadge tone="green" showDot={false}>
-                {coreItems.length}
-              </PillBadge>
+              <span className="font-mono text-[12px] text-[var(--nftr-text-muted)]">
+                {coreItems.length} components
+              </span>
             </div>
-            <div className="grid grid-cols-1 gap-[var(--nftr-grid-gutter)] md:grid-cols-2 xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               {coreItems.map(renderCard)}
             </div>
           </section>
         )}
 
-        {/* 3. Cards, Overlays, Menus & Chat Modules */}
+        {/* 3. Cards, Overlays, Menus & Chat Modules (2 Columns, 4:3) */}
         {moduleItems.length > 0 && (
           <section id="modules" className="flex flex-col gap-4">
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-baseline justify-between">
               <h2 className="text-[18px] font-semibold text-[var(--nftr-text-strong)]">
                 Cards, Overlays &amp; Chat
               </h2>
-              <PillBadge tone="green" showDot={false}>
-                {moduleItems.length}
-              </PillBadge>
+              <span className="font-mono text-[12px] text-[var(--nftr-text-muted)]">
+                {moduleItems.length} components
+              </span>
             </div>
-            <div className="grid grid-cols-1 gap-[var(--nftr-grid-gutter)] md:grid-cols-2 xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               {moduleItems.map(renderCard)}
             </div>
           </section>
         )}
 
-        {/* 4. Pro Data & Charts */}
+        {/* 4. Pro Data & Charts (2 Columns, 4:3) */}
         {chartItems.length > 0 && (
           <section id="charts" className="flex flex-col gap-4">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5">
-                <h2 className="text-[18px] font-semibold text-[var(--nftr-text-strong)]">
-                  Data &amp; Charts
-                </h2>
-                <PillBadge tone="purple" showDot>
-                  @nftr-pro · {chartItems.length}
-                </PillBadge>
-              </div>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="text-[18px] font-semibold text-[var(--nftr-text-strong)]">
+                Data &amp; Charts
+              </h2>
               <span className="text-[12px] text-[var(--nftr-text-muted)]">
-                Hover any chart preview below to inspect live values
+                @nftr-pro · {chartItems.length} interactive components
               </span>
             </div>
-            <div className="grid grid-cols-1 gap-[var(--nftr-grid-gutter)] md:grid-cols-2 xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               {chartItems.map(renderCard)}
             </div>
           </section>
         )}
 
-        {/* 5. Product Templates Showcase (2 Columns) */}
+        {/* 5. Product Templates Showcase (2 Columns, 4:3) */}
         {!query.trim() && filter !== 'free' && (
-          <section id="templates" className="flex flex-col gap-4 pb-6">
+          <section id="templates" className="flex flex-col gap-4 pb-8">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5">
-                <h2 className="text-[18px] font-semibold text-[var(--nftr-text-strong)]">
-                  Product Templates
-                </h2>
-                <PillBadge tone="purple" showDot>
-                  PulseGrid · 3 Screens
-                </PillBadge>
-              </div>
+              <h2 className="text-[18px] font-semibold text-[var(--nftr-text-strong)]">
+                Product Templates
+              </h2>
               <Link href="/blocks" className="text-[13px] font-medium text-[var(--nftr-brand-primary)] no-underline hover:underline">
                 Open live workspace →
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 gap-[var(--nftr-grid-gutter)] md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               {[
                 {
                   title: 'PulseGrid · Active Telemetry Overview',
                   desc: '3 KPI cards, 4-horizon Step-Line Chart, Cluster Allocation & live Data Table.',
-                  badge: 'Screen 01'
+                  meta: 'Screen 01'
                 },
                 {
                   title: 'PulseGrid · Timeframe Matrix & Onboarding',
                   desc: 'Multi-horizon comparison grid + zero-state onboarding workspace.',
-                  badge: 'Screens 02–03'
+                  meta: 'Screens 02–03'
                 }
               ].map(tpl => (
                 <Link
                   key={tpl.title}
                   href="/blocks"
-                  className="group flex flex-col gap-3.5 rounded-[12px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] p-4 shadow-[var(--nftr-effect-card-elevated-soft)] transition-all hover:border-[var(--nftr-border-focus)] no-underline"
+                  className="group flex aspect-[4/3] flex-col justify-between rounded-[16px] bg-[var(--nftr-surface-elevated)] p-5 transition-colors no-underline"
                 >
-                  <div className="flex h-[155px] flex-col justify-between rounded-[10px] border border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-subtle)] p-4">
-                    <div className="flex items-center justify-between">
-                      <PillBadge tone="purple" showDot>
-                        {tpl.badge}
-                      </PillBadge>
-                      <span className="font-mono text-[11px] text-[var(--nftr-text-muted)]">
-                        100% Relaxed Mode
-                      </span>
+                  <div className="flex flex-1 flex-col justify-between rounded-[12px] bg-[var(--nftr-surface-control)] p-5">
+                    <div className="flex items-center justify-between text-[12px] font-medium text-[var(--nftr-text-muted)]">
+                      <span>{tpl.meta}</span>
+                      <span className="font-mono text-[11px]">Relaxed Mode</span>
                     </div>
-                    <div className="grid grid-cols-3 gap-2">
-                      <div className="h-14 rounded-[8px] border border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-elevated)] p-2">
-                        <div className="h-2 w-10 rounded bg-[var(--nftr-surface-control)]" />
-                        <div className="mt-2 h-3 w-14 rounded bg-[var(--nftr-brand-primary)]/20" />
+                    <div className="grid grid-cols-3 gap-3">
+                      <div className="h-20 rounded-[10px] bg-[var(--nftr-surface-elevated)] p-3">
+                        <div className="h-2 w-12 rounded bg-[var(--nftr-surface-control)]" />
+                        <div className="mt-3 h-4 w-16 rounded bg-[var(--nftr-brand-primary)]/20" />
                       </div>
-                      <div className="col-span-2 h-14 rounded-[8px] border border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-elevated)] p-2">
-                        <div className="h-2 w-16 rounded bg-[var(--nftr-surface-control)]" />
-                        <div className="mt-2 h-3 w-full rounded bg-[var(--nftr-chart-1)]/15" />
+                      <div className="col-span-2 h-20 rounded-[10px] bg-[var(--nftr-surface-elevated)] p-3">
+                        <div className="h-2 w-20 rounded bg-[var(--nftr-surface-control)]" />
+                        <div className="mt-3 h-4 w-full rounded bg-[var(--nftr-chart-1)]/15" />
                       </div>
                     </div>
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="mt-3 flex items-center justify-between">
                     <div>
                       <h3 className="text-[14px] font-medium text-[var(--nftr-text-strong)] group-hover:text-[var(--nftr-brand-primary)]">
                         {tpl.title}
