@@ -212,16 +212,16 @@ export default function ComponentsCatalogPage() {
   const chartItems = visibleItems.filter(i => i.group === 'charts');
 
   const renderCard = (item: CatalogItem) => (
-    <DemoStage
-      key={item.slug}
-      className={cn(
-        'group flex aspect-[4/3] flex-col justify-between rounded-[16px] p-5 transition-all',
-        surface === 'soft' && '!bg-[#FFFFFF] dark:!bg-[#1E1E25]',
-        surface === 'crisp' && 'border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] shadow-[var(--nftr-effect-card-elevated-soft)]',
-        surface === 'glass' && 'rounded-[16px]'
-      )}
-    >
-      <div className="flex flex-1 items-center justify-center px-4 py-3">
+    <div key={item.slug} className="group flex flex-col gap-3">
+      <DemoStage
+        className={cn(
+          'flex aspect-[4/3] w-full items-center justify-center rounded-[16px] p-6 transition-all',
+          surface === 'soft' && '!bg-[#F4F4F6] dark:!bg-[#1A1A21]',
+          surface === 'crisp' && 'border border-[var(--nftr-border-default)] bg-[#FAFAFA] dark:bg-[#18181F]',
+          surface === 'glass' && 'rounded-[16px]'
+        )}
+      >
+        <div className="flex w-full items-center justify-center">
               {item.slug === 'button' && <MiniButtonDemo density={density} />}
               {item.slug === 'icon-button' && <MiniIconButtonDemo density={density} />}
               {item.slug === 'toggle' && (
@@ -507,22 +507,23 @@ export default function ComponentsCatalogPage() {
               {item.slug === 'sankey-scatter-card' && <MiniSankeyDemo />}
               {item.slug === 'acquisition-funnel-card' && <MiniFunnelDemo />}
             </div>
+      </DemoStage>
 
-            <Link
-              href={item.href}
-              className="mt-3 flex items-center justify-between gap-2 rounded-[8px] px-1 py-0.5 transition-colors hover:opacity-80 no-underline"
-            >
-              <div>
-                <h3 className="text-[14px] font-medium text-[var(--nftr-text-strong)] group-hover:text-[var(--nftr-brand-primary)]">
-                  {item.title}
-                </h3>
-                <p className="text-[12px] text-[var(--nftr-text-muted)]">{item.meta}</p>
-              </div>
-              <span className="text-[12px] font-medium text-[var(--nftr-text-muted)] group-hover:text-[var(--nftr-brand-primary)]">
-                {item.tier === 'pro' ? 'Pro →' : '→'}
-              </span>
-            </Link>
-          </DemoStage>
+      <Link
+        href={item.href}
+        className="flex items-center justify-between gap-2 px-0.5 transition-colors hover:opacity-80 no-underline"
+      >
+        <div>
+          <h3 className="text-[14px] font-semibold text-[var(--nftr-text-strong)] group-hover:text-[var(--nftr-brand-primary)]">
+            {item.title}
+          </h3>
+          <p className="text-[12px] text-[var(--nftr-text-muted)]">{item.meta}</p>
+        </div>
+        <span className="text-[12px] font-medium text-[var(--nftr-text-muted)] group-hover:text-[var(--nftr-brand-primary)]">
+          {item.tier === 'pro' ? 'Pro →' : '→'}
+        </span>
+      </Link>
+    </div>
   );
 
   return (
@@ -567,9 +568,9 @@ export default function ComponentsCatalogPage() {
           </div>
 
           {/* Search + Tier Filter + Section Jump Pills */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[12px] bg-[var(--nftr-surface-elevated)] p-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[12px] bg-[#F4F4F6] p-3 dark:bg-[#1A1A21]">
             <div className="flex flex-wrap items-center gap-2.5">
-              <label className="relative flex h-8.5 w-[250px] items-center rounded-[8px] bg-[var(--nftr-surface-control)] px-2.5 focus-within:shadow-[var(--nftr-effect-macos-focus-ring)]">
+              <label className="relative flex h-8.5 w-[250px] items-center rounded-[8px] bg-[var(--nftr-surface-elevated)] px-2.5 focus-within:shadow-[var(--nftr-effect-macos-focus-ring)]">
                 <SearchIcon size={14} className="mr-2 text-[var(--nftr-text-muted)]" />
                 <input
                   type="search"
@@ -720,27 +721,27 @@ export default function ComponentsCatalogPage() {
                 <Link
                   key={tpl.title}
                   href="/blocks"
-                  className="group flex aspect-[4/3] flex-col justify-between rounded-[16px] bg-[var(--nftr-surface-elevated)] p-5 transition-colors no-underline"
+                  className="group flex flex-col gap-3 no-underline"
                 >
-                  <div className="flex flex-1 flex-col justify-between rounded-[12px] bg-[var(--nftr-surface-control)] p-5">
+                  <div className="flex aspect-[4/3] flex-col justify-between rounded-[16px] bg-[#F4F4F6] p-6 transition-colors dark:bg-[#1A1A21]">
                     <div className="flex items-center justify-between text-[12px] font-medium text-[var(--nftr-text-muted)]">
                       <span>{tpl.meta}</span>
                       <span className="font-mono text-[11px]">Relaxed Mode</span>
                     </div>
                     <div className="grid grid-cols-3 gap-3">
-                      <div className="h-20 rounded-[10px] bg-[var(--nftr-surface-elevated)] p-3">
+                      <div className="h-24 rounded-[12px] bg-[var(--nftr-surface-elevated)] p-3.5">
                         <div className="h-2 w-12 rounded bg-[var(--nftr-surface-control)]" />
                         <div className="mt-3 h-4 w-16 rounded bg-[var(--nftr-brand-primary)]/20" />
                       </div>
-                      <div className="col-span-2 h-20 rounded-[10px] bg-[var(--nftr-surface-elevated)] p-3">
+                      <div className="col-span-2 h-24 rounded-[12px] bg-[var(--nftr-surface-elevated)] p-3.5">
                         <div className="h-2 w-20 rounded bg-[var(--nftr-surface-control)]" />
                         <div className="mt-3 h-4 w-full rounded bg-[var(--nftr-chart-1)]/15" />
                       </div>
                     </div>
                   </div>
-                  <div className="mt-3 flex items-center justify-between">
+                  <div className="flex items-center justify-between px-0.5">
                     <div>
-                      <h3 className="text-[14px] font-medium text-[var(--nftr-text-strong)] group-hover:text-[var(--nftr-brand-primary)]">
+                      <h3 className="text-[14px] font-semibold text-[var(--nftr-text-strong)] group-hover:text-[var(--nftr-brand-primary)]">
                         {tpl.title}
                       </h3>
                       <p className="text-[12px] text-[var(--nftr-text-muted)]">{tpl.desc}</p>

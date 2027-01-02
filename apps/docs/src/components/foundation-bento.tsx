@@ -77,7 +77,14 @@ export function FoundationBento() {
     >
       <div className="grid min-h-[calc(100vh-250px)] grid-cols-1 gap-4 md:grid-cols-12 md:auto-rows-[minmax(145px,1fr)]">
         {/* 1. Hero Foundation Overview Tile (Top-Left, Wide + Tall) */}
-        <div className="nftr-surface-elevated flex flex-col justify-between gap-4 rounded-[16px] p-6 md:col-span-6 md:row-span-2">
+        <div
+          className={cn(
+            'flex flex-col justify-between gap-4 rounded-[16px] p-6 md:col-span-6 md:row-span-2',
+            surface === 'soft' && 'bg-[#F4F4F6] dark:bg-[#1A1A21]',
+            surface === 'crisp' && 'border border-[var(--nftr-border-default)] bg-[#FAFAFA] dark:bg-[#18181F]',
+            surface === 'glass' && 'nftr-surface-elevated'
+          )}
+        >
           <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] font-medium text-[var(--nftr-text-muted)]">
             <span>NFTR Foundation · v1.0</span>
             <span className="font-mono text-[11px]">
@@ -98,7 +105,7 @@ export function FoundationBento() {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-            <div className="flex items-center gap-2 rounded-[10px] bg-[var(--nftr-surface-control)] py-1.5 pr-2 pl-3">
+            <div className="flex items-center gap-2 rounded-[10px] bg-[var(--nftr-surface-elevated)] py-1.5 pr-2 pl-3">
               <code className="font-mono text-[12px] font-medium text-[var(--nftr-text-strong)]">
                 npx shadcn add @nftr/theme
               </code>
@@ -114,7 +121,14 @@ export function FoundationBento() {
         </div>
 
         {/* 2. Color Tokens Interactive Tile (Tall Vertical Pill Stack) */}
-        <div className="nftr-surface-elevated flex flex-col justify-between gap-3 rounded-[16px] p-5 md:col-span-3 md:row-span-2">
+        <div
+          className={cn(
+            'flex flex-col justify-between gap-3 rounded-[16px] p-5 md:col-span-3 md:row-span-2',
+            surface === 'soft' && 'bg-[#F4F4F6] dark:bg-[#1A1A21]',
+            surface === 'crisp' && 'border border-[var(--nftr-border-default)] bg-[#FAFAFA] dark:bg-[#18181F]',
+            surface === 'glass' && 'nftr-surface-elevated'
+          )}
+        >
           <div className="flex items-baseline justify-between">
             <div>
               <h3 className="text-[14px] font-semibold text-[var(--nftr-text-strong)]">
@@ -137,8 +151,8 @@ export function FoundationBento() {
                   className={cn(
                     'flex w-full cursor-pointer items-center justify-between gap-2 rounded-[8px] px-2 py-1.5 text-left transition-colors',
                     isSelected
-                      ? 'bg-[var(--nftr-surface-control)]'
-                      : 'hover:bg-[var(--nftr-surface-subtle)]'
+                      ? 'bg-[var(--nftr-surface-elevated)]'
+                      : 'hover:bg-[var(--nftr-surface-elevated)]/60'
                   )}
                 >
                   <span className="flex min-w-0 items-center gap-2.5">
@@ -158,7 +172,7 @@ export function FoundationBento() {
             })}
           </div>
 
-          <div className="flex items-center justify-between rounded-[8px] bg-[var(--nftr-surface-control)] px-2.5 py-1.5 font-mono text-[11px]">
+          <div className="flex items-center justify-between rounded-[8px] bg-[var(--nftr-surface-elevated)] px-2.5 py-1.5 font-mono text-[11px]">
             <span className="truncate text-[var(--nftr-brand-primary)]">
               {copiedToken ? 'Copied!' : `var(${activeToken.token})`}
             </span>
@@ -166,7 +180,14 @@ export function FoundationBento() {
         </div>
 
         {/* 3. Typography Specimen Tile (Aa + 34 Styles) */}
-        <div className="nftr-surface-elevated flex flex-col justify-between gap-3 rounded-[16px] p-5 md:col-span-3">
+        <div
+          className={cn(
+            'flex flex-col justify-between gap-3 rounded-[16px] p-5 md:col-span-3',
+            surface === 'soft' && 'bg-[#F4F4F6] dark:bg-[#1A1A21]',
+            surface === 'crisp' && 'border border-[var(--nftr-border-default)] bg-[#FAFAFA] dark:bg-[#18181F]',
+            surface === 'glass' && 'nftr-surface-elevated'
+          )}
+        >
           <div className="flex items-start justify-between">
             <div>
               <h3 className="text-[14px] font-semibold text-[var(--nftr-text-strong)]">
@@ -194,7 +215,12 @@ export function FoundationBento() {
         {/* 4. 57 Core Icons Tile */}
         <Link
           href="/icons"
-          className="nftr-surface-elevated group flex flex-col justify-between gap-3 rounded-[16px] p-5 transition-colors no-underline md:col-span-3"
+          className={cn(
+            'group flex flex-col justify-between gap-3 rounded-[16px] p-5 transition-colors no-underline md:col-span-3',
+            surface === 'soft' && 'bg-[#F4F4F6] dark:bg-[#1A1A21]',
+            surface === 'crisp' && 'border border-[var(--nftr-border-default)] bg-[#FAFAFA] dark:bg-[#18181F]',
+            surface === 'glass' && 'nftr-surface-elevated'
+          )}
         >
           <div className="flex items-start justify-between">
             <div>
@@ -214,7 +240,7 @@ export function FoundationBento() {
             {BENTO_ICONS.map((Icon, idx) => (
               <span
                 key={idx}
-                className="flex h-7 w-7 items-center justify-center rounded-[6px] bg-[var(--nftr-surface-control)] text-[var(--nftr-text-strong)]"
+                className="flex h-7 w-7 items-center justify-center rounded-[6px] bg-[var(--nftr-surface-elevated)] text-[var(--nftr-text-strong)]"
               >
                 <Icon size={14} />
               </span>
@@ -223,7 +249,14 @@ export function FoundationBento() {
         </Link>
 
         {/* 5. 3 Surface Looks Switcher Tile (Soft | Crisp | Glass) */}
-        <div className="nftr-surface-elevated flex flex-col justify-between gap-3 rounded-[16px] p-5 md:col-span-4">
+        <div
+          className={cn(
+            'flex flex-col justify-between gap-3 rounded-[16px] p-5 md:col-span-4',
+            surface === 'soft' && 'bg-[#F4F4F6] dark:bg-[#1A1A21]',
+            surface === 'crisp' && 'border border-[var(--nftr-border-default)] bg-[#FAFAFA] dark:bg-[#18181F]',
+            surface === 'glass' && 'nftr-surface-elevated'
+          )}
+        >
           <div>
             <h3 className="text-[14px] font-semibold text-[var(--nftr-text-strong)]">
               3 Official Surface Looks
@@ -236,7 +269,7 @@ export function FoundationBento() {
           <div className="grid grid-cols-3 gap-2">
             {(
               [
-                { id: 'soft', label: 'Soft', sub: 'Fill-only', previewCls: 'bg-[var(--nftr-surface-control)]' },
+                { id: 'soft', label: 'Soft', sub: 'Fill-only', previewCls: 'bg-[var(--nftr-surface-elevated)]' },
                 { id: 'crisp', label: 'Crisp', sub: '1px Stroke', previewCls: 'border border-[#E4E4E7] dark:border-[#3A3A46] bg-[var(--nftr-surface-elevated)]' },
                 { id: 'glass', label: 'Glass', sub: '24px Blur', previewCls: 'bg-gradient-to-br from-[#C7D5F8]/70 to-[#FBE6DC]/80 dark:from-[#3B3068] dark:to-[#1F2948]' }
               ] as { id: NftrSurface; label: string; sub: string; previewCls: string }[]
@@ -264,7 +297,14 @@ export function FoundationBento() {
         </div>
 
         {/* 6. Multi-Density & 4px Grid Tile */}
-        <div className="nftr-surface-elevated flex flex-col justify-between gap-3 rounded-[16px] p-5 md:col-span-4">
+        <div
+          className={cn(
+            'flex flex-col justify-between gap-3 rounded-[16px] p-5 md:col-span-4',
+            surface === 'soft' && 'bg-[#F4F4F6] dark:bg-[#1A1A21]',
+            surface === 'crisp' && 'border border-[var(--nftr-border-default)] bg-[#FAFAFA] dark:bg-[#18181F]',
+            surface === 'glass' && 'nftr-surface-elevated'
+          )}
+        >
           <div className="flex items-baseline justify-between">
             <div>
               <h3 className="text-[14px] font-semibold text-[var(--nftr-text-strong)]">
@@ -297,7 +337,7 @@ export function FoundationBento() {
                     'flex cursor-pointer flex-col gap-1 rounded-[9px] p-2.5 text-left transition-all',
                     active
                       ? 'bg-[var(--nftr-primitives-color-purple-light-2)]/70 ring-1 ring-[var(--nftr-brand-primary)] dark:bg-[var(--nftr-brand-primary)]/20'
-                      : 'bg-[var(--nftr-surface-control)] hover:opacity-90'
+                      : 'bg-[var(--nftr-surface-elevated)] hover:opacity-90'
                   )}
                 >
                   <span className="text-[12px] font-semibold text-[var(--nftr-text-strong)]">
@@ -315,7 +355,12 @@ export function FoundationBento() {
         {/* 7. AI-Agent Native & MCP Tile */}
         <Link
           href="/docs/mcp"
-          className="nftr-surface-elevated group flex flex-col justify-between gap-3 rounded-[16px] p-5 transition-colors no-underline md:col-span-4"
+          className={cn(
+            'group flex flex-col justify-between gap-3 rounded-[16px] p-5 transition-colors no-underline md:col-span-4',
+            surface === 'soft' && 'bg-[#F4F4F6] dark:bg-[#1A1A21]',
+            surface === 'crisp' && 'border border-[var(--nftr-border-default)] bg-[#FAFAFA] dark:bg-[#18181F]',
+            surface === 'glass' && 'nftr-surface-elevated'
+          )}
         >
           <div className="flex items-center justify-between text-[12px] font-medium text-[var(--nftr-text-muted)]">
             <span>MCP + SKILL.md</span>

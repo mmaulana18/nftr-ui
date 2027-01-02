@@ -6,30 +6,30 @@
     border-color: var(--nftr-border-default);
   }
 
-  /* Default Website Soft Look: calm cool canvas (#F2F2F5 / #121216) with zero divider strokes */
+  /* Default Website Soft Look: clean #FFFFFF / #0F0F13 canvas + #F4F4F6 / #1A1A21 soft card contrast, zero divider strokes */
   :root {
-    --nftr-surface-canvas: #F2F2F5;
-    --nftr-surface-flat: #FFFFFF;
+    --nftr-surface-canvas: #FFFFFF;
+    --nftr-surface-flat: #F4F4F6;
     --nftr-surface-elevated: #FFFFFF;
-    --nftr-surface-subtle: #EAEAEF;
-    --nftr-surface-control: #E8E8EE;
-    --nftr-sidebar-bg: #F2F2F5;
+    --nftr-surface-subtle: #F4F4F6;
+    --nftr-surface-control: #EAEAEF;
+    --nftr-sidebar-bg: #FFFFFF;
     --nftr-sidebar-border: transparent;
-    --nftr-sidebar-item-active: #FFFFFF;
+    --nftr-sidebar-item-active: #F4F4F6;
     --nftr-border-default: transparent;
     --nftr-border-subtle: rgba(15, 15, 20, 0.05);
   }
 
   .dark,
   [data-theme="dark"] {
-    --nftr-surface-canvas: #121216;
-    --nftr-surface-flat: #1C1C22;
-    --nftr-surface-elevated: #1E1E25;
-    --nftr-surface-subtle: #18181E;
-    --nftr-surface-control: #2A2A34;
-    --nftr-sidebar-bg: #121216;
+    --nftr-surface-canvas: #0F0F13;
+    --nftr-surface-flat: #1A1A21;
+    --nftr-surface-elevated: #22222B;
+    --nftr-surface-subtle: #1A1A21;
+    --nftr-surface-control: #272732;
+    --nftr-sidebar-bg: #0F0F13;
     --nftr-sidebar-border: transparent;
-    --nftr-sidebar-item-active: #202028;
+    --nftr-sidebar-item-active: #1A1A21;
     --nftr-border-default: transparent;
     --nftr-border-subtle: rgba(255, 255, 255, 0.06);
   }
