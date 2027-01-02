@@ -438,7 +438,7 @@ export default function ComponentsCatalogPage() {
       className={cn(
         'group flex flex-col justify-between rounded-[18px] p-1.5 transition-all',
         platform === 'mobile' ? 'aspect-[4/5]' : 'aspect-[4/3]',
-        surface === 'soft' && '!bg-[#F4F4F6] hover:!bg-[#ECECF0] dark:!bg-[#18181E] dark:hover:!bg-[#1F1F27]',
+        surface === 'soft' && '!bg-[#F4F4F6] border border-transparent hover:!bg-[#ECECF0] hover:!border-[#D4D4DC] dark:!bg-[#18181E] dark:hover:!bg-[#1F1F27] dark:hover:!border-[#343442]',
         surface === 'crisp' && 'border border-[var(--nftr-border-default)] bg-[#F4F4F6] hover:border-[#D4D4D8] dark:bg-[#18181E] dark:hover:border-[#3A3A46]',
         surface === 'glass' && 'rounded-[18px]'
       )}

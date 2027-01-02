@@ -48,7 +48,7 @@ export function DatePicker({
         type="button"
         onClick={() => setOpen(o => !o)}
         className={cn(
-          'inline-flex h-9 cursor-pointer items-center gap-2.5 rounded-[8px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] text-[13px] font-medium text-[var(--nftr-text-strong)] shadow-[var(--nftr-effect-button-secondary-tactile)] outline-none transition-all hover:bg-[var(--nftr-surface-subtle)] focus-visible:shadow-[var(--nftr-effect-macos-focus-ring)]',
+          'inline-flex h-9 cursor-pointer items-center gap-2.5 rounded-[8px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] text-[13px] font-medium text-[var(--nftr-text-strong)] shadow-[var(--nftr-effect-button-secondary-tactile)] outline-none transition-all hover:bg-[var(--nftr-surface-subtle)] hover:border-[#A1A1AA] dark:hover:border-[#525262] focus-visible:shadow-[var(--nftr-effect-macos-focus-ring)]',
           density === 'tight' ? 'px-3' : 'px-3.5'
         )}
       >

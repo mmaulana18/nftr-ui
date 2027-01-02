@@ -272,20 +272,7 @@
   [data-nftr-component="kbd"]
 ) {
   background-color: #F3F3F6 !important;
-  border-color: transparent !important;
   box-shadow: none !important;
-}
-
-.nftr-demo-stage[data-demo-surface="soft"] :is(
-  [data-nftr-component="button"].border,
-  [data-nftr-component="icon-button"].border,
-  [data-nftr-component="toggle"][data-state="off"],
-  [data-nftr-component="select"],
-  [data-nftr-component="combobox"] > button[role="combobox"],
-  [data-nftr-component="date-picker"] > button,
-  [data-nftr-component="pill-badge"]
-):hover {
-  background-color: #DCDCE4 !important;
 }
 
 .dark .nftr-demo-stage[data-demo-surface="soft"] :is(
@@ -306,20 +293,7 @@
   [data-nftr-component="kbd"]
 ) {
   background-color: #26262F !important;
-  border-color: transparent !important;
   box-shadow: none !important;
-}
-
-.dark .nftr-demo-stage[data-demo-surface="soft"] :is(
-  [data-nftr-component="button"].border,
-  [data-nftr-component="icon-button"].border,
-  [data-nftr-component="toggle"][data-state="off"],
-  [data-nftr-component="select"],
-  [data-nftr-component="combobox"] > button[role="combobox"],
-  [data-nftr-component="date-picker"] > button,
-  [data-nftr-component="pill-badge"]
-):hover {
-  background-color: #363644 !important;
 }
 
 /* Case B: Controls INSIDE a white Card / Container step 1 shade deeper (#F1F1F4 / #2E2E38)
@@ -409,23 +383,29 @@
   border-color: transparent !important;
 }
 
-/* Hover feedback on borderless Soft buttons & triggers */
-.nftr-demo-stage[data-demo-surface="soft"] :is(
-  [data-nftr-component="button"].border:hover,
-  [data-nftr-component="icon-button"].border:hover,
-  [data-nftr-component="combobox"] > button[role="combobox"]:hover,
-  [data-nftr-component="date-picker"] > button:hover
-) {
-  background-color: #E6E6EC !important;
+/* Hover feedback on borderless Soft buttons & triggers (placed after all resting rules) */
+.nftr-demo-stage[data-demo-surface="soft"] [data-nftr-component="button"].border:hover,
+.nftr-demo-stage[data-demo-surface="soft"] [data-nftr-component="icon-button"].border:hover,
+.nftr-demo-stage[data-demo-surface="soft"] [data-nftr-component="toggle"][data-state="off"]:hover,
+.nftr-demo-stage[data-demo-surface="soft"] [data-nftr-component="select"]:hover,
+.nftr-demo-stage[data-demo-surface="soft"] [data-nftr-component="combobox"] > button[role="combobox"]:hover,
+.nftr-demo-stage[data-demo-surface="soft"] [data-nftr-component="date-picker"] > button:hover,
+.nftr-demo-stage[data-demo-surface="soft"] [data-nftr-component="pill-badge"]:hover {
+  background-color: #E4E4EC !important;
+  border-color: #A1A1AA !important;
+  box-shadow: inset 0 0 0 1px #A1A1AA !important;
 }
 
-.dark .nftr-demo-stage[data-demo-surface="soft"] :is(
-  [data-nftr-component="button"].border:hover,
-  [data-nftr-component="icon-button"].border:hover,
-  [data-nftr-component="combobox"] > button[role="combobox"]:hover,
-  [data-nftr-component="date-picker"] > button:hover
-) {
-  background-color: #383844 !important;
+.dark .nftr-demo-stage[data-demo-surface="soft"] [data-nftr-component="button"].border:hover,
+.dark .nftr-demo-stage[data-demo-surface="soft"] [data-nftr-component="icon-button"].border:hover,
+.dark .nftr-demo-stage[data-demo-surface="soft"] [data-nftr-component="toggle"][data-state="off"]:hover,
+.dark .nftr-demo-stage[data-demo-surface="soft"] [data-nftr-component="select"]:hover,
+.dark .nftr-demo-stage[data-demo-surface="soft"] [data-nftr-component="combobox"] > button[role="combobox"]:hover,
+.dark .nftr-demo-stage[data-demo-surface="soft"] [data-nftr-component="date-picker"] > button:hover,
+.dark .nftr-demo-stage[data-demo-surface="soft"] [data-nftr-component="pill-badge"]:hover {
+  background-color: #2E2E3A !important;
+  border-color: #525262 !important;
+  box-shadow: inset 0 0 0 1px #525262 !important;
 }
 
 /* Preserve clear focus ring on Soft inputs and controls when active */

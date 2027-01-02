@@ -15,7 +15,7 @@ const iconButtonVariants = cva(
         outline: [
           'border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] text-[var(--nftr-text-strong)]',
           'shadow-[var(--nftr-effect-button-secondary-tactile)]',
-          'hover:bg-[var(--nftr-surface-subtle)]',
+          'hover:bg-[var(--nftr-surface-subtle)] hover:border-[#A1A1AA] dark:hover:border-[#525262]',
           'focus-visible:border-[var(--nftr-border-focus)] focus-visible:shadow-[var(--nftr-effect-macos-focus-ring)]'
         ],
         primary: [
