@@ -110,7 +110,7 @@ export function Calendar({
                 isStart || isEnd
                   ? 'bg-[var(--nftr-brand-primary)] font-semibold text-[var(--nftr-text-inverse)] shadow-[var(--nftr-effect-button-primary-tactile)]'
                   : inRange
-                    ? 'bg-[var(--nftr-primitives-color-purple-light-2)] text-[var(--nftr-brand-primary)] dark:bg-[var(--nftr-brand-primary)]/20'
+                    ? 'bg-[var(--nftr-brand-primary-soft)] text-[var(--nftr-brand-primary)]'
                     : 'text-[var(--nftr-text-primary)] hover:bg-[var(--nftr-surface-control)]'
               )}
             >

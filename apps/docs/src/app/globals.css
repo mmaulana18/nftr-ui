@@ -202,6 +202,13 @@
   -webkit-backdrop-filter: none !important;
 }
 
+.nftr-demo-stage[data-demo-surface="soft"] [data-nftr-component="card"] {
+  box-shadow: 0 6px 18px rgba(15, 15, 20, 0.06) !important;
+}
+.dark .nftr-demo-stage[data-demo-surface="soft"] [data-nftr-component="card"] {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.36) !important;
+}
+
 .dark .nftr-demo-stage[data-demo-surface="soft"] :is(
   .nftr-demo-surface-target,
   .nftr-surface-elevated,
@@ -258,6 +265,17 @@
   box-shadow: none !important;
 }
 
+.nftr-demo-stage[data-demo-surface="soft"] :is(
+  [data-nftr-component="button"].border,
+  [data-nftr-component="icon-button"].border,
+  [data-nftr-component="toggle"][data-state="off"],
+  [data-nftr-component="select"],
+  [data-nftr-component="combobox"] > button[role="combobox"],
+  [data-nftr-component="date-picker"] > button
+):hover {
+  background-color: #E4E4EA !important;
+}
+
 .dark .nftr-demo-stage[data-demo-surface="soft"] :is(
   [data-nftr-component="textarea"] textarea,
   [data-nftr-component="input-field"],
@@ -278,6 +296,17 @@
   background-color: #26262F !important;
   border-color: transparent !important;
   box-shadow: none !important;
+}
+
+.dark .nftr-demo-stage[data-demo-surface="soft"] :is(
+  [data-nftr-component="button"].border,
+  [data-nftr-component="icon-button"].border,
+  [data-nftr-component="toggle"][data-state="off"],
+  [data-nftr-component="select"],
+  [data-nftr-component="combobox"] > button[role="combobox"],
+  [data-nftr-component="date-picker"] > button
+):hover {
+  background-color: #32323E !important;
 }
 
 /* Case B: Controls INSIDE a white Card / Container step 1 shade deeper (#F1F1F4 / #2E2E38)

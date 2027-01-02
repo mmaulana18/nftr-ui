@@ -404,10 +404,10 @@ export function MiniComboDemo() {
 
 export function MiniAreaDemo() {
   const pts = [
-    { t: '00h', v: '11.2M', x: 10, y: 46 },
+    { t: '00h', v: '11.2M', x: 8, y: 46 },
     { t: '08h', v: '17.8M', x: 70, y: 26 },
     { t: '16h', v: '22.4M', x: 130, y: 22 },
-    { t: '24h', v: '24.2M', x: 175, y: 14 }
+    { t: '24h', v: '24.2M', x: 178, y: 14 }
   ];
   const [idx, setIdx] = React.useState<number | null>(null);
   const cur = idx !== null ? pts[idx] : null;
@@ -418,8 +418,8 @@ export function MiniAreaDemo() {
         <span className="font-mono font-semibold text-[var(--nftr-text-strong)]">{cur ? cur.v : '18.6M/hr'}</span>
       </div>
       <svg viewBox="0 0 185 58" className="h-14 w-full overflow-visible">
-        <path d="M 0 48 C 40 36, 80 18, 120 26 C 150 32, 165 12, 185 14" fill="none" stroke="var(--nftr-chart-1)" strokeWidth="2.2" />
-        <path d="M 0 54 C 40 46, 80 34, 120 38 C 150 42, 165 26, 185 28" fill="none" stroke="var(--nftr-chart-4)" strokeWidth="1.6" />
+        <path d="M 8 46 C 30 40, 48 29, 70 26 C 92 23, 110 25, 130 22 C 150 19, 162 15, 178 14" fill="none" stroke="var(--nftr-chart-1)" strokeWidth="2.2" />
+        <path d="M 8 53 C 30 48, 48 39, 70 37 C 92 35, 110 37, 130 34 C 150 31, 162 27, 178 26" fill="none" stroke="var(--nftr-chart-4)" strokeWidth="1.6" />
         {pts.map((p, i) => (
           <g key={p.t} onMouseEnter={() => setIdx(i)} className="cursor-crosshair">
             <rect x={i * 46} y={0} width={46} height={58} fill="transparent" />
