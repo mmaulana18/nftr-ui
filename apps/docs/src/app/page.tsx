@@ -40,8 +40,8 @@ export default function LandingPage() {
 
   return (
     <main className="flex flex-col">
-      {/* Hero Section (Permanently Relaxed) */}
-      <section className="mx-auto flex w-full max-w-[1280px] flex-col items-center px-6 pt-16 pb-12 text-center lg:px-10">
+      {/* Hero Section (Full Screen Viewport, Centered) */}
+      <section className="mx-auto flex min-h-[calc(100vh-64px)] w-full max-w-[1280px] flex-col items-center justify-center px-6 py-12 text-center lg:px-10">
         <PillBadge tone="purple" showDot>
           Open-Code Registry · 541 Tokens · 65 Multi-Density Masters
         </PillBadge>
