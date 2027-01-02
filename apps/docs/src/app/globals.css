@@ -119,15 +119,23 @@
   background-color: #ECECEF !important;
   background-image: none !important;
   border-color: transparent !important;
+  --nftr-surface-elevated: #F3F3F6;
+  --nftr-surface-flat: #ECECF0;
+  --nftr-surface-subtle: #EAEAEF;
+  --nftr-surface-control: #E4E4EA;
   --nftr-border-default: transparent;
-  --nftr-border-subtle: transparent;
+  --nftr-border-subtle: rgba(15, 15, 20, 0.06);
   --nftr-sidebar-border: transparent;
 }
 
 .dark .nftr-demo-stage[data-demo-surface="soft"] {
-  background-color: #121216 !important;
+  background-color: #18181E !important;
+  --nftr-surface-elevated: #22222B;
+  --nftr-surface-flat: #1C1C24;
+  --nftr-surface-subtle: #252530;
+  --nftr-surface-control: #2B2B37;
   --nftr-border-default: transparent;
-  --nftr-border-subtle: transparent;
+  --nftr-border-subtle: rgba(255, 255, 255, 0.07);
   --nftr-sidebar-border: transparent;
 }
 
@@ -153,9 +161,16 @@
   border-color: rgba(255, 255, 255, 0.07) !important;
 }
 
-/* Primary Cards & Containers in Soft mode: crisp solid surface, 0 stroke, 0 shadow */
+/* Primary Cards & Containers in Soft mode: crisp tonal surface, 0 stroke, 0 shadow */
+.nftr-demo-stage[data-demo-surface="soft"] .nftr-demo-surface-target {
+  background: #FFFFFF !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
 .nftr-demo-stage[data-demo-surface="soft"] :is(
-  .nftr-demo-surface-target,
   .nftr-surface-elevated,
   .nftr-surface-flat,
   .nftr-surface-glass,
@@ -170,7 +185,7 @@
   [data-nftr-component="accordion"],
   [data-nftr-component="collapsible"]
 ) {
-  background: #FFFFFF !important;
+  background: #F3F3F6 !important;
   border-color: transparent !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
@@ -210,8 +225,7 @@
   box-shadow: none !important;
 }
 
-/* Case A: Controls sitting DIRECTLY on the grey Soft stage (e.g. /components catalog mini-stages)
-   take pure white (Light) / lifted charcoal (Dark) so they pop against #ECECEF */
+/* Controls sitting on the white Soft preview stage take calm tonal grey (#F3F3F6 Light / #26262F Dark) so badges, inputs & secondary buttons stand out cleanly without borders */
 .nftr-demo-stage[data-demo-surface="soft"] :is(
   [data-nftr-component="textarea"] textarea,
   [data-nftr-component="input-field"],
@@ -229,7 +243,7 @@
   [data-nftr-component="radio"] button[role="radio"].border,
   [data-nftr-component="kbd"]
 ) {
-  background-color: #FFFFFF !important;
+  background-color: #F3F3F6 !important;
   border-color: transparent !important;
   box-shadow: none !important;
 }
