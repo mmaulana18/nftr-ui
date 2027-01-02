@@ -283,11 +283,7 @@
   [data-nftr-component="select"],
   [data-nftr-component="combobox"] > button[role="combobox"],
   [data-nftr-component="date-picker"] > button,
-  [data-nftr-component="pill-badge"],
-  [data-nftr-component="button-group"] button:not([class*="bg-[var(--nftr-brand-primary)]"]),
-  [data-nftr-component="pagination"] button:not([aria-current="page"]),
-  [data-nftr-component="toggle-group"] button[data-state="off"],
-  [data-nftr-component="tabs"] button[aria-selected="false"]
+  [data-nftr-component="pill-badge"]
 ):hover {
   background-color: #DCDCE4 !important;
 }
@@ -321,11 +317,7 @@
   [data-nftr-component="select"],
   [data-nftr-component="combobox"] > button[role="combobox"],
   [data-nftr-component="date-picker"] > button,
-  [data-nftr-component="pill-badge"],
-  [data-nftr-component="button-group"] button:not([class*="bg-[var(--nftr-brand-primary)]"]),
-  [data-nftr-component="pagination"] button:not([aria-current="page"]),
-  [data-nftr-component="toggle-group"] button[data-state="off"],
-  [data-nftr-component="tabs"] button[aria-selected="false"]
+  [data-nftr-component="pill-badge"]
 ):hover {
   background-color: #363644 !important;
 }
