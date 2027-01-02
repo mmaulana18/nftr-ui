@@ -5,6 +5,7 @@ import { BellIcon, CheckIcon, SparklesIcon, ZapIcon } from '@nftr/icons';
 import {
   Avatar,
   Button,
+  Calendar,
   Command,
   ContextMenu,
   Dialog,
@@ -208,26 +209,7 @@ export function MiniCommandDemo() {
 }
 
 export function MiniCalendarDemo() {
-  const [selected, setSelected] = React.useState(13);
-  return (
-    <div className="flex items-center gap-1.5 font-mono text-[12px]">
-      {[12, 13, 14, 15, 16].map(day => (
-        <button
-          key={day}
-          type="button"
-          onClick={() => setSelected(day)}
-          className={cn(
-            'flex h-8 w-8 cursor-pointer items-center justify-center rounded-[7px] transition-colors',
-            selected === day
-              ? 'bg-[var(--nftr-brand-primary)] font-semibold text-[var(--nftr-text-inverse)]'
-              : 'border border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-elevated)] text-[var(--nftr-text-strong)] hover:border-[var(--nftr-brand-primary)]'
-          )}
-        >
-          {day}
-        </button>
-      ))}
-    </div>
-  );
+  return <Calendar mode="range" density="tight" className="w-[264px]" />;
 }
 
 export function MiniDataTableDemo() {

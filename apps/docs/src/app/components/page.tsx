@@ -676,10 +676,16 @@ export default function ComponentsCatalogPage() {
                   <Combobox density={density} defaultValue="us-west" options={[{ value: 'us-west', label: 'US-West (Oregon)' }, { value: 'eu', label: 'EU-Central' }]} />
                 </div>
               )}
-              {item.slug === 'calendar' && <MiniCalendarDemo />}
+              {item.slug === 'calendar' && (
+                <div className="flex items-center justify-center scale-[0.9]">
+                  <MiniCalendarDemo />
+                </div>
+              )}
               {item.slug === 'date-picker' && (
-                <div className="flex items-center justify-center scale-[0.82]">
-                  <DatePicker density={density} type="range" />
+                <div className="flex h-[255px] items-start justify-center pt-1">
+                  <div className="origin-top scale-[0.76]">
+                    <DatePicker density={density} type="range" />
+                  </div>
                 </div>
               )}
               {item.slug === 'chat-thread-row' && (

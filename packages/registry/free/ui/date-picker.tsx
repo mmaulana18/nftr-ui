@@ -18,7 +18,12 @@ export function DatePicker({
   className
 }: DatePickerProps) {
   const [open, setOpen] = React.useState(false);
-  const [selected, setSelected] = React.useState({ day: 12, month: 0, year: 2027 });
+  const [selected, setSelected] = React.useState<{
+    day: number;
+    endDay: number | null;
+    month: number;
+    year: number;
+  }>({ day: 12, endDay: 18, month: 0, year: 2027 });
   const ref = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
@@ -32,7 +37,9 @@ export function DatePicker({
 
   const formatted =
     type === 'range'
-      ? `${SHORT_MONTHS[selected.month]} ${selected.day} – ${SHORT_MONTHS[selected.month]} ${Math.min(28, selected.day + 6)}, ${selected.year}`
+      ? selected.endDay !== null
+        ? `${SHORT_MONTHS[selected.month]} ${selected.day} – ${SHORT_MONTHS[selected.month]} ${selected.endDay}, ${selected.year}`
+        : `${SHORT_MONTHS[selected.month]} ${selected.day} – ...`
       : `${SHORT_MONTHS[selected.month]} ${selected.day}, ${selected.year}`;
 
   return (
@@ -70,10 +77,15 @@ export function DatePicker({
             year={selected.year}
             month={selected.month}
             selectedDay={selected.day}
-            rangeEndDay={Math.min(28, selected.day + 6)}
+            rangeEndDay={selected.endDay}
             onSelectDay={(day, month, year) => {
-              setSelected({ day, month, year });
-              if (type === 'single') setOpen(false);
+              if (type === 'single') {
+                setSelected({ day, endDay: null, month, year });
+                setOpen(false);
+              }
+            }}
+            onSelectRange={(startDay, endDay, month, year) => {
+              setSelected({ day: startDay, endDay, month, year });
             }}
           />
         </div>
