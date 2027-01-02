@@ -68,6 +68,7 @@ import {
 import { DemoControls } from '@/components/demo-controls';
 import { DemoStage } from '@/components/demo-stage';
 import { DOCS_SIDEBAR_SECTIONS } from '@/components/docs-shell';
+import { FoundationBento } from '@/components/foundation-bento';
 import {
   MiniAreaDemo,
   MiniBarDemo,
@@ -624,88 +625,24 @@ export default function ComponentsCatalogPage() {
           </div>
         </header>
 
-        {/* 1. Foundation Showcase (2 Columns) */}
+        {/* 1. Foundation Bento Box (Full-Viewport Showcase) */}
         {!query.trim() && filter !== 'pro' && (
           <section id="foundation" className="flex flex-col gap-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
                 <h2 className="text-[18px] font-semibold text-[var(--nftr-text-strong)]">
                   Foundation
                 </h2>
-                <PillBadge tone="neutral" showDot={false}>
-                  2 Systems
+                <PillBadge tone="purple" showDot>
+                  Bento Overview
                 </PillBadge>
               </div>
               <span className="text-[12px] text-[var(--nftr-text-muted)]">
-                541 Figma Variables · Light + Dark · 57 Stroke Icons
+                541 Variables · 34 Text Styles · 57 Stroke Icons · 3 Looks
               </span>
             </div>
 
-            <div className="grid grid-cols-1 gap-[var(--nftr-grid-gutter)] md:grid-cols-2">
-              <Link
-                href="/docs/installation"
-                className="group flex flex-col gap-3.5 rounded-[12px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] p-4 shadow-[var(--nftr-effect-card-elevated-soft)] transition-all hover:border-[var(--nftr-border-focus)] no-underline"
-              >
-                <div className="flex h-[150px] items-center justify-center gap-2 rounded-[10px] border border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-subtle)] px-6">
-                  {[
-                    'var(--nftr-brand-primary)',
-                    'var(--nftr-chart-2)',
-                    'var(--nftr-chart-3)',
-                    'var(--nftr-chart-4)',
-                    'var(--nftr-status-positive)',
-                    'var(--nftr-status-warning)'
-                  ].map((c, idx) => (
-                    <span
-                      key={idx}
-                      className="h-20 w-7 rounded-full shadow-xs"
-                      style={{ backgroundColor: c }}
-                    />
-                  ))}
-                </div>
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h3 className="text-[14px] font-medium text-[var(--nftr-text-strong)] group-hover:text-[var(--nftr-brand-primary)]">
-                      Tokens &amp; 3 Surface Looks
-                    </h3>
-                    <p className="text-[12px] text-[var(--nftr-text-muted)]">
-                      541 CSS variables calibrated for Soft, Crisp &amp; Glass.
-                    </p>
-                  </div>
-                  <span className="text-[12px] text-[var(--nftr-text-muted)] group-hover:text-[var(--nftr-brand-primary)]">
-                    →
-                  </span>
-                </div>
-              </Link>
-
-              <Link
-                href="/icons"
-                className="group flex flex-col gap-3.5 rounded-[12px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] p-4 shadow-[var(--nftr-effect-card-elevated-soft)] transition-all hover:border-[var(--nftr-border-focus)] no-underline"
-              >
-                <div className="grid h-[150px] grid-cols-8 items-center justify-items-center gap-2 rounded-[10px] border border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-subtle)] p-4">
-                  {FEATURED_ICONS.map(({ name, Icon }) => (
-                    <span
-                      key={name}
-                      className="flex h-9 w-9 items-center justify-center rounded-[8px] border border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-elevated)] text-[var(--nftr-text-strong)]"
-                    >
-                      <Icon size={16} />
-                    </span>
-                  ))}
-                </div>
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h3 className="text-[14px] font-medium text-[var(--nftr-text-strong)] group-hover:text-[var(--nftr-brand-primary)]">
-                      57 Core Stroke Icons
-                    </h3>
-                    <p className="text-[12px] text-[var(--nftr-text-muted)]">
-                      Active stroke {strokeLabel} · Exported directly from Figma.
-                    </p>
-                  </div>
-                  <span className="text-[12px] text-[var(--nftr-text-muted)] group-hover:text-[var(--nftr-brand-primary)]">
-                    →
-                  </span>
-                </div>
-              </Link>
-            </div>
+            <FoundationBento />
           </section>
         )}
 
