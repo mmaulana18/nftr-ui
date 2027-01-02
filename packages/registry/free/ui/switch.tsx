@@ -56,7 +56,9 @@ export function Switch({
           'relative inline-flex shrink-0 cursor-pointer items-center rounded-full p-0.5 transition-colors outline-none',
           'focus-visible:shadow-[var(--nftr-effect-macos-focus-ring)]',
           isIos ? 'h-7 w-12' : 'h-6 w-10',
-          isChecked ? 'bg-[var(--nftr-brand-primary)]' : 'bg-[var(--nftr-border-default)]'
+          isChecked
+            ? 'bg-[var(--nftr-brand-primary)]'
+            : 'bg-[#D4D4DC] dark:bg-[#3A3A46]'
         )}
       >
         <span

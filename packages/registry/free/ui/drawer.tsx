@@ -50,7 +50,7 @@ export function Drawer({
         )}
       >
         <div className="flex justify-center pt-2.5 pb-1">
-          <span className="h-1 w-10 rounded-full bg-[var(--nftr-border-default)]" />
+          <span className="h-1 w-10 rounded-full bg-[#D4D4DC] dark:bg-[#3A3A46]" />
         </div>
         <div className={cn('flex items-start justify-between gap-4 border-b border-[var(--nftr-border-subtle)]', pad)}>
           <div>

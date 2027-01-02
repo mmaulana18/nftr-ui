@@ -78,7 +78,7 @@ export function OnboardingAuthCard({
                   'h-1.5 cursor-pointer rounded-full transition-all',
                   idx === stepIdx
                     ? 'w-5 bg-[var(--nftr-brand-primary)]'
-                    : 'w-2 bg-[var(--nftr-border-default)] hover:bg-[var(--nftr-text-muted)]'
+                    : 'w-2 bg-[#D4D4DC] dark:bg-[#3A3A46] hover:bg-[var(--nftr-text-muted)]'
                 )}
               />
             ))}
@@ -107,9 +107,9 @@ export function OnboardingAuthCard({
             ))}
           </div>
           <div className="flex items-center gap-3">
-            <span className="h-px flex-1 bg-[var(--nftr-border-subtle)]" />
+            <span className="h-px flex-1 bg-[rgba(15,15,20,0.08)] dark:bg-[rgba(255,255,255,0.1)]" />
             <span className="text-[11px] font-medium text-[var(--nftr-text-muted)]">OR</span>
-            <span className="h-px flex-1 bg-[var(--nftr-border-subtle)]" />
+            <span className="h-px flex-1 bg-[rgba(15,15,20,0.08)] dark:bg-[rgba(255,255,255,0.1)]" />
           </div>
         </>
       )}

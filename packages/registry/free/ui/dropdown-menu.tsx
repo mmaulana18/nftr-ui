@@ -26,7 +26,9 @@ export function DropdownMenuItem({
 }) {
   return (
     <>
-      {item.separatorBefore && <div className="my-1 h-px bg-[var(--nftr-border-subtle)]" />}
+      {item.separatorBefore && (
+        <div className="my-1 h-px bg-[rgba(15,15,20,0.08)] dark:bg-[rgba(255,255,255,0.1)]" />
+      )}
       <button
         type="button"
         role="menuitem"

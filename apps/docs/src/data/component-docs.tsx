@@ -468,6 +468,154 @@ function InteractiveProgressDemo({ density }: { density: NftrDensity }) {
   );
 }
 
+function InteractiveSwitchPanel({ density }: { density: NftrDensity }) {
+  const [liveStream, setLiveStream] = React.useState(true);
+  const [rateLimiter, setRateLimiter] = React.useState(false);
+  const [pushAlerts, setPushAlerts] = React.useState(true);
+  const [digest, setDigest] = React.useState(false);
+
+  const rows = [
+    {
+      title: 'Live Telemetry Stream',
+      desc: 'Stream P95 latency & token spend in real time.',
+      checked: liveStream,
+      onChange: setLiveStream,
+      platform: 'macos' as const
+    },
+    {
+      title: 'Strict Rate Limiter',
+      desc: 'Automatically throttle bursts above 90% quota.',
+      checked: rateLimiter,
+      onChange: setRateLimiter,
+      platform: 'macos' as const
+    },
+    {
+      title: 'Mobile Push Alerts (iOS)',
+      desc: 'Notify on-call engineers when a region degrades.',
+      checked: pushAlerts,
+      onChange: setPushAlerts,
+      platform: 'ios' as const
+    },
+    {
+      title: 'Weekly Usage Digest',
+      desc: 'Send Monday summary to workspace owners.',
+      checked: digest,
+      onChange: setDigest,
+      platform: 'macos' as const
+    }
+  ];
+
+  return (
+    <div className="nftr-demo-surface-target flex w-full max-w-[440px] flex-col gap-4 rounded-[16px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] p-5 shadow-[var(--nftr-effect-card-elevated-soft)]">
+      <div className="flex items-center justify-between gap-2">
+        <div>
+          <h3 className="text-[14px] font-semibold text-[var(--nftr-text-strong)]">
+            Telemetry &amp; Alert Preferences
+          </h3>
+          <p className="text-[12px] text-[var(--nftr-text-muted)]">
+            Changes apply immediately across 14 active regions.
+          </p>
+        </div>
+        <PillBadge tone={liveStream ? 'green' : 'neutral'} showDot>
+          {liveStream ? 'Live' : 'Paused'}
+        </PillBadge>
+      </div>
+
+      <div className="flex flex-col divide-y divide-[rgba(15,15,20,0.06)] dark:divide-[rgba(255,255,255,0.07)]">
+        {rows.map(r => (
+          <div key={r.title} className="flex items-center justify-between gap-4 py-3 first:pt-1 last:pb-0">
+            <div className="flex flex-col gap-0.5">
+              <span className="text-[13px] font-medium text-[var(--nftr-text-strong)]">
+                {r.title}
+              </span>
+              <span className="text-[12px] text-[var(--nftr-text-secondary)]">{r.desc}</span>
+            </div>
+            <Switch
+              density={density}
+              platform={r.platform}
+              checked={r.checked}
+              onCheckedChange={r.onChange}
+              aria-label={r.title}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function InteractiveCheckboxPanel({ density }: { density: NftrDensity }) {
+  const [checks, setChecks] = React.useState({
+    usWest: true,
+    euCentral: true,
+    apEast: false,
+    attachCsv: true
+  });
+
+  const selectedCount = [checks.usWest, checks.euCentral, checks.apEast].filter(Boolean).length;
+  const parentState: boolean | 'indeterminate' =
+    selectedCount === 3 ? true : selectedCount === 0 ? false : 'indeterminate';
+
+  const toggleAll = (next: boolean) => {
+    setChecks(prev => ({ ...prev, usWest: next, euCentral: next, apEast: next }));
+  };
+
+  return (
+    <div className="nftr-demo-surface-target flex w-full max-w-[420px] flex-col gap-4 rounded-[16px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] p-5 shadow-[var(--nftr-effect-card-elevated-soft)]">
+      <div className="flex items-center justify-between">
+        <div>
+          <h3 className="text-[14px] font-semibold text-[var(--nftr-text-strong)]">
+            Rollout Target Clusters
+          </h3>
+          <p className="text-[12px] text-[var(--nftr-text-muted)]">
+            {selectedCount} of 3 regions selected for v1.0.2
+          </p>
+        </div>
+        <PillBadge tone="purple" showDot>
+          {selectedCount}/3 Active
+        </PillBadge>
+      </div>
+
+      <div className="flex flex-col gap-2.5">
+        <Checkbox
+          density={density}
+          checked={parentState}
+          onCheckedChange={toggleAll}
+          label="All production GPU clusters"
+        />
+        <div className="ml-6 flex flex-col gap-2 border-l border-[rgba(15,15,20,0.08)] pl-3 dark:border-[rgba(255,255,255,0.1)]">
+          <Checkbox
+            density={density}
+            checked={checks.usWest}
+            onCheckedChange={v => setChecks(p => ({ ...p, usWest: v }))}
+            label="us-west-h100-prod"
+          />
+          <Checkbox
+            density={density}
+            checked={checks.euCentral}
+            onCheckedChange={v => setChecks(p => ({ ...p, euCentral: v }))}
+            label="eu-central-l40s-batch"
+          />
+          <Checkbox
+            density={density}
+            checked={checks.apEast}
+            onCheckedChange={v => setChecks(p => ({ ...p, apEast: v }))}
+            label="ap-east-edge-rerank"
+          />
+        </div>
+        <div className="mt-1 border-t border-[rgba(15,15,20,0.06)] pt-2.5 dark:border-[rgba(255,255,255,0.07)]">
+          <Checkbox
+            density={density}
+            checked={checks.attachCsv}
+            onCheckedChange={v => setChecks(p => ({ ...p, attachCsv: v }))}
+            label="Attach pre-flight latency CSV"
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export const COMPONENT_DOCS: ComponentDocSpec[] = [
   {
     slug: 'button',
@@ -1225,14 +1373,7 @@ export function Example() {
       ['label', 'string', '—', 'Optional clickable text label'],
       ['disabled', 'boolean', 'false', 'Disables interaction']
     ],
-    renderPreview: density => (
-      <div className="flex flex-col gap-3">
-        <Checkbox density={density} defaultChecked label="Enable H100 burst auto-scaling" />
-        <Checkbox density={density} defaultChecked="indeterminate" label="Select 3 of 5 inference clusters" />
-        <Checkbox density={density} label="Send weekly CSV telemetry digest" />
-        <Checkbox density={density} disabled label="Legacy TLS 1.1 (deprecated)" />
-      </div>
-    )
+    renderPreview: density => <InteractiveCheckboxPanel density={density} />
   },
   {
     slug: 'switch',
@@ -1261,14 +1402,7 @@ export function Example() {
       ['platform', '"macos" | "ios"', '"macos"', 'Desktop compact or iOS touch track size'],
       ['label', 'string', '—', 'Adjacent setting label']
     ],
-    renderPreview: density => (
-      <div className="flex flex-col gap-4">
-        <Switch density={density} defaultChecked label="Live Telemetry Stream (macOS)" platform="macos" />
-        <Switch density={density} label="Strict Rate Limiter" platform="macos" />
-        <Switch density={density} defaultChecked label="Mobile Push Alerts (iOS)" platform="ios" />
-        <Switch density={density} disabled label="Maintenance Lock" />
-      </div>
-    )
+    renderPreview: density => <InteractiveSwitchPanel density={density} />
   },
   {
     slug: 'radio',

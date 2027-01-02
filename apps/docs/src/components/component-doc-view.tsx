@@ -4,26 +4,66 @@ import * as React from 'react';
 import Link from 'next/link';
 import { CheckIcon, SparklesIcon } from '@nftr/icons';
 import { DocsShell } from '@/components/docs-shell';
-import { Button, PillBadge } from '@/components/nftr';
+import { Button, Kbd, PillBadge } from '@/components/nftr';
 import { CopyButton } from '@/components/copy-button';
 import { DemoControls } from '@/components/demo-controls';
 import { DemoStage } from '@/components/demo-stage';
 import { useNftr } from '@/components/nftr-provider';
 import { getComponentDoc } from '@/data/component-docs';
+import { getComponentGuide, getSurfaceThemeCss } from '@/data/component-guides';
 import { cn } from '@/lib/utils';
+
+// Components that already render their own card/container surface directly on DemoStage
+const SELF_CONTAINED_SLUGS = new Set([
+  'card',
+  'kpi-card',
+  'onboarding-auth-card',
+  'app-integration-card',
+  'info-member-tile',
+  'accordion',
+  'collapsible',
+  'empty',
+  'alert',
+  'toast',
+  'command',
+  'calendar',
+  'chat-thread-row',
+  'switch',
+  'checkbox',
+  'data-table',
+  'step-line-chart-card',
+  'vertical-bar-chart-card',
+  'combo-bar-line-chart-card',
+  'area-chart-card',
+  'gauge-rings-card',
+  'heatmap-grid-card',
+  'sankey-scatter-card',
+  'acquisition-funnel-card'
+]);
 
 export function ComponentDocView({ slug }: { slug: string }) {
   const doc = getComponentDoc(slug);
-  const { density } = useNftr();
+  const { density, surface, theme } = useNftr();
   const [sandboxTab, setSandboxTab] = React.useState<'preview' | 'code' | 'tokens'>('preview');
   const [installTab, setInstallTab] = React.useState<'cli' | 'manual' | 'mcp'>('cli');
   const [promptCopied, setPromptCopied] = React.useState(false);
 
   if (!doc) return null;
 
+  const guide = getComponentGuide(doc);
+  const surfaceCss = getSurfaceThemeCss(surface, theme);
+  const relatedDocs = guide.relatedSlugs
+    .map(s => getComponentDoc(s))
+    .filter((d): d is NonNullable<typeof d> => Boolean(d));
+
+  const fullAgentPrompt = `Install and wire NFTR UI "${doc.title}" (${doc.tier === 'pro' ? '@nftr-pro' : '@nftr'}):
+1. Run: ${doc.installCmd}
+2. Keep data-density="${density}" and surface look "${surface}" using --nftr-* tokens from nftr-tokens.css (0 hardcoded hex).
+3. ${doc.aiPrompt}`;
+
   const copyAiPrompt = async () => {
     try {
-      await navigator.clipboard.writeText(doc.aiPrompt);
+      await navigator.clipboard.writeText(fullAgentPrompt);
       setPromptCopied(true);
       setTimeout(() => setPromptCopied(false), 1800);
     } catch {
@@ -31,16 +71,23 @@ export function ComponentDocView({ slug }: { slug: string }) {
     }
   };
 
+  const isSelfContained = SELF_CONTAINED_SLUGS.has(doc.slug);
+
   return (
     <DocsShell
       toc={[
         { id: 'overview', label: 'Overview' },
         { id: 'preview', label: 'Interactive Preview' },
+        { id: 'guidelines', label: 'Usage Guidelines' },
         { id: 'installation', label: 'Installation' },
-        { id: 'api', label: 'API Reference' }
+        { id: 'prompt', label: 'AI Agent Prompt' },
+        { id: 'api', label: 'API Reference' },
+        { id: 'accessibility', label: 'Accessibility & Keys' },
+        { id: 'theme-css', label: 'Active Surface CSS' },
+        { id: 'related', label: 'Companion Components' }
       ]}
     >
-      <div className="flex flex-col gap-7">
+      <div className="flex flex-col gap-9">
         {/* Breadcrumb */}
         <div className="flex items-center gap-2 text-[13px] text-[var(--nftr-text-muted)]">
           <Link href="/docs/installation" className="hover:text-[var(--nftr-text-strong)] no-underline">
@@ -65,7 +112,7 @@ export function ComponentDocView({ slug }: { slug: string }) {
                 {doc.tier === 'pro' ? '@nftr-pro' : '@nftr · Free MIT'}
               </PillBadge>
             </div>
-            <p className="max-w-[600px] text-[14px] leading-[var(--nftr-leading-14)] text-[var(--nftr-text-secondary)]">
+            <p className="max-w-[620px] text-[14px] leading-[var(--nftr-leading-14)] text-[var(--nftr-text-secondary)]">
               {doc.description}
             </p>
           </div>
@@ -80,12 +127,12 @@ export function ComponentDocView({ slug }: { slug: string }) {
           </Button>
         </header>
 
-        {/* Interactive Preview Sandbox */}
+        {/* Interactive Preview Sandbox (no overflow-hidden so DatePicker / Popover / Combobox never clip) */}
         <section
           id="preview"
-          className="overflow-hidden rounded-[12px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] shadow-[var(--nftr-effect-card-elevated-soft)]"
+          className="relative rounded-[12px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)] shadow-[var(--nftr-effect-card-elevated-soft)]"
         >
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-flat)] px-4 py-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-t-[12px] border-b border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-flat)] px-4 py-2.5">
             <div className="inline-flex rounded-[8px] border border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-control)] p-1">
               {(['preview', 'code', 'tokens'] as const).map(tab => (
                 <button
@@ -111,19 +158,13 @@ export function ComponentDocView({ slug }: { slug: string }) {
           </div>
 
           {sandboxTab === 'preview' && (
-            <DemoStage className="flex min-h-[260px] items-center justify-center bg-[var(--nftr-surface-canvas)] px-6 py-10 sm:px-10">
-              {doc.category === 'Pro Tables & Charts' && doc.slug !== 'progress-meters' ? (
-                <div className="flex w-full max-w-[780px] items-center justify-center">
-                  {doc.renderPreview(density)}
-                </div>
-              ) : ['card', 'kpi-card', 'onboarding-auth-card', 'app-integration-card'].includes(
-                  doc.slug
-                ) ? (
-                <div className="flex w-full max-w-[780px] items-center justify-center">
+            <DemoStage className="flex min-h-[290px] items-center justify-center rounded-b-[12px] bg-[var(--nftr-surface-canvas)] px-6 py-10 sm:px-10">
+              {isSelfContained ? (
+                <div className="flex w-full items-center justify-center">
                   {doc.renderPreview(density)}
                 </div>
               ) : (
-                <div className="nftr-demo-surface-target flex w-full max-w-[780px] items-center justify-center rounded-[16px] border border-[var(--nftr-border-default)] px-6 py-9 transition-all sm:px-10">
+                <div className="nftr-demo-surface-target flex w-fit max-w-full items-center justify-center rounded-[16px] border border-[var(--nftr-border-default)] px-7 py-6 transition-all sm:px-9 sm:py-7">
                   {doc.renderPreview(density)}
                 </div>
               )}
@@ -131,16 +172,52 @@ export function ComponentDocView({ slug }: { slug: string }) {
           )}
 
           {sandboxTab === 'code' && (
-            <pre className="overflow-x-auto bg-[var(--nftr-surface-canvas)] p-5 font-mono text-[12px] leading-6 text-[var(--nftr-text-strong)]">
+            <pre className="overflow-x-auto rounded-b-[12px] bg-[var(--nftr-surface-canvas)] p-5 font-mono text-[12px] leading-6 text-[var(--nftr-text-strong)]">
               <code>{doc.codeSnippet}</code>
             </pre>
           )}
 
           {sandboxTab === 'tokens' && (
-            <pre className="overflow-x-auto bg-[var(--nftr-surface-canvas)] p-5 font-mono text-[12px] leading-6 text-[var(--nftr-text-secondary)]">
+            <pre className="overflow-x-auto rounded-b-[12px] bg-[var(--nftr-surface-canvas)] p-5 font-mono text-[12px] leading-6 text-[var(--nftr-text-secondary)]">
               <code>{doc.tokensSummary}</code>
             </pre>
           )}
+        </section>
+
+        {/* Usage Guidelines (NFTR 2-column Best Practices vs Avoid) */}
+        <section id="guidelines" className="flex flex-col gap-3">
+          <h2 className="text-[18px] font-semibold text-[var(--nftr-text-strong)]">
+            Usage Guidelines
+          </h2>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="nftr-surface-flat flex flex-col gap-3 rounded-[12px] p-5">
+              <PillBadge tone="green" showDot className="w-fit">
+                Best Practices
+              </PillBadge>
+              <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-[13px] leading-[20px] text-[var(--nftr-text-secondary)]">
+                {guide.bestPractices.map(item => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--nftr-status-positive)]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="nftr-surface-flat flex flex-col gap-3 rounded-[12px] p-5">
+              <PillBadge tone="red" showDot className="w-fit">
+                Avoid
+              </PillBadge>
+              <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-[13px] leading-[20px] text-[var(--nftr-text-secondary)]">
+                {guide.avoid.map(item => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--nftr-status-critical)]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </section>
 
         {/* Installation */}
@@ -170,8 +247,8 @@ export function ComponentDocView({ slug }: { slug: string }) {
             ))}
           </div>
 
-          <div className="flex items-center justify-between rounded-[10px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-flat)] px-4 py-3">
-            <code className="font-mono text-[13px] font-medium text-[var(--nftr-text-strong)]">
+          <div className="flex items-center justify-between gap-3 rounded-[10px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-flat)] px-4 py-3">
+            <code className="overflow-x-auto font-mono text-[13px] font-medium text-[var(--nftr-text-strong)]">
               {installTab === 'cli' && doc.installCmd}
               {installTab === 'manual' &&
                 `GET /r/${doc.tier === 'pro' ? 'pro/' : ''}${doc.slug}.json -> src/components/nftr/${doc.slug}.tsx`}
@@ -184,9 +261,29 @@ export function ComponentDocView({ slug }: { slug: string }) {
                   ? doc.installCmd
                   : installTab === 'manual'
                     ? `https://nftr-ui.emwaiem18.workers.dev/r/${doc.tier === 'pro' ? 'pro/' : ''}${doc.slug}.json`
-                    : doc.aiPrompt
+                    : fullAgentPrompt
               }
             />
+          </div>
+        </section>
+
+        {/* AI Agent Prompt (Copy-Ready Instruction Box) */}
+        <section id="prompt" className="flex flex-col gap-3">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-[18px] font-semibold text-[var(--nftr-text-strong)]">
+              AI Agent Prompt
+            </h2>
+            <PillBadge tone="purple" showDot>
+              Cursor · Claude Code · Antigravity
+            </PillBadge>
+          </div>
+          <div className="nftr-surface-flat flex flex-col gap-3 rounded-[12px] p-4">
+            <div className="flex items-start justify-between gap-4">
+              <pre className="m-0 overflow-x-auto whitespace-pre-wrap font-mono text-[12px] leading-6 text-[var(--nftr-text-secondary)]">
+                <code>{fullAgentPrompt}</code>
+              </pre>
+              <CopyButton value={fullAgentPrompt} />
+            </div>
           </div>
         </section>
 
@@ -222,6 +319,94 @@ export function ComponentDocView({ slug }: { slug: string }) {
             </table>
           </div>
         </section>
+
+        {/* Accessibility & Keyboard */}
+        <section id="accessibility" className="flex flex-col gap-3">
+          <h2 className="text-[18px] font-semibold text-[var(--nftr-text-strong)]">
+            Accessibility &amp; Keyboard
+          </h2>
+          <div className="overflow-hidden rounded-[12px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-elevated)]">
+            <div className="divide-y divide-[var(--nftr-border-subtle)]">
+              {guide.keyboard.map(row => (
+                <div
+                  key={row.action}
+                  className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 text-[13px]"
+                >
+                  <div className="flex items-center gap-1.5">
+                    {row.keys.map(k => (
+                      <Kbd key={k} tone="outline">
+                        {k}
+                      </Kbd>
+                    ))}
+                  </div>
+                  <span className="text-[var(--nftr-text-secondary)]">{row.action}</span>
+                </div>
+              ))}
+            </div>
+            <div className="border-t border-[var(--nftr-border-subtle)] bg-[var(--nftr-surface-flat)] px-5 py-3.5">
+              <ul className="m-0 flex list-none flex-col gap-1.5 p-0 text-[12px] leading-[18px] text-[var(--nftr-text-secondary)]">
+                {guide.a11yNotes.map(note => (
+                  <li key={note} className="flex items-start gap-2">
+                    <span className="text-[var(--nftr-brand-primary)]">•</span>
+                    <span>{note}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* Active Surface CSS (Syncs live with Soft | Crisp | Glass & Light | Dark) */}
+        <section id="theme-css" className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-[18px] font-semibold text-[var(--nftr-text-strong)]">
+                Active Surface CSS
+              </h2>
+              <p className="mt-0.5 text-[13px] text-[var(--nftr-text-secondary)]">
+                Updates dynamically with your selected look (<strong>{surface}</strong> ·{' '}
+                <strong>{theme}</strong>).
+              </p>
+            </div>
+            <CopyButton value={surfaceCss} />
+          </div>
+          <pre className="overflow-x-auto rounded-[12px] border border-[var(--nftr-border-default)] bg-[var(--nftr-surface-flat)] p-5 font-mono text-[12px] leading-6 text-[var(--nftr-text-strong)]">
+            <code>{surfaceCss}</code>
+          </pre>
+        </section>
+
+        {/* Companion Components */}
+        {relatedDocs.length > 0 && (
+          <section id="related" className="flex flex-col gap-3">
+            <h2 className="text-[18px] font-semibold text-[var(--nftr-text-strong)]">
+              Companion Components
+            </h2>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {relatedDocs.map(rel => (
+                <Link
+                  key={rel.slug}
+                  href={`/docs/components/${rel.slug}`}
+                  className="nftr-surface-elevated flex flex-col justify-between gap-3 rounded-[12px] p-4 transition-all hover:border-[var(--nftr-border-focus)] no-underline"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[14px] font-semibold text-[var(--nftr-text-strong)]">
+                      {rel.title}
+                    </span>
+                    <PillBadge tone={rel.tier === 'pro' ? 'purple' : 'green'} showDot>
+                      {rel.tier === 'pro' ? 'Pro' : 'Free'}
+                    </PillBadge>
+                  </div>
+                  <p className="text-[12px] leading-[18px] text-[var(--nftr-text-secondary)]">
+                    {rel.description}
+                  </p>
+                  <span className="text-[12px] font-medium text-[var(--nftr-brand-primary)]">
+                    Explore {rel.title} →
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </DocsShell>
   );
