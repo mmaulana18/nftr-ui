@@ -22,7 +22,7 @@ import {
 import { AppSidebar, Button, PillBadge, type AppSidebarSection } from '@/components/nftr';
 import { cn } from '@/lib/utils';
 
-const DOCS_SIDEBAR_SECTIONS: AppSidebarSection[] = [
+export const DOCS_SIDEBAR_SECTIONS: AppSidebarSection[] = [
   {
     id: 'overview',
     items: [
